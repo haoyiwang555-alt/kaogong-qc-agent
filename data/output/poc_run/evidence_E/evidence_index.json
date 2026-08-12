@@ -1,0 +1,92 @@
+[
+  {
+    "subject_type": "finding",
+    "subject_id": "E-road-1",
+    "unit_id": "E",
+    "layer": "road",
+    "feature_id": 1,
+    "coords": {
+      "x": 500.0,
+      "y": 1250.0
+    },
+    "attrs_snapshot": {
+      "code": "A20",
+      "name": "人民路",
+      "surface": "dirt",
+      "lanes": "6",
+      "status": "normal",
+      "geometry": "LINESTRING (0 1250, 250 1250, 250 1250, 500 1250)"
+    },
+    "render_failed": false,
+    "png": "ev_E_road_1.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/E/road/1.json",
+    "generated_at": "2026-08-12T03:45:51Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "E-building-11",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 11,
+    "coords": {
+      "x": 790.732,
+      "y": 1264.928
+    },
+    "attrs_snapshot": {
+      "code": "B03",
+      "name": "住宅楼",
+      "floors": "15",
+      "material": "steel",
+      "use": "public",
+      "geometry": "POLYGON ((769.1988041146415 1250.1779312958083, 812.2656215749354 1250.1779312958083, 812.2656215749354 1279.6775153217975, 769.1988041146415 1279.6775153217975, 769.1988041146415 1250.1779312958083))"
+    },
+    "render_failed": false,
+    "png": "ev_E_building_11.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/E/building/11.json",
+    "generated_at": "2026-08-12T03:45:51Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "E-building-2",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 2,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B01",
+      "name": "住宅楼",
+      "floors": "16",
+      "material": "steel",
+      "use": "military_zone",
+      "geometry": "POLYGON ((154.19513935251373 1748.790972981034, 207.8960051824101 1748.790972981034, 207.8960051824101 1785.1661743219404, 154.19513935251373 1785.1661743219404, 154.19513935251373 1748.790972981034))"
+    },
+    "render_failed": false,
+    "png": "ev_E_building_2.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/E/building/2.json",
+    "generated_at": "2026-08-12T03:45:51Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "E-building-3",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 3,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B03",
+      "name": "ZHONGSHAN ROAD",
+      "floors": "8",
+      "material": "wood",
+      "use": "commercial",
+      "geometry": "POLYGON ((265.7276814478271 1745.2830292714677, 321.5765200571112 1745.2830292714677, 321.5765200571112 1775.934782263481, 265.7276814478271 1775.934782263481, 265.7276814478271 1745.2830292714677))"
+    },
+    "render_failed": false,
+    "png": "ev_E_building_3.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/E/building/3.json",
+    "generated_at": "2026-08-12T03:45:51Z"
+  }
+]

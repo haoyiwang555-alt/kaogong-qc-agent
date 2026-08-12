@@ -1,0 +1,140 @@
+[
+  {
+    "subject_type": "finding",
+    "subject_id": "D-road-2",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 2,
+    "coords": {
+      "x": 3015.0,
+      "y": 550.0
+    },
+    "attrs_snapshot": {
+      "code": "B10",
+      "name": "建设路",
+      "surface": "dirt",
+      "lanes": "2",
+      "status": "normal",
+      "geometry": "LINESTRING (3015 550, 4000 550)"
+    },
+    "render_failed": false,
+    "png": "ev_D_road_2.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/D/road/2.json",
+    "generated_at": "2026-08-12T03:45:47Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "D-road-5",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 5,
+    "coords": {
+      "x": 3550.0,
+      "y": 600.0
+    },
+    "attrs_snapshot": {
+      "code": "A20",
+      "name": "和平路",
+      "surface": "concrete",
+      "lanes": "4",
+      "status": "normal",
+      "geometry": "LINESTRING (3550 0, 3550 600)"
+    },
+    "render_failed": false,
+    "png": "ev_D_road_5.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/D/road/5.json",
+    "generated_at": "2026-08-12T03:45:48Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "D-building-11",
+    "unit_id": "D",
+    "layer": "building",
+    "feature_id": 11,
+    "coords": {
+      "x": 3866.88,
+      "y": 430.076
+    },
+    "attrs_snapshot": {
+      "code": "B01",
+      "name": "工厂车间",
+      "floors": "16",
+      "material": "concrete",
+      "use": "industrial",
+      "geometry": "POLYGON ((3830.6187886765024 413.9871974620879, 3903.1411624021343 413.9871974620879, 3903.1411624021343 446.16475818563197, 3830.6187886765024 446.16475818563197, 3830.6187886765024 413.9871974620879))"
+    },
+    "render_failed": false,
+    "png": "ev_D_building_11.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/D/building/11.json",
+    "generated_at": "2026-08-12T03:45:48Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "D-road-2",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 2,
+    "coords": {
+      "x": 3015.0,
+      "y": 550.0
+    },
+    "attrs_snapshot": {
+      "code": "B10",
+      "name": "建设路",
+      "surface": "dirt",
+      "lanes": "2",
+      "status": "normal",
+      "geometry": "LINESTRING (3015 550, 4000 550)"
+    },
+    "render_failed": false,
+    "png": "ev_D_road_2.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/D/road/2.json",
+    "generated_at": "2026-08-12T03:45:48Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "D-road-1",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 1,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "A10",
+      "name": "",
+      "surface": "concrete",
+      "lanes": "6",
+      "status": "normal",
+      "geometry": "LINESTRING (3000 250, 4000 250)"
+    },
+    "render_failed": false,
+    "png": "ev_D_road_1.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/D/road/1.json",
+    "generated_at": "2026-08-12T03:45:48Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "D-building-3",
+    "unit_id": "D",
+    "layer": "building",
+    "feature_id": 3,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B03",
+      "name": " 中心广场",
+      "floors": "24",
+      "material": "concrete",
+      "use": "residential",
+      "geometry": "POLYGON ((3369.9089364356237 537.3371768233685, 3417.8591441252693 537.3371768233685, 3417.8591441252693 582.5316173371194, 3369.9089364356237 582.5316173371194, 3369.9089364356237 537.3371768233685))"
+    },
+    "render_failed": false,
+    "png": "ev_D_building_3.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/D/building/3.json",
+    "generated_at": "2026-08-12T03:45:48Z"
+  }
+]

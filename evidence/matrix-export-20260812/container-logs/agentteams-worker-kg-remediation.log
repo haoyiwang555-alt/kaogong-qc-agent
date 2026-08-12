@@ -1,0 +1,108 @@
+2026-08-12T03:50:10.540935252Z [agentteams-hermes-worker 2026-08-12 03:50:10]   FS bucket: agentteams-storage
+2026-08-12T03:50:10.568310010Z [agentteams-hermes-worker 2026-08-12 03:50:10] Starting hermes-worker: kg-remediation
+2026-08-12T03:50:10.574743944Z [agentteams-hermes-worker 2026-08-12 03:50:10]   FS endpoint: http://agentteams-controller:9000
+2026-08-12T03:50:10.579115171Z [agentteams-hermes-worker 2026-08-12 03:50:10]   Install dir: /root/agentteams-fs/agents
+2026-08-12T03:50:10.582971384Z [agentteams-hermes-worker 2026-08-12 03:50:10]   Hermes venv: /opt/venv/hermes
+2026-08-12T03:50:10.606514284Z [agentteams-hermes-worker 2026-08-12 03:50:10] Background readiness reporter started (PID: 22)
+2026-08-12T03:50:11.132438993Z ╭─────────────────────────── Starting ───────────────────────────╮
+2026-08-12T03:50:11.132479722Z │ Hermes Worker                                                  │
+2026-08-12T03:50:11.132485122Z │ Worker: kg-remediation                                         │
+2026-08-12T03:50:11.132488929Z │ HERMES_HOME: /root/agentteams-fs/agents/kg-remediation/.hermes │
+2026-08-12T03:50:11.132492556Z ╰────────────────────────────────────────────────────────────────╯
+2026-08-12T03:50:11.136380086Z Pulling all files from MinIO...
+2026-08-12T03:50:12.114495820Z No Matrix password in MinIO; skipping re-login (E2EE may not survive restart).
+2026-08-12T03:50:12.118330887Z Bridging openclaw.json → hermes config...
+2026-08-12T03:50:12.242130777Z Skills installed: file-sync, find-skills, mcporter, project-participation, 
+2026-08-12T03:50:12.242167578Z task-progress
+2026-08-12T03:50:12.242863102Z Hermes worker initialized.
+2026-08-12T03:50:12.622259060Z Starting hermes gateway (home=/root/agentteams-fs/agents/kg-remediation/.hermes)
+2026-08-12T03:55:13.022611334Z Skills installed: file-sync, find-skills, mcporter, project-participation, 
+2026-08-12T03:55:13.022640681Z task-progress
+2026-08-12T03:50:11.136795700Z 2026-08-12 03:50:11,136 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc alias set agentteams http://agentteams-controller:9000 kg-remediation ****
+2026-08-12T03:50:11.377955270Z 2026-08-12 03:50:11,377 [INFO] hermes_worker.sync: mc stdout (33 chars): 'Added `agentteams` successfully.\n'
+2026-08-12T03:50:11.378021638Z 2026-08-12 03:50:11,377 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/agents/kg-remediation/ /root/agentteams-fs/agents/kg-remediation/ --overwrite --exclude credentials/**
+2026-08-12T03:50:11.619685070Z 2026-08-12 03:50:11,617 [INFO] hermes_worker.sync: mc stdout (2084 chars): '`agentteams/agentteams-storage/agents/kg-remediation/.agentteams-keep` -> `/root/agentteams-fs/agents/kg-remediation/.agentteams-keep`\n`agentteams/agentteams-storage/agents/kg-remediation/SOUL.md` -> '
+2026-08-12T03:50:11.619719677Z 2026-08-12 03:50:11,617 [INFO] hermes_worker.sync: mirror_all: full mirror completed from agentteams/agentteams-storage/agents/kg-remediation/
+2026-08-12T03:50:11.619724777Z 2026-08-12 03:50:11,619 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/shared/ /root/agentteams-fs/agents/kg-remediation/shared/ --overwrite
+2026-08-12T03:50:11.821808074Z 2026-08-12 03:50:11,820 [INFO] hermes_worker.sync: mc stdout (2356 chars): '`agentteams/agentteams-storage/shared/builtins/worker/AGENTS.md` -> `/root/agentteams-fs/agents/kg-remediation/shared/builtins/worker/AGENTS.md`\n`agentteams/agentteams-storage/shared/builtins/worker/s'
+2026-08-12T03:50:11.821858762Z 2026-08-12 03:50:11,820 [INFO] hermes_worker.sync: mirror_all: shared/ mirror completed from agentteams/agentteams-storage/shared/
+2026-08-12T03:50:11.822132662Z 2026-08-12 03:50:11,821 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/openclaw.json
+2026-08-12T03:50:11.938663155Z 2026-08-12 03:50:11,937 [INFO] hermes_worker.sync: mc stdout (9113 chars): '{\n  "agents": {\n    "defaults": {\n      "maxConcurrent": 4,\n      "memorySearch": {\n        "model": "nvidia/nemotron-3-embed-1b",\n        "provider": "openai",\n        "remote": {\n          "apiKey":'
+2026-08-12T03:50:11.938729814Z 2026-08-12 03:50:11,938 [INFO] hermes_worker.sync: openclaw.json raw content (9113 chars): '{\n  "agents": {\n    "defaults": {\n      "maxConcurrent": 4,\n      "memorySearch": {\n        "model": "nvidia/nemotron-3-embed-1b",\n        "provider": "openai",\n        "remote": {\n          "apiKey": "****",\n          "baseUrl": "http://agentteams-controller:8080/v1"\n        }\n      },\n      "model": {\n        "primary": "agentteams-gateway/openai/gpt-oss-120b"\n      },\n      "models": {\n        "agentteams-gateway/MiniMax-M2.5": {\n   '
+2026-08-12T03:50:11.989560521Z 2026-08-12 03:50:11,988 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/credentials/matrix/password
+2026-08-12T03:50:12.113478000Z 2026-08-12 03:50:12,113 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/credentials/matrix/password: **** <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/credentials/matrix/password`. Object does not exist.
+2026-08-12T03:50:12.113520752Z 
+2026-08-12T03:50:12.123339885Z 2026-08-12 03:50:12,122 [INFO] hermes_worker.bridge: bridge: wrote 17 env keys, model=openai/gpt-oss-120b, matrix=True
+2026-08-12T03:50:12.125009245Z 2026-08-12 03:50:12,124 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc ls --recursive agentteams/agentteams-storage/agents/kg-remediation/skills/
+2026-08-12T03:50:12.226699342Z 2026-08-12 03:50:12,226 [INFO] hermes_worker.sync: mc stdout (559 chars): '[2026-08-12 03:50:08 UTC] 2.3KiB STANDARD file-sync/SKILL.md\n[2026-08-12 03:50:08 UTC] 4.7KiB STANDARD file-sync/scripts/hermes-sync.py\n[2026-08-12 03:50:08 UTC] 1.6KiB STANDARD file-sync/scripts/push'
+2026-08-12T03:50:12.808308586Z 2026-08-12 03:50:12,807 [INFO] tools.tirith_security: tirith not found — downloading latest release for x86_64-unknown-linux-gnu...
+2026-08-12T03:50:12.817385253Z 2026-08-12 03:50:12,816 [INFO] gateway.run: Starting Hermes Gateway...
+2026-08-12T03:50:12.818838043Z 2026-08-12 03:50:12,817 [INFO] gateway.run: Session storage: /root/agentteams-fs/agents/kg-remediation/.hermes/sessions
+2026-08-12T03:50:13.121883409Z 2026-08-12 03:50:13,121 [INFO] gateway.run: Connecting to matrix...
+2026-08-12T03:50:13.203204842Z 2026-08-12 03:50:13,202 [INFO] gateway.platforms._matrix_native: Matrix: using access token for @kg-remediation:matrix-local.agentteams.io:18080 (device FA1KTQY1UC)
+2026-08-12T03:50:13.217817515Z 2026-08-12 03:50:13,217 [INFO] gateway.platforms._matrix_native: Matrix: initial sync complete, joined 2 rooms
+2026-08-12T03:50:13.237996406Z 2026-08-12 03:50:13,237 [INFO] gateway.run: ✓ matrix connected
+2026-08-12T03:50:13.239755604Z 2026-08-12 03:50:13,238 [INFO] gateway.run: 1 hook(s) loaded
+2026-08-12T03:50:13.239790000Z 2026-08-12 03:50:13,239 [INFO] gateway.run: Gateway running with 1 platform(s)
+2026-08-12T03:50:13.250162126Z 2026-08-12 03:50:13,249 [INFO] gateway.run: Channel directory built: 0 target(s)
+2026-08-12T03:50:13.251061403Z 2026-08-12 03:50:13,250 [INFO] gateway.run: Press Ctrl+C to stop
+2026-08-12T03:50:13.286024802Z 2026-08-12 03:50:13,283 [INFO] gateway.run: Cron ticker started (interval=60s)
+2026-08-12T03:50:15.660094926Z worker/kg-remediation reported ready
+2026-08-12T03:50:17.362059642Z 2026-08-12 03:50:17,361 [INFO] tools.tirith_security: cosign not on PATH — installing tirith with SHA-256 verification only (install cosign for full supply chain verification)
+2026-08-12T03:50:17.635316250Z 2026-08-12 03:50:17,635 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway.pid
+2026-08-12T03:50:17.671405416Z 2026-08-12 03:50:17,671 [INFO] tools.tirith_security: tirith installed to /root/agentteams-fs/agents/kg-remediation/.hermes/bin/tirith (SHA-256 only)
+2026-08-12T03:50:17.698898006Z 2026-08-12 03:50:17,698 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/.hermes/gateway.pid: mc.bin: <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway.pid`. Object does not exist.
+2026-08-12T03:50:17.698935679Z 
+2026-08-12T03:50:17.699332887Z 2026-08-12 03:50:17,699 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cp /root/agentteams-fs/agents/kg-remediation/.hermes/gateway.pid agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway.pid
+2026-08-12T03:50:17.790614706Z 2026-08-12 03:50:17,790 [INFO] hermes_worker.sync: mc stdout (333 chars): '`/root/agentteams-fs/agents/kg-remediation/.hermes/gateway.pid` -> `agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway.pid`\n┌───────┬─────────────┬──────────┬────────────┐\n│ Total │ T'
+2026-08-12T03:50:17.791339148Z 2026-08-12 03:50:17,791 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/.hermes/state.db
+2026-08-12T03:50:17.862115562Z 2026-08-12 03:50:17,861 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/.hermes/state.db: mc.bin: <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/.hermes/state.db`. Object does not exist.
+2026-08-12T03:50:17.862149778Z 
+2026-08-12T03:50:17.862768597Z 2026-08-12 03:50:17,862 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cp /root/agentteams-fs/agents/kg-remediation/.hermes/state.db agentteams/agentteams-storage/agents/kg-remediation/.hermes/state.db
+2026-08-12T03:50:17.952418003Z 2026-08-12 03:50:17,951 [INFO] hermes_worker.sync: mc stdout (347 chars): '`/root/agentteams-fs/agents/kg-remediation/.hermes/state.db` -> `agentteams/agentteams-storage/agents/kg-remediation/.hermes/state.db`\n┌──────────┬─────────────┬──────────┬──────────────┐\n│ Total    │'
+2026-08-12T03:50:17.953020692Z 2026-08-12 03:50:17,952 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway_state.json
+2026-08-12T03:50:18.049718074Z 2026-08-12 03:50:18,049 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/.hermes/gateway_state.json: mc.bin: <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway_state.json`. Object does not exist.
+2026-08-12T03:50:18.049790344Z 
+2026-08-12T03:50:18.051692875Z 2026-08-12 03:50:18,051 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cp /root/agentteams-fs/agents/kg-remediation/.hermes/gateway_state.json agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway_state.json
+2026-08-12T03:50:18.186788325Z 2026-08-12 03:50:18,186 [INFO] hermes_worker.sync: mc stdout (351 chars): '`/root/agentteams-fs/agents/kg-remediation/.hermes/gateway_state.json` -> `agentteams/agentteams-storage/agents/kg-remediation/.hermes/gateway_state.json`\n┌───────┬─────────────┬──────────┬───────────'
+2026-08-12T03:50:18.187489894Z 2026-08-12 03:50:18,187 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json
+2026-08-12T03:50:18.256580938Z 2026-08-12 03:50:18,256 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/.hermes/channel_directory.json: mc.bin: <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json`. Object does not exist.
+2026-08-12T03:50:18.256620224Z 
+2026-08-12T03:50:18.257096256Z 2026-08-12 03:50:18,256 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cp /root/agentteams-fs/agents/kg-remediation/.hermes/channel_directory.json agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json
+2026-08-12T03:50:18.368262334Z 2026-08-12 03:50:18,367 [INFO] hermes_worker.sync: mc stdout (359 chars): '`/root/agentteams-fs/agents/kg-remediation/.hermes/channel_directory.json` -> `agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json`\n┌───────┬─────────────┬──────────┬───'
+2026-08-12T03:50:18.376811806Z 2026-08-12 03:50:18,376 [INFO] hermes_worker.sync: FileSync push: uploaded ['.hermes/gateway.pid', '.hermes/state.db', '.hermes/gateway_state.json', '.hermes/channel_directory.json']
+2026-08-12T03:54:13.575532553Z 2026-08-12 03:54:13,575 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json
+2026-08-12T03:54:13.609060641Z 2026-08-12 03:54:13,608 [INFO] hermes_worker.sync: mc stdout (399 chars): '{\n  "updated_at": "2026-08-12T03:50:13.241323",\n  "platforms": {\n    "telegram": [],\n    "discord": [],\n    "whatsapp": [],\n    "slack": [],\n    "signal": [],\n    "mattermost": [],\n    "matrix": [],\n '
+2026-08-12T03:54:13.609378776Z 2026-08-12 03:54:13,609 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cp /root/agentteams-fs/agents/kg-remediation/.hermes/channel_directory.json agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json
+2026-08-12T03:54:13.647269726Z 2026-08-12 03:54:13,647 [INFO] hermes_worker.sync: mc stdout (359 chars): '`/root/agentteams-fs/agents/kg-remediation/.hermes/channel_directory.json` -> `agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json`\n┌───────┬─────────────┬──────────┬───'
+2026-08-12T03:54:13.649848742Z 2026-08-12 03:54:13,649 [INFO] hermes_worker.sync: FileSync push: uploaded ['.hermes/channel_directory.json']
+2026-08-12T03:55:12.610081741Z 2026-08-12 03:55:12,609 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/openclaw.json
+2026-08-12T03:55:12.652704604Z 2026-08-12 03:55:12,652 [INFO] hermes_worker.sync: mc stdout (9113 chars): '{\n  "agents": {\n    "defaults": {\n      "maxConcurrent": 4,\n      "memorySearch": {\n        "model": "nvidia/nemotron-3-embed-1b",\n        "provider": "openai",\n        "remote": {\n          "apiKey":'
+2026-08-12T03:55:12.653958695Z 2026-08-12 03:55:12,653 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/config/mcporter.json
+2026-08-12T03:55:12.692230779Z 2026-08-12 03:55:12,691 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/config/mcporter.json: mc.bin: <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/config/mcporter.json`. Object does not exist.
+2026-08-12T03:55:12.692252952Z 
+2026-08-12T03:55:12.692435656Z 2026-08-12 03:55:12,692 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/mcporter-servers.json
+2026-08-12T03:55:12.726741638Z 2026-08-12 03:55:12,726 [INFO] hermes_worker.sync: mc cat failed for agents/kg-remediation/mcporter-servers.json: mc.bin: <ERROR> Unable to read from `agentteams/agentteams-storage/agents/kg-remediation/mcporter-servers.json`. Object does not exist.
+2026-08-12T03:55:12.726764232Z 
+2026-08-12T03:55:12.726937087Z 2026-08-12 03:55:12,726 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc ls --recursive agentteams/agentteams-storage/agents/kg-remediation/skills/
+2026-08-12T03:55:12.761870706Z 2026-08-12 03:55:12,761 [INFO] hermes_worker.sync: mc stdout (559 chars): '[2026-08-12 03:50:08 UTC] 2.3KiB STANDARD file-sync/SKILL.md\n[2026-08-12 03:50:08 UTC] 4.7KiB STANDARD file-sync/scripts/hermes-sync.py\n[2026-08-12 03:50:08 UTC] 1.6KiB STANDARD file-sync/scripts/push'
+2026-08-12T03:55:12.762182478Z 2026-08-12 03:55:12,762 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/agents/kg-remediation/skills/file-sync/ /root/agentteams-fs/agents/kg-remediation/skills/file-sync/ --overwrite
+2026-08-12T03:55:12.797702352Z 2026-08-12 03:55:12,797 [INFO] hermes_worker.sync: mc stdout (172 chars): '┌───────┬─────────────┬──────────┬───────┐\n│ Total │ Transferred │ Duration │ Speed │\n│ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │\n└───────┴─────────────┴──────────┴───────┘\n'
+2026-08-12T03:55:12.798440532Z 2026-08-12 03:55:12,798 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/agents/kg-remediation/skills/find-skills/ /root/agentteams-fs/agents/kg-remediation/skills/find-skills/ --overwrite
+2026-08-12T03:55:12.834090238Z 2026-08-12 03:55:12,833 [INFO] hermes_worker.sync: mc stdout (172 chars): '┌───────┬─────────────┬──────────┬───────┐\n│ Total │ Transferred │ Duration │ Speed │\n│ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │\n└───────┴─────────────┴──────────┴───────┘\n'
+2026-08-12T03:55:12.834530570Z 2026-08-12 03:55:12,834 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/agents/kg-remediation/skills/mcporter/ /root/agentteams-fs/agents/kg-remediation/skills/mcporter/ --overwrite
+2026-08-12T03:55:12.869388311Z 2026-08-12 03:55:12,869 [INFO] hermes_worker.sync: mc stdout (172 chars): '┌───────┬─────────────┬──────────┬───────┐\n│ Total │ Transferred │ Duration │ Speed │\n│ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │\n└───────┴─────────────┴──────────┴───────┘\n'
+2026-08-12T03:55:12.869826421Z 2026-08-12 03:55:12,869 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/agents/kg-remediation/skills/project-participation/ /root/agentteams-fs/agents/kg-remediation/skills/project-participation/ --overwrite
+2026-08-12T03:55:12.905545249Z 2026-08-12 03:55:12,905 [INFO] hermes_worker.sync: mc stdout (172 chars): '┌───────┬─────────────┬──────────┬───────┐\n│ Total │ Transferred │ Duration │ Speed │\n│ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │\n└───────┴─────────────┴──────────┴───────┘\n'
+2026-08-12T03:55:12.906164036Z 2026-08-12 03:55:12,905 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/agents/kg-remediation/skills/task-progress/ /root/agentteams-fs/agents/kg-remediation/skills/task-progress/ --overwrite
+2026-08-12T03:55:12.941350846Z 2026-08-12 03:55:12,941 [INFO] hermes_worker.sync: mc stdout (172 chars): '┌───────┬─────────────┬──────────┬───────┐\n│ Total │ Transferred │ Duration │ Speed │\n│ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │\n└───────┴─────────────┴──────────┴───────┘\n'
+2026-08-12T03:55:12.941979133Z 2026-08-12 03:55:12,941 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc mirror agentteams/agentteams-storage/shared/ /root/agentteams-fs/agents/kg-remediation/shared/ --overwrite
+2026-08-12T03:55:12.981349282Z 2026-08-12 03:55:12,981 [INFO] hermes_worker.sync: mc stdout (172 chars): '┌───────┬─────────────┬──────────┬───────┐\n│ Total │ Transferred │ Duration │ Speed │\n│ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │\n└───────┴─────────────┴──────────┴───────┘\n'
+2026-08-12T03:55:12.981916665Z 2026-08-12 03:55:12,981 [INFO] hermes_worker.sync: FileSync: files changed: ['skills/file-sync/', 'skills/find-skills/', 'skills/mcporter/', 'skills/project-participation/', 'skills/task-progress/', 'shared/']
+2026-08-12T03:55:12.982151537Z 2026-08-12 03:55:12,982 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc ls --recursive agentteams/agentteams-storage/agents/kg-remediation/skills/
+2026-08-12T03:55:13.017396752Z 2026-08-12 03:55:13,017 [INFO] hermes_worker.sync: mc stdout (559 chars): '[2026-08-12 03:50:08 UTC] 2.3KiB STANDARD file-sync/SKILL.md\n[2026-08-12 03:50:08 UTC] 4.7KiB STANDARD file-sync/scripts/hermes-sync.py\n[2026-08-12 03:50:08 UTC] 1.6KiB STANDARD file-sync/scripts/push'
+2026-08-12T03:59:13.878238717Z 2026-08-12 03:59:13,877 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cat agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json
+2026-08-12T03:59:13.913937155Z 2026-08-12 03:59:13,913 [INFO] hermes_worker.sync: mc stdout (399 chars): '{\n  "updated_at": "2026-08-12T03:54:13.282858",\n  "platforms": {\n    "telegram": [],\n    "discord": [],\n    "whatsapp": [],\n    "slack": [],\n    "signal": [],\n    "mattermost": [],\n    "matrix": [],\n '
+2026-08-12T03:59:13.914382128Z 2026-08-12 03:59:13,914 [INFO] hermes_worker.sync: mc cmd: /usr/local/bin/mc cp /root/agentteams-fs/agents/kg-remediation/.hermes/channel_directory.json agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json
+2026-08-12T03:59:13.962669349Z 2026-08-12 03:59:13,962 [INFO] hermes_worker.sync: mc stdout (359 chars): '`/root/agentteams-fs/agents/kg-remediation/.hermes/channel_directory.json` -> `agentteams/agentteams-storage/agents/kg-remediation/.hermes/channel_directory.json`\n┌───────┬─────────────┬──────────┬───'
+2026-08-12T03:59:13.966687183Z 2026-08-12 03:59:13,966 [INFO] hermes_worker.sync: FileSync push: uploaded ['.hermes/channel_directory.json']

@@ -1,0 +1,24 @@
+[
+  {
+    "rule_id": "KAOGONG-ATTR-010",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-015",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "code=UNKNOWN_VALUE",
+    "threshold": "code ∈ ['A10', 'A20', 'A30', 'B10']",
+    "passed": false
+  }
+]

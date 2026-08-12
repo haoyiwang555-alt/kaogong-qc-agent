@@ -1,0 +1,8 @@
+AgentTeams Debug Log
+Exported at: 20260812-123959
+Range: last 8h (since 2026-08-11T20:39:59.341666+00:00)
+PII redaction: on
+
+Matrix messages: 435 messages from 8 rooms
+Agent sessions: 95 events from 7 sessions
+Container diagnostics: 6 containers

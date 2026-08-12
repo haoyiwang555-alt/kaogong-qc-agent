@@ -1,0 +1,35 @@
+[
+  {
+    "rule_id": "KAOGONG-TOPO-007",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 3,
+    "check_type": "pseudo_node",
+    "geom": "POINT(2500.000 850.000)",
+    "measured_value": "同属性线段无意义分割(共线相接)",
+    "threshold": "deg=2 且两侧共线",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-010",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-015",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "code=UNKNOWN_VALUE",
+    "threshold": "code ∈ ['A10', 'A20', 'A30', 'B10']",
+    "passed": false
+  }
+]

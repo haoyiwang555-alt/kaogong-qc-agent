@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考工 PoC · qa_finding 判定台账</title>
+<style>
+:root{
+  --bg0:#07090d;--bg1:#0b0f16;--glass:rgba(20,26,38,.55);--card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+  --txt:#f2f5f9;--txt-2:rgba(242,245,249,.72);--txt-3:rgba(242,245,249,.45);
+  --blue:#0a84ff;--blue-soft:#5ac8fa;--green:#30d158;--green-soft:#7be0a0;--amber:#ff9f0a;--amber-soft:#ffd60a;--red:#ff453a;--red-soft:#ff6961;--violet:#bf5af2;--cyan:#64d2ff;
+  --radius:20px;--radius-sm:12px;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04) inset;
+  --font:-apple-system,"SF Pro Display","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg0);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 15% 0%,rgba(191,90,242,.12),transparent 60%),radial-gradient(50% 40% at 85% 10%,rgba(10,132,255,.12),transparent 60%)}
+.wrap{max-width:1240px;margin:0 auto;padding:48px 24px 80px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--blue-soft);font-size:13px;font-weight:600;margin-bottom:22px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.head .mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--violet),var(--blue));box-shadow:var(--shadow)}
+h1{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.fail{display:inline-block;background:rgba(255,69,58,.16);color:var(--red-soft);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px;margin-left:10px;vertical-align:middle}
+.meta{color:var(--txt-3);font-size:12.5px;margin-bottom:26px}
+.meta b{color:var(--txt-2)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);overflow:hidden}
+.card-b{padding:22px 24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{padding:16px;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--line);text-align:center}
+.stat .k{font-size:11px;color:var(--txt-3);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.stat .v{font-size:24px;font-weight:900;margin-top:4px}
+.stat .v.g{color:var(--green-soft)}
+.stat .v.r{color:var(--red-soft)}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px}
+.tbl thead th{position:sticky;top:0;text-align:left;font-size:11px;font-weight:700;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px;padding:11px 12px;border-bottom:1px solid var(--line);background:rgba(10,10,14,.85)}
+.tbl tbody td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--txt-2);white-space:nowrap}
+.tbl tbody tr:hover{background:rgba(255,255,255,.03)}
+.tbl .mono{font-family:var(--mono);font-size:11.5px;color:var(--txt)}
+.tbl .rule{font-family:var(--mono);font-size:11.5px;color:var(--blue-soft)}
+.tbl .u{font-weight:800}
+.ct{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px}
+.ct-topo{background:rgba(10,132,255,.14);color:var(--blue-soft)}
+.ct-attr{background:rgba(191,90,242,.14);color:var(--violet)}
+.ct-comp{background:rgba(48,209,88,.14);color:var(--green-soft)}
+.foot{margin-top:22px;color:var(--txt-3);font-size:12px;line-height:1.7}
+.foot b{color:var(--txt-2)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回演示 WebUI</a>
+  <div class="head"><div class="mark">账</div><h1>考工 PoC · qa_finding 判定台账 <span class="fail">FAIL 23</span></h1></div>
+  <div class="meta">数据源：04_项目源码/evidence/poc_run_snapshot/findings_all.json（AgentTeams 多 Agent 真实运行输出）· 2026-08-12 · 坐标系统 EPSG:4547/4548</div>
+
+  <div class="card">
+    <div class="card-b">
+      <div class="stats">
+        <div class="stat"><div class="k">判定总数</div><div class="v">23</div></div>
+        <div class="stat"><div class="k">真阳性 TP</div><div class="v g">21</div></div>
+        <div class="stat"><div class="k">误报 FP</div><div class="v g">0</div></div>
+        <div class="stat"><div class="k">漏报 FN</div><div class="v g">0</div></div>
+        <div class="stat"><div class="k">覆盖错误要素</div><div class="v">27</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>规则编号</th><th>图幅</th><th>图层</th><th>要素 ID</th><th>检查类型</th><th>几何定位</th><th>实测值</th><th>阈值 / 限差</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot">QA-Ledger 表：<b>qa_task / qa_unit / qa_ruleset / qa_finding / qa_verdict / qa_action / qa_memory / audit_log</b>；qa_verdict 仅 INSERT（触发器禁止 UPDATE/DELETE）。</div>
+</div>
+
+<script>
+const ROWS = [
+["KAOGONG-TOPO-006","A","road","6","dangle","topo","POINT(850.000 600.000)","endpoint (850.0,600.0) 未连接","tolerance=1.0m"],
+["KAOGONG-TOPO-006","B","road","1","dangle","topo","POINT(1015.000 250.000)","endpoint (1015.0,250.0) 未连接","tolerance=1.0m"],
+["KAOGONG-TOPO-006","B","road","5","dangle","topo","POINT(1250.000 600.000)","endpoint (1250.0,600.0) 未连接","tolerance=1.0m"],
+["KAOGONG-TOPO-006","D","road","2","dangle","topo","POINT(3015.000 550.000)","endpoint (3015.0,550.0) 未连接","tolerance=1.0m"],
+["KAOGONG-TOPO-006","D","road","5","dangle","topo","POINT(3550.000 600.000)","endpoint (3550.0,600.0) 未连接","tolerance=1.0m"],
+["KAOGONG-TOPO-007","B","road","2","pseudo_node","topo","POINT(1500.000 550.000)","同属性线段无意义分割(共线相接)","deg=2 且两侧共线"],
+["KAOGONG-TOPO-007","C","road","3","pseudo_node","topo","POINT(2500.000 850.000)","同属性线段无意义分割(共线相接)","deg=2 且两侧共线"],
+["KAOGONG-TOPO-007","E","road","1","pseudo_node","topo","POINT(500.000 1250.000)","同属性线段无意义分割(共线相接)","deg=2 且两侧共线"],
+["KAOGONG-TOPO-008","A","building","11","overlap","topo","POINT(884.124 417.957)","overlap_area=1496.1 m2","overlap_area &gt; 0.01 m2"],
+["KAOGONG-TOPO-008","D","building","11","overlap","topo","POINT(3866.880 430.076)","overlap_area=2333.6 m2","overlap_area &gt; 0.01 m2"],
+["KAOGONG-TOPO-008","E","building","11","overlap","topo","POINT(790.732 1264.928)","overlap_area=1270.5 m2","overlap_area &gt; 0.01 m2"],
+["KAOGONG-COMP-009","B","road","1","edge_gap","comp","POINT(1015.000 250.000)","接边端点距边界 15.0m 未衔接","tolerance=15.0m"],
+["KAOGONG-COMP-009","D","road","2","edge_gap","comp","POINT(3015.000 550.000)","接边端点距边界 15.0m 未衔接","tolerance=15.0m"],
+["KAOGONG-ATTR-012","A","building","3","case_whitespace","attr","—","name='  新华大厦  '","规范大小写且无首尾空格"],
+["KAOGONG-ATTR-013","A","building","1","null_attr","attr","—","name=&lt;空&gt;","必填属性 name 不得为空"],
+["KAOGONG-ATTR-011","B","building","2","out_of_domain","attr","—","material=UNKNOWN_VALUE","material ∈ ['concrete', 'brick', 'steel', 'wood']"],
+["KAOGONG-ATTR-012","B","building","3","case_whitespace","attr","—","name='hefei Railway Station'","规范大小写且无首尾空格"],
+["KAOGONG-ATTR-010","C","road","1","null_attr","attr","—","name=&lt;空&gt;","必填属性 name 不得为空"],
+["KAOGONG-ATTR-015","C","road","2","out_of_domain","attr","—","code=UNKNOWN_VALUE","code ∈ ['A10', 'A20', 'A30', 'B10']"],
+["KAOGONG-ATTR-010","D","road","1","null_attr","attr","—","name=&lt;空&gt;","必填属性 name 不得为空"],
+["KAOGONG-ATTR-012","D","building","3","case_whitespace","attr","—","name=' 中心广场'","规范大小写且无首尾空格"],
+["KAOGONG-ATTR-011","E","building","2","out_of_domain","attr","—","use=military_zone","use ∈ ['residential', 'commercial', 'industrial', 'public']"],
+["KAOGONG-ATTR-012","E","building","3","case_whitespace","attr","—","name='ZHONGSHAN ROAD'","规范大小写且无首尾空格"]
+];
+const tbody=document.getElementById("rows");
+ROWS.forEach(r=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td class="rule">${r[0]}</td><td class="u">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="ct ct-${r[5]}">${r[4]}</span></td><td class="mono">${r[6]}</td><td>${r[7]}</td><td class="mono">${r[8]}</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+[
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "A",
+    "layer": "road",
+    "feature_id": 6,
+    "check_type": "dangle",
+    "geom": "POINT(850.000 600.000)",
+    "measured_value": "endpoint (850.0,600.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-008",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 11,
+    "check_type": "overlap",
+    "geom": "POINT(884.124 417.957)",
+    "measured_value": "overlap_area=1496.1 m2",
+    "threshold": "overlap_area > 0.01 m2",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='  新华大厦  '",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-013",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  }
+]

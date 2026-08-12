@@ -1,0 +1,73 @@
+{
+  "verdicts": [
+    {
+      "rule_id": "KAOGONG-TOPO-006",
+      "unit_id": "A",
+      "layer": "road",
+      "feature_id": 6,
+      "check_type": "dangle",
+      "geom": "POINT(850.000 600.000)",
+      "measured_value": "endpoint (850.0,600.0) 未连接",
+      "threshold": "tolerance=1.0m",
+      "passed": false,
+      "severity": "B",
+      "needs_human_review": false,
+      "deduction": 5.0,
+      "basis_clause": "GB/T 24356 附录A 逻辑一致性(占位, 待核验)"
+    },
+    {
+      "rule_id": "KAOGONG-TOPO-008",
+      "unit_id": "A",
+      "layer": "building",
+      "feature_id": 11,
+      "check_type": "overlap",
+      "geom": "POINT(884.124 417.957)",
+      "measured_value": "overlap_area=1496.1 m2",
+      "threshold": "overlap_area > 0.01 m2",
+      "passed": false,
+      "severity": "B",
+      "needs_human_review": false,
+      "deduction": 5.0,
+      "basis_clause": "GB/T 24356 附录A 逻辑一致性(占位, 待核验)"
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-012",
+      "unit_id": "A",
+      "layer": "building",
+      "feature_id": 3,
+      "check_type": "case_whitespace",
+      "geom": null,
+      "measured_value": "name='  新华大厦  '",
+      "threshold": "规范大小写且无首尾空格",
+      "passed": false,
+      "severity": "D",
+      "needs_human_review": false,
+      "deduction": 1.0,
+      "basis_clause": "GB/T 24356 附录B 属性精度(占位, 待核验)"
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-013",
+      "unit_id": "A",
+      "layer": "building",
+      "feature_id": 1,
+      "check_type": "null_attr",
+      "geom": null,
+      "measured_value": "name=<空>",
+      "threshold": "必填属性 name 不得为空",
+      "passed": false,
+      "severity": "C",
+      "needs_human_review": false,
+      "deduction": 2.0,
+      "basis_clause": "GB/T 24356 附录B 属性精度(占位, 待核验)"
+    }
+  ],
+  "scores": {
+    "A": {
+      "unit_score": 87.0,
+      "batch_grade": "良",
+      "findings": 4,
+      "deduction": 13.0
+    }
+  },
+  "needs_human_review_rules": []
+}

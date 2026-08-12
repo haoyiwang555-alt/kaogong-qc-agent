@@ -1,0 +1,1207 @@
+2026-08-12T03:50:05.115050123Z [agentteams-worker 2026-08-12 03:50:05] Configuring mc alias for static storage credentials (agentteams)...
+2026-08-12T03:50:05.208030203Z Added `agentteams` successfully.
+2026-08-12T03:50:05.223136153Z [agentteams-worker 2026-08-12 03:50:05] Pulling Worker config from centralized storage...
+2026-08-12T03:50:05.312404410Z `agentteams/agentteams-storage/agents/kg-adjudicator/.agentteams-keep` -> `/root/agentteams-fs/agents/kg-adjudicator/.agentteams-keep`
+2026-08-12T03:50:05.312843307Z `agentteams/agentteams-storage/agents/kg-adjudicator/IDENTITY.md` -> `/root/agentteams-fs/agents/kg-adjudicator/IDENTITY.md`
+2026-08-12T03:50:05.313006231Z `agentteams/agentteams-storage/agents/kg-adjudicator/AGENTS.md` -> `/root/agentteams-fs/agents/kg-adjudicator/AGENTS.md`
+2026-08-12T03:50:05.313448626Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/root/agentteams-fs/agents/kg-adjudicator/openclaw.json`
+2026-08-12T03:50:05.313761151Z `agentteams/agentteams-storage/agents/kg-adjudicator/SOUL.md` -> `/root/agentteams-fs/agents/kg-adjudicator/SOUL.md`
+2026-08-12T03:50:05.314116533Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/file-sync/scripts/agentteams-sync.sh` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/file-sync/scripts/agentteams-sync.sh`
+2026-08-12T03:50:05.315001547Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/find-skills/scripts/agentteams-find-skill.sh` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/find-skills/scripts/agentteams-find-skill.sh`
+2026-08-12T03:50:05.315036404Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/file-sync/SKILL.md` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/file-sync/SKILL.md`
+2026-08-12T03:50:05.315381261Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/find-skills/SKILL.md` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/find-skills/SKILL.md`
+2026-08-12T03:50:05.319079437Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/mcporter/SKILL.md` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/mcporter/SKILL.md`
+2026-08-12T03:50:05.320380171Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/project-participation/SKILL.md` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/project-participation/SKILL.md`
+2026-08-12T03:50:05.321542878Z `agentteams/agentteams-storage/agents/kg-adjudicator/skills/task-progress/SKILL.md` -> `/root/agentteams-fs/agents/kg-adjudicator/skills/task-progress/SKILL.md`
+2026-08-12T03:50:05.329304461Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:50:05.329330591Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:50:05.329334379Z │ 52.28 KiB │ 52.28 KiB   │ 00m00s   │ 1.46 MiB/s │
+2026-08-12T03:50:05.329337244Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:50:05.407624285Z `agentteams/agentteams-storage/shared/builtins/worker/AGENTS.md` -> `/root/agentteams-fs/shared/builtins/worker/AGENTS.md`
+2026-08-12T03:50:05.408060948Z `agentteams/agentteams-storage/shared/builtins/worker/skills/file-sync/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/file-sync/SKILL.md`
+2026-08-12T03:50:05.408097519Z `agentteams/agentteams-storage/shared/builtins/worker/skills/file-sync/scripts/agentteams-sync.sh` -> `/root/agentteams-fs/shared/builtins/worker/skills/file-sync/scripts/agentteams-sync.sh`
+2026-08-12T03:50:05.408183165Z `agentteams/agentteams-storage/shared/builtins/worker/skills/find-skills/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/find-skills/SKILL.md`
+2026-08-12T03:50:05.409891136Z `agentteams/agentteams-storage/shared/builtins/worker/skills/find-skills/scripts/agentteams-find-skill.sh` -> `/root/agentteams-fs/shared/builtins/worker/skills/find-skills/scripts/agentteams-find-skill.sh`
+2026-08-12T03:50:05.410776004Z `agentteams/agentteams-storage/shared/builtins/worker/skills/git-delegation/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/git-delegation/SKILL.md`
+2026-08-12T03:50:05.411976180Z `agentteams/agentteams-storage/shared/builtins/worker/skills/github-operations/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/github-operations/SKILL.md`
+2026-08-12T03:50:05.415266708Z `agentteams/agentteams-storage/shared/builtins/worker/skills/mcporter/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/mcporter/SKILL.md`
+2026-08-12T03:50:05.418306216Z `agentteams/agentteams-storage/shared/builtins/worker/skills/project-participation/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/project-participation/SKILL.md`
+2026-08-12T03:50:05.419648419Z `agentteams/agentteams-storage/shared/knowledge/.gitkeep` -> `/root/agentteams-fs/shared/knowledge/.gitkeep`
+2026-08-12T03:50:05.419809190Z `agentteams/agentteams-storage/shared/builtins/worker/skills/task-progress/SKILL.md` -> `/root/agentteams-fs/shared/builtins/worker/skills/task-progress/SKILL.md`
+2026-08-12T03:50:05.422067503Z `agentteams/agentteams-storage/shared/tasks/.gitkeep` -> `/root/agentteams-fs/shared/tasks/.gitkeep`
+2026-08-12T03:50:05.436028362Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:50:05.436066876Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:50:05.436070774Z │ 58.99 KiB │ 58.99 KiB   │ 00m00s   │ 1.44 MiB/s │
+2026-08-12T03:50:05.436073730Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:50:05.472027811Z [agentteams-worker 2026-08-12 03:50:05] Worker config pulled successfully
+2026-08-12T03:50:05.521717641Z [agentteams-worker 2026-08-12 03:50:05] HOME set to /root/agentteams-fs/agents/kg-adjudicator (workspace files will be synced to MinIO)
+2026-08-12T03:50:05.534861209Z [agentteams-worker 2026-08-12 03:50:05] Local->Remote change-triggered sync started (PID: 65)
+2026-08-12T03:50:05.538480443Z [agentteams-worker 2026-08-12 03:50:05] Remote->Local fallback sync started (Manager-managed files only, every 5m, PID: 69)
+2026-08-12T03:50:05.549414089Z [agentteams-worker 2026-08-12 03:50:05] mcporter config not yet available (will be pulled via file-sync when MCP servers are configured)
+2026-08-12T03:50:05.554669160Z [agentteams-worker 2026-08-12 03:50:05] Starting Worker Agent: kg-adjudicator
+2026-08-12T03:50:05.560742501Z [agentteams-worker 2026-08-12 03:50:05] Cleaned up any orphaned session write locks
+2026-08-12T03:50:05.566634935Z [agentteams-worker 2026-08-12 03:50:05] Cleaned Matrix crypto storage (will re-establish E2EE sessions)
+2026-08-12T03:50:05.631685184Z [agentteams-worker 2026-08-12 03:50:05] No Matrix password found in MinIO, skipping re-login (E2EE may not work after restart)
+2026-08-12T03:50:05.635165689Z [agentteams-worker 2026-08-12 03:50:05] Background readiness reporter started (PID: 98)
+2026-08-12T03:50:13.926652507Z │
+2026-08-12T03:50:13.926717443Z ◇  Config warnings ────────────────────────────────────────────────────────╮
+2026-08-12T03:50:13.926774864Z │                                                                          │
+2026-08-12T03:50:13.926781837Z │  - plugins.entries.matrix: plugin matrix: duplicate plugin id detected;  │
+2026-08-12T03:50:13.926787077Z │    bundled plugin will be overridden by config plugin                    │
+2026-08-12T03:50:13.926792067Z │    (/opt/openclaw/dist-runtime/extensions/matrix/index.js)               │
+2026-08-12T03:50:13.926797037Z │                                                                          │
+2026-08-12T03:50:13.926801475Z ├──────────────────────────────────────────────────────────────────────────╯
+2026-08-12T03:50:13.955205945Z 2026-08-12T03:50:13.953+00:00 [gateway] loading configuration…
+2026-08-12T03:50:14.042706754Z 2026-08-12T03:50:14.042+00:00 [gateway] force: no listeners on port 18799
+2026-08-12T03:50:14.054019340Z 2026-08-12T03:50:14.053+00:00 [gateway] resolving authentication…
+2026-08-12T03:50:14.094062912Z 2026-08-12T03:50:14.091+00:00 [gateway] starting...
+2026-08-12T03:50:15.661005323Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/identity/device.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/identity/device.json`
+2026-08-12T03:50:15.676635088Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:50:15.676668833Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:50:15.676673843Z │ 416 B │ 416 B       │ 00m00s   │ 11.33 KiB/s │
+2026-08-12T03:50:15.676678872Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:50:15.766228555Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T03:50:15.787020895Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:50:15.787064710Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:50:15.787069169Z │ 594 B │ 594 B       │ 00m00s   │ 14.43 KiB/s │
+2026-08-12T03:50:15.787075070Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:50:49.694237807Z 2026-08-12T03:50:49.691+00:00 Registered plugin command: /pair (plugin: device-pair)
+2026-08-12T03:50:49.789614777Z 2026-08-12T03:50:49.788+00:00 Registered plugin command: /dreaming (plugin: memory-core)
+2026-08-12T03:50:49.798170056Z 2026-08-12T03:50:49.796+00:00 Registered plugin command: /phone (plugin: phone-control)
+2026-08-12T03:50:49.807447171Z 2026-08-12T03:50:49.805+00:00 Registered plugin command: /voice (plugin: talk-voice)
+2026-08-12T03:50:49.808805539Z 2026-08-12T03:50:49.808+00:00 [plugins] hook runner initialized with 1 registered hooks
+2026-08-12T03:50:49.810734851Z 2026-08-12T03:50:49.810+00:00 [gateway] [plugins] duplicate plugin id detected; bundled plugin will be overridden by config plugin (/opt/openclaw/dist-runtime/extensions/matrix/index.js) (plugin=matrix, source=/opt/openclaw/dist-runtime/extensions/matrix/index.js)
+2026-08-12T03:50:49.888639371Z 2026-08-12T03:50:49.888+00:00 [gateway] starting HTTP server...
+2026-08-12T03:50:49.911384480Z 2026-08-12T03:50:49.910+00:00 [canvas] host mounted at http://****:18799/__openclaw__/canvas/ (root /root/agentteams-fs/agents/kg-adjudicator/.openclaw/canvas)
+2026-08-12T03:50:49.939026932Z 2026-08-12T03:50:49.938+00:00 [health-monitor] started (interval: 300s, startup-grace: 60s, channel-connect-grace: 120s)
+2026-08-12T03:50:50.052002736Z 2026-08-12T03:50:50.051+00:00 [gateway] agent model: agentteams-gateway/openai/gpt-oss-120b
+2026-08-12T03:50:50.053688357Z 2026-08-12T03:50:50.053+00:00 [gateway] ready (7 plugins: acpx, browser, device-pair, matrix, memory-core, phone-control, talk-voice; 36.0s)
+2026-08-12T03:50:50.055146127Z 2026-08-12T03:50:50.054+00:00 [gateway] log file: /tmp/openclaw/openclaw-2026-08-12.log
+2026-08-12T03:50:50.168040733Z 2026-08-12T03:50:50.167+00:00 [gateway] starting channels and sidecars...
+2026-08-12T03:50:50.995947759Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/tasks/runs.sqlite-wal` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/tasks/runs.sqlite-wal`
+2026-08-12T03:50:51.011252847Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:50:51.011359604Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:50:51.011366297Z │ 88.55 KiB │ 88.55 KiB   │ 00m00s   │ 3.34 MiB/s │
+2026-08-12T03:50:51.011369863Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:50:51.085909634Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/tasks/runs.sqlite` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/tasks/runs.sqlite`
+2026-08-12T03:50:51.096917698Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:50:51.096948197Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:50:51.096951093Z │ 4.00 KiB │ 4.00 KiB    │ 00m00s   │ 162.52 KiB/s │
+2026-08-12T03:50:51.096953237Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:50:51.167267395Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/tasks/runs.sqlite-shm` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/tasks/runs.sqlite-shm`
+2026-08-12T03:50:51.174678251Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:50:51.174721435Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:50:51.174726515Z │ 32.00 KiB │ 32.00 KiB   │ 00m00s   │ 1.81 MiB/s │
+2026-08-12T03:50:51.174729992Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:50:51.198980677Z 2026-08-12T03:50:51.198+00:00 [hooks:loader] Registered hook: boot-md -> gateway:startup
+2026-08-12T03:50:51.207514950Z 2026-08-12T03:50:51.206+00:00 [hooks:loader] Registered hook: bootstrap-extra-files -> agent:bootstrap
+2026-08-12T03:50:51.217913555Z 2026-08-12T03:50:51.217+00:00 [hooks:loader] Registered hook: command-logger -> command
+2026-08-12T03:50:51.968407922Z 2026-08-12T03:50:51.967+00:00 [hooks:loader] Registered hook: session-memory -> command:new, command:reset
+2026-08-12T03:50:51.970169841Z 2026-08-12T03:50:51.969+00:00 [hooks] loaded 4 internal hook handlers
+2026-08-12T03:50:52.087920491Z 2026-08-12T03:50:52.087+00:00 [ws] ← open remoteAddr=**** remotePort=54782 localAddr=**** localPort=18799 endpoint=****:54782->****:18799 conn=94695d8e…acd6
+2026-08-12T03:50:56.223190099Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/devices/pending.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/devices/pending.json`
+2026-08-12T03:50:56.230041302Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:50:56.230067292Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:50:56.230082060Z │ 637 B │ 637 B       │ 00m00s   │ 46.85 KiB/s │
+2026-08-12T03:50:56.230087160Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:50:56.263710071Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/devices/paired.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/devices/paired.json`
+2026-08-12T03:50:56.269853006Z ┌───────┬─────────────┬──────────┬─────────┐
+2026-08-12T03:50:56.269886150Z │ Total │ Transferred │ Duration │ Speed   │
+2026-08-12T03:50:56.269891711Z │ 2 B   │ 2 B         │ 00m00s   │ 145 B/s │
+2026-08-12T03:50:56.269896109Z └───────┴─────────────┴──────────┴─────────┘
+2026-08-12T03:50:56.312091382Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/devices/paired.json.fe347628-0a8c-457d-a2c4-df67283ba76f.tmp` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/devices/paired.json.fe347628-0a8c-457d-a2c4-df67283ba76f.tmp`
+2026-08-12T03:50:56.318536776Z ┌──────────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:50:56.318564620Z │ Total    │ Transferred │ Duration │ Speed       │
+2026-08-12T03:50:56.318568067Z │ 1.16 KiB │ 1.16 KiB    │ 00m00s   │ 78.08 KiB/s │
+2026-08-12T03:50:56.318571123Z └──────────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:50:56.351983400Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/devices/pending.json.83019007-3b6b-42ff-abf7-d0140b65aaca.tmp` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/devices/pending.json.83019007-3b6b-42ff-abf7-d0140b65aaca.tmp`
+2026-08-12T03:50:56.357854508Z ┌───────┬─────────────┬──────────┬─────────┐
+2026-08-12T03:50:56.357882723Z │ Total │ Transferred │ Duration │ Speed   │
+2026-08-12T03:50:56.357887422Z │ 2 B   │ 2 B         │ 00m00s   │ 148 B/s │
+2026-08-12T03:50:56.357891289Z └───────┴─────────────┴──────────┴─────────┘
+2026-08-12T03:50:56.390898148Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:50:56.396644851Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:50:56.396674288Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:50:56.396677814Z │ 260 B │ 260 B       │ 00m00s   │ 21.77 KiB/s │
+2026-08-12T03:50:56.396681021Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:00.600820638Z 2026-08-12T03:51:00.600+00:00 [gateway] device pairing auto-approved device=**** role=operator
+2026-08-12T03:51:00.604188781Z 2026-08-12T03:51:00.603+00:00 [ws] ← connect client=cli version=2026.4.14 mode=cli clientId=cli platform=linux auth=token
+2026-08-12T03:51:00.606405220Z 2026-08-12T03:51:00.606+00:00 [ws] → hello-ok methods=132 events=24 presence=1 stateVersion=1
+2026-08-12T03:51:00.611028306Z 2026-08-12T03:51:00.610+00:00 [ws] ⇄ res ✓ health 1ms cached=true id=f14be634…2fbd
+2026-08-12T03:51:00.625925789Z 2026-08-12T03:51:00.625+00:00 [ws] → close code=1005 durationMs=8543 handshake=connected lastFrameType=req lastFrameMethod=health lastFrameId=f14be634-677e-4461-8d99-d15a4dee2fbd endpoint=****:54782->****:18799
+2026-08-12T03:51:00.791374430Z 2026-08-12T03:51:00.790+00:00 [bedrock-mantle-discovery] Mantle IAM token generation unavailable
+2026-08-12T03:51:01.444750299Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/update-check.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/update-check.json`
+2026-08-12T03:51:01.451140881Z ┌───────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:01.451168705Z │ Total │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:01.451172322Z │ 49 B  │ 49 B        │ 00m00s   │ 3.37 KiB/s │
+2026-08-12T03:51:01.451175327Z └───────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:01.493686614Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:51:01.502550738Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:01.502581938Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:01.502585274Z │ 260 B │ 260 B       │ 00m00s   │ 15.76 KiB/s │
+2026-08-12T03:51:01.502588440Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:01.539511129Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/identity/device-auth.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/identity/device-auth.json`
+2026-08-12T03:51:01.546091372Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:01.546143162Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:01.546146749Z │ 461 B │ 461 B       │ 00m00s   │ 31.97 KiB/s │
+2026-08-12T03:51:01.546166948Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:06.592717293Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/agent/models.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/agent/models.json`
+2026-08-12T03:51:06.599518374Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:06.599553111Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:06.599557730Z │ 9.11 KiB │ 9.11 KiB    │ 00m00s   │ 631.92 KiB/s │
+2026-08-12T03:51:06.599561097Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:07.118377562Z 2026-08-12T03:51:07.117+00:00 [matrix] [default] starting provider (http://agentteams-controller:6167)
+2026-08-12T03:51:08.644015543Z 2026-08-12T03:51:08.643+00:00 [matrix] dm allowlist resolved: @manager:matrix-local.agentteams.io:18080→@manager:matrix-local.agentteams.io:18080, @admin:matrix-local.agentteams.io:18080→@admin:matrix-local.agentteams.io:18080
+2026-08-12T03:51:08.645606769Z 2026-08-12T03:51:08.645+00:00 [matrix] group allowlist resolved: @manager:matrix-local.agentteams.io:18080→@manager:matrix-local.agentteams.io:18080, @admin:matrix-local.agentteams.io:18080→@admin:matrix-local.agentteams.io:18080
+2026-08-12T03:51:08.650512317Z 2026-08-12T03:51:08.650+00:00 [plugins] embedded acpx runtime backend registered (cwd: /root/agentteams-fs/agents/kg-adjudicator)
+2026-08-12T03:51:08.704083165Z 2026-08-12T03:51:08.702+00:00 [browser/server] Browser control listening on http://****:18801/ (auth=token)
+2026-08-12T03:51:08.766681138Z 2026-08-12T03:51:08.766+00:00 [heartbeat] started
+2026-08-12T03:51:08.783877077Z 2026-08-12T03:51:08.783+00:00 [plugins] memory-core: created managed dreaming cron job.
+2026-08-12T03:51:08.788709933Z 2026-08-12T03:51:08.788+00:00 [hooks/boot-md] boot-md skipped for agent startup run
+2026-08-12T03:51:08.806454446Z 2026-08-12T03:51:08.806+00:00 [matrix] auto-join enabled for all invites
+2026-08-12T03:51:09.265372787Z 2026-08-12T03:51:09.264+00:00 [matrix] joined room !kkjSbZPuY0Z7SL5Jvt:matrix-local.agentteams.io:18080
+2026-08-12T03:51:09.266382595Z 2026-08-12T03:51:09.266+00:00 [matrix] joined room !xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080
+2026-08-12T03:51:09.272925309Z 2026-08-12T03:51:09.272+00:00 [MatrixRTCSession !kkjSbZPuY0Z7SL5Jvt:matrix-local.agentteams.io:18080 m.call#ROOM] No membership changes detected for room !kkjSbZPuY0Z7SL5Jvt:matrix-local.agentteams.io:18080
+2026-08-12T03:51:09.273283943Z 2026-08-12T03:51:09.272+00:00 [MatrixRTCSession !xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080 m.call#ROOM] No membership changes detected for room !xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080
+2026-08-12T03:51:09.445582939Z 2026-08-12T03:51:09.445+00:00 [ws] ← open remoteAddr=**** remotePort=49026 localAddr=**** localPort=18799 endpoint=****:49026->****:18799 conn=4b259572…baf3
+2026-08-12T03:51:09.484276467Z 2026-08-12T03:51:09.483+00:00 [ws] ← connect client=gateway-client clientDisplayName=Matrix Native Approvals (default) version=2026.4.14 mode=backend clientId=gateway-client platform=linux auth=token
+2026-08-12T03:51:09.486692303Z 2026-08-12T03:51:09.486+00:00 [ws] → hello-ok methods=132 events=24 presence=2 stateVersion=2
+2026-08-12T03:51:09.490507743Z 2026-08-12T03:51:09.489+00:00 [matrix] connected to gateway
+2026-08-12T03:51:09.511256406Z 2026-08-12T03:51:09.510+00:00 [ws] ⇄ res ✓ exec.approval.list 1ms id=a9c0115b…c6f8
+2026-08-12T03:51:09.515087266Z 2026-08-12T03:51:09.514+00:00 [ws] ⇄ res ✓ plugin.approval.list 1ms id=ebd63349…0748
+2026-08-12T03:51:09.525747000Z 2026-08-12T03:51:09.525+00:00 [ws] → event health seq=1 clients=1 presenceVersion=2 healthVersion=4
+2026-08-12T03:51:11.653067584Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/devices/pending.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/devices/pending.json`
+2026-08-12T03:51:11.660990722Z ┌───────┬─────────────┬──────────┬─────────┐
+2026-08-12T03:51:11.661015359Z │ Total │ Transferred │ Duration │ Speed   │
+2026-08-12T03:51:11.661018536Z │ 2 B   │ 2 B         │ 00m00s   │ 147 B/s │
+2026-08-12T03:51:11.661021491Z └───────┴─────────────┴──────────┴─────────┘
+2026-08-12T03:51:11.696588396Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/devices/paired.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/devices/paired.json`
+2026-08-12T03:51:11.703791841Z ┌──────────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:11.703824956Z │ Total    │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:11.703830767Z │ 1.23 KiB │ 1.23 KiB    │ 00m00s   │ 95.28 KiB/s │
+2026-08-12T03:51:11.703834975Z └──────────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:11.735918288Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:51:11.743179695Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:11.743204263Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:11.743208260Z │ 288 B │ 288 B       │ 00m00s   │ 18.46 KiB/s │
+2026-08-12T03:51:11.743212018Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:11.778764541Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/identity/device-auth.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/identity/device-auth.json`
+2026-08-12T03:51:11.786082519Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:11.786107467Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:11.786110754Z │ 461 B │ 461 B       │ 00m00s   │ 35.56 KiB/s │
+2026-08-12T03:51:11.786113479Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:11.817260034Z `/root/agentteams-fs/agents/kg-adjudicator/cron/jobs.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/cron/jobs.json`
+2026-08-12T03:51:11.822319670Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:11.822343607Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:11.822347655Z │ 791 B │ 791 B       │ 00m00s   │ 65.14 KiB/s │
+2026-08-12T03:51:11.822351151Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:19.935476981Z 2026-08-12T03:51:19.935+00:00 [ws] → event tick seq=2 clients=1
+2026-08-12T03:51:48.800329860Z 2026-08-12T03:51:48.799+00:00 [plugins] embedded acpx runtime backend ready
+2026-08-12T03:51:49.935862122Z 2026-08-12T03:51:49.935+00:00 [ws] → event tick seq=3 clients=1
+2026-08-12T03:51:49.962164761Z 2026-08-12T03:51:49.961+00:00 [ws] → event health seq=4 clients=1 presenceVersion=2 healthVersion=5
+2026-08-12T03:51:51.948004518Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/assets/skill-creator-small.svg` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/assets/skill-creator-small.svg`
+2026-08-12T03:51:51.954812206Z ┌──────────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:51.954836212Z │ Total    │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:51.954840460Z │ 1.29 KiB │ 1.29 KiB    │ 00m00s   │ 99.80 KiB/s │
+2026-08-12T03:51:51.954844108Z └──────────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:51.986877732Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/assets/skill-creator.png` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/assets/skill-creator.png`
+2026-08-12T03:51:51.992064007Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:51.992093204Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:51.992097592Z │ 1.53 KiB │ 1.53 KiB    │ 00m00s   │ 127.97 KiB/s │
+2026-08-12T03:51:51.992101390Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.023976452Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/license.txt` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/license.txt`
+2026-08-12T03:51:52.028889598Z ┌───────────┬─────────────┬──────────┬───────────────┐
+2026-08-12T03:51:52.028923384Z │ Total     │ Transferred │ Duration │ Speed         │
+2026-08-12T03:51:52.028928274Z │ 11.09 KiB │ 11.09 KiB   │ 00m00s   │ 1001.97 KiB/s │
+2026-08-12T03:51:52.028931861Z └───────────┴─────────────┴──────────┴───────────────┘
+2026-08-12T03:51:52.059345782Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/SKILL.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/SKILL.md`
+2026-08-12T03:51:52.064548610Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:52.064579289Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:52.064583097Z │ 21.53 KiB │ 21.53 KiB   │ 00m00s   │ 1.88 MiB/s │
+2026-08-12T03:51:52.064585922Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:52.094800335Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/agents/openai.yaml` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/agents/openai.yaml`
+2026-08-12T03:51:52.100752473Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.100780567Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.100784796Z │ 183 B │ 183 B       │ 00m00s   │ 14.65 KiB/s │
+2026-08-12T03:51:52.100787661Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.131105207Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/references/openai_yaml.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/references/openai_yaml.md`
+2026-08-12T03:51:52.136237437Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.136255301Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.136258949Z │ 2.30 KiB │ 2.30 KiB    │ 00m00s   │ 200.09 KiB/s │
+2026-08-12T03:51:52.136262666Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.170977764Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/scripts/generate_openai_yaml.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/scripts/generate_openai_yaml.py`
+2026-08-12T03:51:52.176401760Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.176423703Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.176427139Z │ 6.46 KiB │ 6.46 KiB    │ 00m00s   │ 574.54 KiB/s │
+2026-08-12T03:51:52.176429995Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.207269223Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/scripts/quick_validate.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/scripts/quick_validate.py`
+2026-08-12T03:51:52.212735772Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.212759438Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.212762804Z │ 3.22 KiB │ 3.22 KiB    │ 00m00s   │ 274.35 KiB/s │
+2026-08-12T03:51:52.212765559Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.243184325Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-creator/scripts/init_skill.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-creator/scripts/init_skill.py`
+2026-08-12T03:51:52.248274392Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:52.248299230Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:52.248303458Z │ 14.26 KiB │ 14.26 KiB   │ 00m00s   │ 1.35 MiB/s │
+2026-08-12T03:51:52.248306564Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:52.278802700Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/assets/skill-installer.png` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/assets/skill-installer.png`
+2026-08-12T03:51:52.284833343Z ┌──────────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.284866788Z │ Total    │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.284871086Z │ 1.06 KiB │ 1.06 KiB    │ 00m00s   │ 90.42 KiB/s │
+2026-08-12T03:51:52.284874653Z └──────────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.315765167Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/assets/skill-installer-small.svg` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/assets/skill-installer-small.svg`
+2026-08-12T03:51:52.320944580Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.320966833Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.320970871Z │ 923 B │ 923 B       │ 00m00s   │ 77.32 KiB/s │
+2026-08-12T03:51:52.320974438Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.352214645Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/SKILL.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/SKILL.md`
+2026-08-12T03:51:52.357030342Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.357055221Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.357060381Z │ 3.29 KiB │ 3.29 KiB    │ 00m00s   │ 289.53 KiB/s │
+2026-08-12T03:51:52.357064349Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.388856581Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/agents/openai.yaml` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/agents/openai.yaml`
+2026-08-12T03:51:52.394147110Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.394173221Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.394177189Z │ 221 B │ 221 B       │ 00m00s   │ 18.70 KiB/s │
+2026-08-12T03:51:52.394180134Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.424596711Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/LICENSE.txt` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/LICENSE.txt`
+2026-08-12T03:51:52.430173628Z ┌───────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.430205910Z │ Total     │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.430209768Z │ 11.09 KiB │ 11.09 KiB   │ 00m00s   │ 940.05 KiB/s │
+2026-08-12T03:51:52.430212643Z └───────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.461093660Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py`
+2026-08-12T03:51:52.466236305Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.466260292Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.466264791Z │ 9.86 KiB │ 9.86 KiB    │ 00m00s   │ 847.35 KiB/s │
+2026-08-12T03:51:52.466268488Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.496101520Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/scripts/github_utils.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/scripts/github_utils.py`
+2026-08-12T03:51:52.500991159Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.501015877Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.501023231Z │ 659 B │ 659 B       │ 00m00s   │ 58.51 KiB/s │
+2026-08-12T03:51:52.501026056Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.531826461Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/skill-installer/scripts/list-skills.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/skill-installer/scripts/list-skills.py`
+2026-08-12T03:51:52.536838559Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.536863277Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.536867325Z │ 2.90 KiB │ 2.90 KiB    │ 00m00s   │ 262.65 KiB/s │
+2026-08-12T03:51:52.536870831Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.567310846Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/assets/openai.png` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/assets/openai.png`
+2026-08-12T03:51:52.574132881Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.574153241Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.574156768Z │ 1.40 KiB │ 1.40 KiB    │ 00m00s   │ 106.05 KiB/s │
+2026-08-12T03:51:52.574159333Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.606169730Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/assets/openai-small.svg` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/assets/openai-small.svg`
+2026-08-12T03:51:52.610845839Z ┌──────────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.610865818Z │ Total    │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.610869966Z │ 1.07 KiB │ 1.07 KiB    │ 00m00s   │ 99.02 KiB/s │
+2026-08-12T03:51:52.610872841Z └──────────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.641358147Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/SKILL.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/SKILL.md`
+2026-08-12T03:51:52.646834708Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.646858675Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.646861981Z │ 5.00 KiB │ 5.00 KiB    │ 00m00s   │ 424.38 KiB/s │
+2026-08-12T03:51:52.646864656Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.679499948Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/agents/openai.yaml` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/agents/openai.yaml`
+2026-08-12T03:51:52.686618411Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:52.686641436Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:52.686645574Z │ 563 B │ 563 B       │ 00m00s   │ 37.93 KiB/s │
+2026-08-12T03:51:52.686648890Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:52.718867141Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/LICENSE.txt` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/LICENSE.txt`
+2026-08-12T03:51:52.724128753Z ┌───────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.724159533Z │ Total     │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.724164553Z │ 10.52 KiB │ 10.52 KiB   │ 00m00s   │ 906.25 KiB/s │
+2026-08-12T03:51:52.724168100Z └───────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.754400510Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/references/gpt-5p4-prompting-guide.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/references/gpt-5p4-prompting-guide.md`
+2026-08-12T03:51:52.759978052Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:52.760009984Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:52.760014273Z │ 17.61 KiB │ 17.61 KiB   │ 00m00s   │ 1.47 MiB/s │
+2026-08-12T03:51:52.760017569Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:52.790754765Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/references/upgrading-to-gpt-5p4.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/references/upgrading-to-gpt-5p4.md`
+2026-08-12T03:51:52.795505733Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.795527345Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.795531333Z │ 8.41 KiB │ 8.41 KiB    │ 00m00s   │ 772.08 KiB/s │
+2026-08-12T03:51:52.795534549Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.825070263Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/openai-docs/references/latest-model.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/openai-docs/references/latest-model.md`
+2026-08-12T03:51:52.830369220Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.830397756Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.830401583Z │ 1.80 KiB │ 1.80 KiB    │ 00m00s   │ 168.41 KiB/s │
+2026-08-12T03:51:52.830405341Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.860315222Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/.codex-system-skills.marker` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/.codex-system-skills.marker`
+2026-08-12T03:51:52.865512601Z ┌───────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:52.865538391Z │ Total │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:52.865541687Z │ 17 B  │ 17 B        │ 00m00s   │ 1.58 KiB/s │
+2026-08-12T03:51:52.865544362Z └───────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:52.896029623Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/assets/imagegen.png` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/assets/imagegen.png`
+2026-08-12T03:51:52.902095497Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.902132068Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.902136035Z │ 1.67 KiB │ 1.67 KiB    │ 00m00s   │ 134.51 KiB/s │
+2026-08-12T03:51:52.902139272Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.932942484Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/assets/imagegen-small.svg` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/assets/imagegen-small.svg`
+2026-08-12T03:51:52.937668010Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:52.937687998Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:52.937691495Z │ 2.82 KiB │ 2.82 KiB    │ 00m00s   │ 277.73 KiB/s │
+2026-08-12T03:51:52.937694261Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:52.968758442Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/SKILL.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/SKILL.md`
+2026-08-12T03:51:52.973863419Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:52.973890351Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:52.973894750Z │ 15.82 KiB │ 15.82 KiB   │ 00m00s   │ 1.35 MiB/s │
+2026-08-12T03:51:52.973899108Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:53.004827612Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/agents/openai.yaml` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/agents/openai.yaml`
+2026-08-12T03:51:53.009850046Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:53.009867961Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:53.009872250Z │ 918 B │ 918 B       │ 00m00s   │ 78.61 KiB/s │
+2026-08-12T03:51:53.009875656Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:53.042609192Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/LICENSE.txt` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/LICENSE.txt`
+2026-08-12T03:51:53.047971451Z ┌───────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.047998063Z │ Total     │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.048013623Z │ 10.52 KiB │ 10.52 KiB   │ 00m00s   │ 888.85 KiB/s │
+2026-08-12T03:51:53.048016639Z └───────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.081154218Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/image-api.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/image-api.md`
+2026-08-12T03:51:53.086178283Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.086202220Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.086206789Z │ 2.44 KiB │ 2.44 KiB    │ 00m00s   │ 184.97 KiB/s │
+2026-08-12T03:51:53.086210336Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.116917763Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/prompting.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/prompting.md`
+2026-08-12T03:51:53.122102185Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.122119960Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.122123346Z │ 6.31 KiB │ 6.31 KiB    │ 00m00s   │ 541.67 KiB/s │
+2026-08-12T03:51:53.122125991Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.152629929Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/sample-prompts.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/sample-prompts.md`
+2026-08-12T03:51:53.157606417Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:53.157629341Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:53.157633319Z │ 14.44 KiB │ 14.44 KiB   │ 00m00s   │ 1.24 MiB/s │
+2026-08-12T03:51:53.157637497Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:53.190811013Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/cli.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/cli.md`
+2026-08-12T03:51:53.195927085Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.195950831Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.195954108Z │ 6.10 KiB │ 6.10 KiB    │ 00m00s   │ 509.92 KiB/s │
+2026-08-12T03:51:53.195966041Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.225508219Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/codex-network.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/references/codex-network.md`
+2026-08-12T03:51:53.232717619Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.232740023Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.232743319Z │ 1.58 KiB │ 1.58 KiB    │ 00m00s   │ 123.06 KiB/s │
+2026-08-12T03:51:53.232746145Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.263796102Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/imagegen/scripts/image_gen.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/imagegen/scripts/image_gen.py`
+2026-08-12T03:51:53.269290199Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:51:53.269313534Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T03:51:53.269317171Z │ 31.11 KiB │ 31.11 KiB   │ 00m00s   │ 2.55 MiB/s │
+2026-08-12T03:51:53.269320347Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:51:53.300014955Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/assets/plugin-creator.png` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/assets/plugin-creator.png`
+2026-08-12T03:51:53.305827889Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.305850172Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.305854491Z │ 1.53 KiB │ 1.53 KiB    │ 00m00s   │ 121.62 KiB/s │
+2026-08-12T03:51:53.305857306Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.336524952Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/assets/plugin-creator-small.svg` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/assets/plugin-creator-small.svg`
+2026-08-12T03:51:53.341201964Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.341222284Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.341225901Z │ 1.29 KiB │ 1.29 KiB    │ 00m00s   │ 127.00 KiB/s │
+2026-08-12T03:51:53.341238004Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.371437995Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/SKILL.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/SKILL.md`
+2026-08-12T03:51:53.376477485Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.376496682Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.376504657Z │ 6.23 KiB │ 6.23 KiB    │ 00m00s   │ 587.40 KiB/s │
+2026-08-12T03:51:53.376508405Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.406513032Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/agents/openai.yaml` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/agents/openai.yaml`
+2026-08-12T03:51:53.411818319Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:53.411842195Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:53.411847075Z │ 343 B │ 343 B       │ 00m00s   │ 29.45 KiB/s │
+2026-08-12T03:51:53.411850822Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:51:53.442908046Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/references/plugin-json-spec.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/references/plugin-json-spec.md`
+2026-08-12T03:51:53.448132627Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.448154820Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.448158126Z │ 6.98 KiB │ 6.98 KiB    │ 00m00s   │ 583.79 KiB/s │
+2026-08-12T03:51:53.448160912Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.478252395Z `/root/agentteams-fs/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/scripts/create_basic_plugin.py` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.codex/skills/.system/plugin-creator/scripts/create_basic_plugin.py`
+2026-08-12T03:51:53.483715271Z ┌───────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T03:51:53.483740590Z │ Total     │ Transferred │ Duration │ Speed        │
+2026-08-12T03:51:53.483744227Z │ 10.21 KiB │ 10.21 KiB   │ 00m00s   │ 892.24 KiB/s │
+2026-08-12T03:51:53.483757433Z └───────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T03:51:53.514332619Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:51:53.521302532Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:51:53.521321920Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:51:53.521326228Z │ 288 B │ 288 B       │ 00m00s   │ 22.64 KiB/s │
+2026-08-12T03:51:53.521329454Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:52:13.603019531Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json`
+2026-08-12T03:52:13.608326342Z ┌───────┬─────────────┬──────────┬─────────┐
+2026-08-12T03:52:13.608348024Z │ Total │ Transferred │ Duration │ Speed   │
+2026-08-12T03:52:13.608352493Z │ 2 B   │ 2 B         │ 00m00s   │ 177 B/s │
+2026-08-12T03:52:13.608355950Z └───────┴─────────────┴──────────┴─────────┘
+2026-08-12T03:52:19.935030960Z 2026-08-12T03:52:19.934+00:00 [ws] → event tick seq=5 clients=1
+2026-08-12T03:52:49.933690322Z 2026-08-12T03:52:49.933+00:00 [ws] → event tick seq=6 clients=1
+2026-08-12T03:52:49.956239651Z 2026-08-12T03:52:49.955+00:00 [ws] → event health seq=7 clients=1 presenceVersion=2 healthVersion=6
+2026-08-12T03:52:53.731978807Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:52:53.740535224Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:52:53.740565853Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:52:53.740572396Z │ 288 B │ 288 B       │ 00m00s   │ 19.74 KiB/s │
+2026-08-12T03:52:53.740578558Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:53:19.933255099Z 2026-08-12T03:53:19.932+00:00 [ws] → event tick seq=8 clients=1
+2026-08-12T03:53:49.932611003Z 2026-08-12T03:53:49.932+00:00 [ws] → event tick seq=9 clients=1
+2026-08-12T03:53:49.954387112Z 2026-08-12T03:53:49.953+00:00 [ws] → event health seq=10 clients=1 presenceVersion=2 healthVersion=7
+2026-08-12T03:53:53.913740506Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:53:53.920859091Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:53:53.920879471Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:53:53.920883378Z │ 288 B │ 288 B       │ 00m00s   │ 23.18 KiB/s │
+2026-08-12T03:53:53.920886063Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:54:19.932013631Z 2026-08-12T03:54:19.931+00:00 [ws] → event tick seq=11 clients=1
+2026-08-12T03:54:49.942643468Z 2026-08-12T03:54:49.942+00:00 [ws] → event tick seq=12 clients=1
+2026-08-12T03:54:49.950722008Z 2026-08-12T03:54:49.950+00:00 [ws] → event health seq=13 clients=1 presenceVersion=2 healthVersion=8
+2026-08-12T03:54:54.090626658Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:54:54.097502552Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:54:54.097525687Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:54:54.097530336Z │ 288 B │ 288 B       │ 00m00s   │ 23.93 KiB/s │
+2026-08-12T03:54:54.097534253Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:55:05.566687657Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T03:55:05.568985289Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T03:55:05.569020427Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T03:55:05.569028823Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.00 MiB/s │
+2026-08-12T03:55:05.569035406Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T03:55:05.663437669Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T03:55:05.663469591Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T03:55:05.663475993Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T03:55:05.663480843Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T03:55:05.700382367Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T03:55:05.700406274Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T03:55:05.700410091Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T03:55:05.700421623Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T03:55:06.232985748Z 2026-08-12T03:55:06.232+00:00 [reload] config change detected; evaluating reload (channels.matrix.groupAllowFrom, channels.matrix.dm.allowFrom)
+2026-08-12T03:55:06.242417219Z 2026-08-12T03:55:06.242+00:00 [reload] config change applied (dynamic reads: channels.matrix.groupAllowFrom, channels.matrix.dm.allowFrom)
+2026-08-12T03:55:09.159622757Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T03:55:09.166318539Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:55:09.166341844Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:55:09.166345251Z │ 594 B │ 594 B       │ 00m00s   │ 50.92 KiB/s │
+2026-08-12T03:55:09.166347916Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:55:19.942648490Z 2026-08-12T03:55:19.942+00:00 [ws] → event tick seq=14 clients=1
+2026-08-12T03:55:50.028865527Z 2026-08-12T03:55:50.028+00:00 [ws] → event tick seq=15 clients=1
+2026-08-12T03:55:50.036963920Z 2026-08-12T03:55:50.036+00:00 [ws] → event health seq=16 clients=1 presenceVersion=2 healthVersion=9
+2026-08-12T03:55:54.298206774Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:55:54.305157249Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:55:54.305182218Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:55:54.305186556Z │ 288 B │ 288 B       │ 00m00s   │ 24.97 KiB/s │
+2026-08-12T03:55:54.305190293Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:56:20.028569258Z 2026-08-12T03:56:20.028+00:00 [ws] → event tick seq=17 clients=1
+2026-08-12T03:56:49.945060739Z 2026-08-12T03:56:49.944+00:00 [ws] → event health seq=18 clients=1 presenceVersion=2 healthVersion=10
+2026-08-12T03:56:50.027393844Z 2026-08-12T03:56:50.026+00:00 [ws] → event tick seq=19 clients=1
+2026-08-12T03:56:54.469987890Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:56:54.477113233Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:56:54.477142439Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:56:54.477160083Z │ 288 B │ 288 B       │ 00m00s   │ 23.74 KiB/s │
+2026-08-12T03:56:54.477164873Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:57:20.027174677Z 2026-08-12T03:57:20.026+00:00 [ws] → event tick seq=20 clients=1
+2026-08-12T03:57:49.942803164Z 2026-08-12T03:57:49.942+00:00 [ws] → event health seq=21 clients=1 presenceVersion=2 healthVersion=11
+2026-08-12T03:57:50.025975977Z 2026-08-12T03:57:50.025+00:00 [ws] → event tick seq=22 clients=1
+2026-08-12T03:57:54.645518427Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:57:54.652616386Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:57:54.652640262Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:57:54.652645702Z │ 288 B │ 288 B       │ 00m00s   │ 23.40 KiB/s │
+2026-08-12T03:57:54.652649530Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:58:20.024711835Z 2026-08-12T03:58:20.024+00:00 [ws] → event tick seq=23 clients=1
+2026-08-12T03:58:49.940982692Z 2026-08-12T03:58:49.940+00:00 [ws] → event health seq=24 clients=1 presenceVersion=2 healthVersion=12
+2026-08-12T03:58:50.024175035Z 2026-08-12T03:58:50.023+00:00 [ws] → event tick seq=25 clients=1
+2026-08-12T03:58:54.843138881Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:58:54.851596802Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:58:54.851623945Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:58:54.851629856Z │ 288 B │ 288 B       │ 00m00s   │ 19.84 KiB/s │
+2026-08-12T03:58:54.851635738Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:59:20.022643615Z 2026-08-12T03:59:20.022+00:00 [ws] → event tick seq=26 clients=1
+2026-08-12T03:59:49.941227999Z 2026-08-12T03:59:49.940+00:00 [ws] → event health seq=27 clients=1 presenceVersion=2 healthVersion=13
+2026-08-12T03:59:50.021460586Z 2026-08-12T03:59:50.020+00:00 [ws] → event tick seq=28 clients=1
+2026-08-12T03:59:50.029877268Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T03:59:50.038266420Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T03:59:50.038296440Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T03:59:50.038330848Z │ 288 B │ 288 B       │ 00m00s   │ 18.61 KiB/s │
+2026-08-12T03:59:50.038334385Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:00:05.722253192Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:00:05.723461618Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:00:05.723471758Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:00:05.723475205Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.52 MiB/s │
+2026-08-12T04:00:05.723477920Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:00:05.792788219Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:00:05.792816344Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:00:05.792820321Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:00:05.792823628Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:00:05.826053413Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:00:05.826079764Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:00:05.826083832Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:00:05.826087169Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:00:10.121975815Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:00:10.129866458Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:00:10.129898400Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:00:10.129903760Z │ 592 B │ 592 B       │ 00m00s   │ 44.48 KiB/s │
+2026-08-12T04:00:10.129907527Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:00:20.020461187Z 2026-08-12T04:00:20.020+00:00 [ws] → event tick seq=29 clients=1
+2026-08-12T04:00:50.021627221Z 2026-08-12T04:00:50.020+00:00 [ws] → event tick seq=30 clients=1
+2026-08-12T04:00:50.029421065Z 2026-08-12T04:00:50.029+00:00 [ws] → event health seq=31 clients=1 presenceVersion=2 healthVersion=14
+2026-08-12T04:00:50.253246824Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:00:50.259935461Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:00:50.259961461Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:00:50.259964557Z │ 288 B │ 288 B       │ 00m00s   │ 24.42 KiB/s │
+2026-08-12T04:00:50.259967433Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:01:20.020254308Z 2026-08-12T04:01:20.019+00:00 [ws] → event tick seq=32 clients=1
+2026-08-12T04:01:49.931391188Z 2026-08-12T04:01:49.931+00:00 [ws] → event health seq=33 clients=1 presenceVersion=2 healthVersion=15
+2026-08-12T04:01:50.018376317Z 2026-08-12T04:01:50.018+00:00 [ws] → event tick seq=34 clients=1
+2026-08-12T04:01:50.426993754Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:01:50.433929450Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:01:50.433953877Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:01:50.433958897Z │ 288 B │ 288 B       │ 00m00s   │ 24.09 KiB/s │
+2026-08-12T04:01:50.433963396Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:02:20.017090751Z 2026-08-12T04:02:20.016+00:00 [ws] → event tick seq=35 clients=1
+2026-08-12T04:02:49.931908988Z 2026-08-12T04:02:49.931+00:00 [ws] → event health seq=36 clients=1 presenceVersion=2 healthVersion=16
+2026-08-12T04:02:50.015982213Z 2026-08-12T04:02:50.015+00:00 [ws] → event tick seq=37 clients=1
+2026-08-12T04:02:50.600321766Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:02:50.608011846Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:02:50.608038227Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:02:50.608042465Z │ 288 B │ 288 B       │ 00m00s   │ 21.81 KiB/s │
+2026-08-12T04:02:50.608046142Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:03:20.014611186Z 2026-08-12T04:03:20.014+00:00 [ws] → event tick seq=38 clients=1
+2026-08-12T04:03:49.931790449Z 2026-08-12T04:03:49.931+00:00 [ws] → event health seq=39 clients=1 presenceVersion=2 healthVersion=17
+2026-08-12T04:03:50.012948339Z 2026-08-12T04:03:50.012+00:00 [ws] → event tick seq=40 clients=1
+2026-08-12T04:03:50.776547110Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:03:50.783968711Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:03:50.783994250Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:03:50.783997747Z │ 288 B │ 288 B       │ 00m00s   │ 23.84 KiB/s │
+2026-08-12T04:03:50.784000402Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:04:20.012649410Z 2026-08-12T04:04:20.012+00:00 [ws] → event tick seq=41 clients=1
+2026-08-12T04:04:49.924730417Z 2026-08-12T04:04:49.924+00:00 [ws] → event health seq=42 clients=1 presenceVersion=2 healthVersion=18
+2026-08-12T04:04:50.009756554Z 2026-08-12T04:04:50.009+00:00 [ws] → event tick seq=43 clients=1
+2026-08-12T04:04:50.962166086Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:04:50.969881349Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:04:50.969908432Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:04:50.969913452Z │ 288 B │ 288 B       │ 00m00s   │ 22.79 KiB/s │
+2026-08-12T04:04:50.969917389Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:05:05.844135394Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:05:05.845417952Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:05:05.845430456Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:05:05.845434194Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.48 MiB/s │
+2026-08-12T04:05:05.845437180Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:05:05.916006998Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:05:05.916030344Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:05:05.916034241Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:05:05.916038530Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:05:05.950497436Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:05:05.950524498Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:05:05.950541893Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:05:05.950545159Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:05:11.049938619Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:05:11.058497511Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:05:11.058523963Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:05:11.058526698Z │ 594 B │ 594 B       │ 00m00s   │ 40.42 KiB/s │
+2026-08-12T04:05:11.058528832Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:05:20.008315236Z 2026-08-12T04:05:20.007+00:00 [ws] → event tick seq=44 clients=1
+2026-08-12T04:05:50.014045448Z 2026-08-12T04:05:50.013+00:00 [ws] → event tick seq=45 clients=1
+2026-08-12T04:05:50.022453271Z 2026-08-12T04:05:50.022+00:00 [ws] → event health seq=46 clients=1 presenceVersion=2 healthVersion=19
+2026-08-12T04:05:51.188684895Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:05:51.197316691Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:05:51.197346420Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:05:51.197351500Z │ 288 B │ 288 B       │ 00m00s   │ 20.04 KiB/s │
+2026-08-12T04:05:51.197355939Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:06:20.013718033Z 2026-08-12T04:06:20.013+00:00 [ws] → event tick seq=47 clients=1
+2026-08-12T04:06:49.919945454Z 2026-08-12T04:06:49.919+00:00 [ws] → event health seq=48 clients=1 presenceVersion=2 healthVersion=20
+2026-08-12T04:06:50.012450037Z 2026-08-12T04:06:50.011+00:00 [ws] → event tick seq=49 clients=1
+2026-08-12T04:06:51.370322529Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:06:51.377569022Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:06:51.377599030Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:06:51.377603639Z │ 288 B │ 288 B       │ 00m00s   │ 21.73 KiB/s │
+2026-08-12T04:06:51.377607387Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:07:20.010869212Z 2026-08-12T04:07:20.010+00:00 [ws] → event tick seq=50 clients=1
+2026-08-12T04:07:49.920071990Z 2026-08-12T04:07:49.919+00:00 [ws] → event health seq=51 clients=1 presenceVersion=2 healthVersion=21
+2026-08-12T04:07:50.008381792Z 2026-08-12T04:07:50.007+00:00 [ws] → event tick seq=52 clients=1
+2026-08-12T04:07:51.543814232Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:07:51.550753311Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:07:51.550781386Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:07:51.550786987Z │ 288 B │ 288 B       │ 00m00s   │ 22.51 KiB/s │
+2026-08-12T04:07:51.550792217Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:08:20.005713711Z 2026-08-12T04:08:20.005+00:00 [ws] → event tick seq=53 clients=1
+2026-08-12T04:08:49.910640318Z 2026-08-12T04:08:49.910+00:00 [ws] → event health seq=54 clients=1 presenceVersion=2 healthVersion=22
+2026-08-12T04:08:50.005044507Z 2026-08-12T04:08:50.004+00:00 [ws] → event tick seq=55 clients=1
+2026-08-12T04:08:51.722031284Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:08:51.730422676Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:08:51.730449338Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:08:51.730453726Z │ 288 B │ 288 B       │ 00m00s   │ 20.78 KiB/s │
+2026-08-12T04:08:51.730457574Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:09:20.003367373Z 2026-08-12T04:09:20.002+00:00 [ws] → event tick seq=56 clients=1
+2026-08-12T04:09:21.716392545Z 2026-08-12T04:09:21.715+00:00 [skills] Sanitized skill command name "file-sync" to "/file_sync".
+2026-08-12T04:09:21.716834881Z 2026-08-12T04:09:21.716+00:00 [skills] Sanitized skill command name "find-skills" to "/find_skills".
+2026-08-12T04:09:21.717265873Z 2026-08-12T04:09:21.716+00:00 [skills] Sanitized skill command name "project-participation" to "/project_participation".
+2026-08-12T04:09:21.717635436Z 2026-08-12T04:09:21.717+00:00 [skills] Sanitized skill command name "task-progress" to "/task_progress".
+2026-08-12T04:09:21.730588215Z 2026-08-12T04:09:21.729+00:00 [plugins] [hooks] running before_agent_reply (1 handlers, first-claim wins)
+2026-08-12T04:09:21.830995674Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json`
+2026-08-12T04:09:21.838414338Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:09:21.838441330Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:09:21.838444928Z │ 7.17 KiB │ 7.17 KiB    │ 00m00s   │ 603.32 KiB/s │
+2026-08-12T04:09:21.838448144Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:09:21.871652386Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/workspace-state.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/workspace-state.json`
+2026-08-12T04:09:21.878724179Z ┌───────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:09:21.878747996Z │ Total │ Transferred │ Duration │ Speed      │
+2026-08-12T04:09:21.878751442Z │ 69 B  │ 69 B        │ 00m00s   │ 4.44 KiB/s │
+2026-08-12T04:09:21.878754308Z └───────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:09:21.915816101Z `/root/agentteams-fs/agents/kg-adjudicator/USER.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/USER.md`
+2026-08-12T04:09:21.920855346Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:09:21.920887308Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:09:21.920892018Z │ 477 B │ 477 B       │ 00m00s   │ 41.79 KiB/s │
+2026-08-12T04:09:21.920895344Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:09:21.951071447Z `/root/agentteams-fs/agents/kg-adjudicator/HEARTBEAT.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/HEARTBEAT.md`
+2026-08-12T04:09:21.956328740Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:09:21.956381383Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:09:21.956385481Z │ 193 B │ 193 B       │ 00m00s   │ 16.88 KiB/s │
+2026-08-12T04:09:21.956388757Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:09:21.986514771Z `/root/agentteams-fs/agents/kg-adjudicator/TOOLS.md` -> `agentteams/agentteams-storage/agents/kg-adjudicator/TOOLS.md`
+2026-08-12T04:09:21.991450766Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:09:21.991477298Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:09:21.991481235Z │ 860 B │ 860 B       │ 00m00s   │ 82.42 KiB/s │
+2026-08-12T04:09:21.991494301Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:09:22.290650423Z 2026-08-12T04:09:22.289+00:00 memoryFlush check: sessionKey=agent:main:main tokenCount=undefined contextWindow=150000 threshold=126000 isHeartbeat=true isCli=false memoryFlushWritable=true compactionCount=0 memoryFlushCompactionCount=undefined persistedPromptTokens=undefined persistedFresh=false promptTokensEst=100 transcriptPromptTokens=undefined transcriptOutputTokens=undefined projectedTokenCount=undefined transcriptBytes=undefined forceFlushTranscriptBytes=2097152 forceFlushByTranscriptSize=false
+2026-08-12T04:09:22.730674855Z 2026-08-12T04:09:22.730+00:00 [diagnostic] lane enqueue: lane=session:agent:main:main queueSize=1
+2026-08-12T04:09:22.731166807Z 2026-08-12T04:09:22.730+00:00 [diagnostic] lane dequeue: lane=session:agent:main:main waitMs=1 queueSize=0
+2026-08-12T04:09:22.732426724Z 2026-08-12T04:09:22.732+00:00 [diagnostic] lane enqueue: lane=main queueSize=1
+2026-08-12T04:09:22.732786478Z 2026-08-12T04:09:22.732+00:00 [diagnostic] lane dequeue: lane=main waitMs=1 queueSize=0
+2026-08-12T04:09:22.905039120Z 2026-08-12T04:09:22.902+00:00 Registered plugin command: /pair (plugin: device-pair)
+2026-08-12T04:09:22.959878485Z 2026-08-12T04:09:22.958+00:00 Registered plugin command: /dreaming (plugin: memory-core)
+2026-08-12T04:09:23.004634599Z 2026-08-12T04:09:23.003+00:00 Registered plugin command: /phone (plugin: phone-control)
+2026-08-12T04:09:23.035573433Z 2026-08-12T04:09:23.034+00:00 Registered plugin command: /voice (plugin: talk-voice)
+2026-08-12T04:09:23.073051373Z 2026-08-12T04:09:23.072+00:00 [plugins] hook runner initialized with 1 registered hooks
+2026-08-12T04:09:23.597828408Z 2026-08-12T04:09:23.597+00:00 [bedrock-mantle-discovery] Mantle IAM token generation unavailable
+2026-08-12T04:09:28.981396255Z 2026-08-12T04:09:28.980+00:00 [agent/embedded] embedded run start: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 provider=agentteams-gateway model=openai/gpt-oss-120b thinking=low messageChannel=heartbeat
+2026-08-12T04:09:29.439374346Z 2026-08-12T04:09:29.437+00:00 web_search: no provider configured and no credentials found, falling back to keyless provider "duckduckgo"
+2026-08-12T04:09:29.456125750Z 2026-08-12T04:09:29.455+00:00 [plugins] plugin tool factory returned null (xai): [code_execution]
+2026-08-12T04:09:29.456618424Z 2026-08-12T04:09:29.456+00:00 [plugins] plugin tool factory returned null (xai): [x_search]
+2026-08-12T04:09:29.533247089Z 2026-08-12T04:09:29.532+00:00 [diagnostic] session state: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 sessionKey=agent:main:main prev=idle new=processing reason="run_started" queueDepth=0
+2026-08-12T04:09:29.533627263Z 2026-08-12T04:09:29.533+00:00 [diagnostic] run registered: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 totalActive=1
+2026-08-12T04:09:29.535224769Z 2026-08-12T04:09:29.534+00:00 [agent/embedded] embedded run prompt start: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 provider=agentteams-gateway api=openai-completions endpoint=custom route=proxy-like policy=none
+2026-08-12T04:09:29.536081926Z 2026-08-12T04:09:29.535+00:00 [agent/embedded] [context-diag] pre-prompt: sessionKey=agent:main:main messages=0 roleCounts=none historyTextChars=0 maxMessageTextChars=0 historyImageBlocks=0 systemPromptChars=26306 promptChars=398 promptImages=0 provider=agentteams-gateway/openai/gpt-oss-120b sessionFile=/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl
+2026-08-12T04:09:29.538746680Z 2026-08-12T04:09:29.538+00:00 [agent/embedded] embedded run agent start: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd
+2026-08-12T04:09:29.541884691Z 2026-08-12T04:09:29.541+00:00 [ws] → event agent seq=57 clients=1 run=d55deb88…01cd agent=main session=main stream=lifecycle aseq=1 phase=start
+2026-08-12T04:09:30.757542789Z 2026-08-12T04:09:30.756+00:00 [agent/embedded] embedded run tool start: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd tool=read toolCallId=chatcmpl-tool-acb9ff386950e1dd
+2026-08-12T04:09:30.759113443Z 2026-08-12T04:09:30.758+00:00 [ws] → event agent seq=58 clients=1 run=d55deb88…01cd agent=main session=main stream=item aseq=3
+2026-08-12T04:09:30.773048112Z 2026-08-12T04:09:30.772+00:00 [ws] → event agent seq=59 clients=1 run=d55deb88…01cd agent=main session=main stream=item aseq=5
+2026-08-12T04:09:30.773543922Z 2026-08-12T04:09:30.773+00:00 [agent/embedded] embedded run tool end: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd tool=read toolCallId=chatcmpl-tool-acb9ff386950e1dd
+2026-08-12T04:09:31.341308112Z 2026-08-12T04:09:31.340+00:00 [ws] → event agent seq=60 clients=1 run=d55deb88…01cd agent=main session=main stream=assistant aseq=6 text=HE
+2026-08-12T04:09:31.345776969Z 2026-08-12T04:09:31.345+00:00 [ws] → event agent seq=61 clients=1 run=d55deb88…01cd agent=main session=main stream=assistant aseq=7 text=HEART
+2026-08-12T04:09:31.350286540Z 2026-08-12T04:09:31.349+00:00 [ws] → event agent seq=62 clients=1 run=d55deb88…01cd agent=main session=main stream=assistant aseq=8 text=HEARTBE
+2026-08-12T04:09:31.357718987Z 2026-08-12T04:09:31.357+00:00 [ws] → event agent seq=63 clients=1 run=d55deb88…01cd agent=main session=main stream=assistant aseq=9 text=HEARTBEAT
+2026-08-12T04:09:31.363141160Z 2026-08-12T04:09:31.362+00:00 [ws] → event agent seq=64 clients=1 run=d55deb88…01cd agent=main session=main stream=assistant aseq=10 text=HEARTBEAT_OK
+2026-08-12T04:09:31.372813579Z 2026-08-12T04:09:31.372+00:00 [agent/embedded] embedded run agent end: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd isError=false
+2026-08-12T04:09:31.374187696Z 2026-08-12T04:09:31.373+00:00 [ws] → event agent seq=65 clients=1 run=d55deb88…01cd agent=main session=main stream=lifecycle aseq=11 phase=end
+2026-08-12T04:09:31.375634252Z 2026-08-12T04:09:31.375+00:00 [agent/embedded] embedded run prompt end: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 durationMs=1842
+2026-08-12T04:09:31.377180943Z 2026-08-12T04:09:31.376+00:00 [diagnostic] session state: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 sessionKey=agent:main:main prev=processing new=idle reason="run_completed" queueDepth=0
+2026-08-12T04:09:31.377554069Z 2026-08-12T04:09:31.377+00:00 [diagnostic] run cleared: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 totalActive=0
+2026-08-12T04:09:31.382583719Z 2026-08-12T04:09:31.382+00:00 [agent/embedded] embedded run done: runId=d55deb88-9dd3-41b8-b1a5-22dc758901cd sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 durationMs=8648 aborted=false
+2026-08-12T04:09:31.383266278Z 2026-08-12T04:09:31.382+00:00 [diagnostic] lane task done: lane=main durationMs=8650 active=0 queued=0
+2026-08-12T04:09:31.383593897Z 2026-08-12T04:09:31.383+00:00 [diagnostic] lane task done: lane=session:agent:main:main durationMs=8652 active=0 queued=0
+2026-08-12T04:09:31.485813138Z 2026-08-12T04:09:31.485+00:00 [ws] → event heartbeat seq=66 clients=1 dropIfSlow=true
+2026-08-12T04:09:32.043974245Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json`
+2026-08-12T04:09:32.050963751Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:09:32.051016654Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T04:09:32.051022505Z │ 13.73 KiB │ 13.73 KiB   │ 00m00s   │ 1.17 MiB/s │
+2026-08-12T04:09:32.051027876Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:09:32.082156010Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl`
+2026-08-12T04:09:32.088016509Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:09:32.088048231Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:09:32.088052068Z │ 3.10 KiB │ 3.10 KiB    │ 00m00s   │ 275.79 KiB/s │
+2026-08-12T04:09:32.088054904Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:09:49.908237896Z 2026-08-12T04:09:49.907+00:00 [ws] → event health seq=67 clients=1 presenceVersion=2 healthVersion=23
+2026-08-12T04:09:50.002417845Z 2026-08-12T04:09:50.002+00:00 [ws] → event tick seq=68 clients=1
+2026-08-12T04:09:52.165764654Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:09:52.173540527Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:09:52.173570055Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:09:52.173574965Z │ 288 B │ 288 B       │ 00m00s   │ 22.01 KiB/s │
+2026-08-12T04:09:52.173578812Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:10:05.965922453Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:10:05.967313485Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:10:05.967326791Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:10:05.967329827Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.47 MiB/s │
+2026-08-12T04:10:05.967332211Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:10:06.035677384Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:10:06.035702654Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:10:06.035705970Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:10:06.035708715Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:10:06.073390833Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:10:06.073413868Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:10:06.073417836Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:10:06.073421163Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:10:07.237452109Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:10:07.244400635Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:10:07.244424882Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:10:07.244429151Z │ 594 B │ 594 B       │ 00m00s   │ 46.25 KiB/s │
+2026-08-12T04:10:07.244432337Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:10:20.001611699Z 2026-08-12T04:10:20.000+00:00 [ws] → event tick seq=69 clients=1
+2026-08-12T04:10:49.998404346Z 2026-08-12T04:10:49.997+00:00 [ws] → event tick seq=70 clients=1
+2026-08-12T04:10:50.005284676Z 2026-08-12T04:10:50.004+00:00 [ws] → event health seq=71 clients=1 presenceVersion=2 healthVersion=24
+2026-08-12T04:10:52.387011347Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:10:52.395451820Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:10:52.395485196Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:10:52.395490196Z │ 288 B │ 288 B       │ 00m00s   │ 18.14 KiB/s │
+2026-08-12T04:10:52.395503802Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:11:19.997780888Z 2026-08-12T04:11:19.997+00:00 [ws] → event tick seq=72 clients=1
+2026-08-12T04:11:49.905453239Z 2026-08-12T04:11:49.905+00:00 [ws] → event health seq=73 clients=1 presenceVersion=2 healthVersion=25
+2026-08-12T04:11:49.996721933Z 2026-08-12T04:11:49.996+00:00 [ws] → event tick seq=74 clients=1
+2026-08-12T04:11:52.575829294Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:11:52.584895542Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:11:52.584923567Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:11:52.584927956Z │ 288 B │ 288 B       │ 00m00s   │ 19.11 KiB/s │
+2026-08-12T04:11:52.584931703Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:12:19.994031294Z 2026-08-12T04:12:19.993+00:00 [ws] → event tick seq=75 clients=1
+2026-08-12T04:12:49.910003399Z 2026-08-12T04:12:49.909+00:00 [ws] → event health seq=76 clients=1 presenceVersion=2 healthVersion=26
+2026-08-12T04:12:49.993462092Z 2026-08-12T04:12:49.993+00:00 [ws] → event tick seq=77 clients=1
+2026-08-12T04:12:52.771507484Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:12:52.779947935Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:12:52.779978144Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:12:52.779982883Z │ 288 B │ 288 B       │ 00m00s   │ 20.23 KiB/s │
+2026-08-12T04:12:52.779987182Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:13:19.991277432Z 2026-08-12T04:13:19.990+00:00 [ws] → event tick seq=78 clients=1
+2026-08-12T04:13:49.900176287Z 2026-08-12T04:13:49.899+00:00 [ws] → event health seq=79 clients=1 presenceVersion=2 healthVersion=27
+2026-08-12T04:13:49.990278733Z 2026-08-12T04:13:49.989+00:00 [ws] → event tick seq=80 clients=1
+2026-08-12T04:13:53.005543684Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:13:53.019299126Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:13:53.019333562Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:13:53.019351777Z │ 288 B │ 288 B       │ 00m00s   │ 11.94 KiB/s │
+2026-08-12T04:13:53.019355754Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:14:19.988977172Z 2026-08-12T04:14:19.988+00:00 [ws] → event tick seq=81 clients=1
+2026-08-12T04:14:49.896183958Z 2026-08-12T04:14:49.895+00:00 [ws] → event health seq=82 clients=1 presenceVersion=2 healthVersion=28
+2026-08-12T04:14:49.986495980Z 2026-08-12T04:14:49.985+00:00 [ws] → event tick seq=83 clients=1
+2026-08-12T04:14:53.212409238Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:14:53.221653640Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:14:53.221678128Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:14:53.221682557Z │ 288 B │ 288 B       │ 00m00s   │ 17.40 KiB/s │
+2026-08-12T04:14:53.221686394Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:15:06.092882488Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:15:06.094169067Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:15:06.094189056Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:15:06.094195518Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.25 MiB/s │
+2026-08-12T04:15:06.094200037Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:15:06.164389601Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:15:06.164416654Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:15:06.164422876Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:15:06.164427586Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:15:06.202097680Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/data/groundtruth.json` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/data/groundtruth.json`
+2026-08-12T04:15:06.202126426Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/__pycache__/run_checks.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/__pycache__/run_checks.cpython-312.pyc`
+2026-08-12T04:15:06.202390571Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/data/unit_B.gpkg` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/data/unit_B.gpkg`
+2026-08-12T04:15:06.202634857Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/data/unit_A.gpkg` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/data/unit_A.gpkg`
+2026-08-12T04:15:06.202981574Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/data/unit_D.gpkg` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/data/unit_D.gpkg`
+2026-08-12T04:15:06.203429105Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/data/unit_C.gpkg` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/data/unit_C.gpkg`
+2026-08-12T04:15:06.203436690Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/attr-conformance/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/attr-conformance/run.py`
+2026-08-12T04:15:06.203564993Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/attr-conformance/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/attr-conformance/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.203684206Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/ruleset_v1.0.0.json` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/ruleset_v1.0.0.json`
+2026-08-12T04:15:06.203927889Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/data/unit_E.gpkg` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/data/unit_E.gpkg`
+2026-08-12T04:15:06.204096890Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/attr-conformance/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/attr-conformance/SKILL.md`
+2026-08-12T04:15:06.204106359Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/run_checks.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/run_checks.py`
+2026-08-12T04:15:06.204201676Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/completeness-check/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/completeness-check/SKILL.md`
+2026-08-12T04:15:06.204736224Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/completeness-check/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/completeness-check/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.205362540Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/completeness-check/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/completeness-check/run.py`
+2026-08-12T04:15:06.206343746Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/evidence-pack/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/evidence-pack/SKILL.md`
+2026-08-12T04:15:06.210763168Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/evidence-pack/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/evidence-pack/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.211854894Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/evidence-pack/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/evidence-pack/run.py`
+2026-08-12T04:15:06.212689265Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/report-render/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/report-render/SKILL.md`
+2026-08-12T04:15:06.213788688Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/report-render/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/report-render/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.214739666Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/report-render/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/report-render/run.py`
+2026-08-12T04:15:06.215481634Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/risk-gate/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/risk-gate/SKILL.md`
+2026-08-12T04:15:06.216001008Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/risk-gate/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/risk-gate/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.216349678Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/risk-gate/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/risk-gate/run.py`
+2026-08-12T04:15:06.216840976Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/severity-grade/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/severity-grade/SKILL.md`
+2026-08-12T04:15:06.217324441Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/severity-grade/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/severity-grade/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.217776181Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/severity-grade/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/severity-grade/run.py`
+2026-08-12T04:15:06.218240647Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/topo-consistency/SKILL.md` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/topo-consistency/SKILL.md`
+2026-08-12T04:15:06.219117598Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/topo-consistency/__pycache__/run.cpython-312.pyc` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/topo-consistency/__pycache__/run.cpython-312.pyc`
+2026-08-12T04:15:06.219706347Z `agentteams/agentteams-storage/shared/kaogong-poc/kaogong-poc/skills/topo-consistency/run.py` -> `/root/agentteams-fs/shared/kaogong-poc/kaogong-poc/skills/topo-consistency/run.py`
+2026-08-12T04:15:06.221738693Z ┌────────────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:15:06.221748943Z │ Total      │ Transferred │ Duration │ Speed       │
+2026-08-12T04:15:06.221752259Z │ 889.44 KiB │ 889.44 KiB  │ 00m00s   │ 35.27 MiB/s │
+2026-08-12T04:15:06.221755616Z └────────────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:15:08.296896630Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:15:08.308818911Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:15:08.308850914Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:15:08.308869760Z │ 594 B │ 594 B       │ 00m00s   │ 31.06 KiB/s │
+2026-08-12T04:15:08.308872796Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:15:19.986148041Z 2026-08-12T04:15:19.985+00:00 [ws] → event tick seq=84 clients=1
+2026-08-12T04:15:49.994894516Z 2026-08-12T04:15:49.994+00:00 [ws] → event tick seq=85 clients=1
+2026-08-12T04:15:50.003187420Z 2026-08-12T04:15:50.002+00:00 [ws] → event health seq=86 clients=1 presenceVersion=2 healthVersion=29
+2026-08-12T04:15:53.481018234Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:15:53.490734859Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:15:53.490763034Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:15:53.490767583Z │ 288 B │ 288 B       │ 00m00s   │ 16.51 KiB/s │
+2026-08-12T04:15:53.490771430Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:16:19.993643455Z 2026-08-12T04:16:19.993+00:00 [ws] → event tick seq=87 clients=1
+2026-08-12T04:16:49.993970449Z 2026-08-12T04:16:49.993+00:00 [ws] → event tick seq=88 clients=1
+2026-08-12T04:16:50.002095754Z 2026-08-12T04:16:50.001+00:00 [ws] → event health seq=89 clients=1 presenceVersion=2 healthVersion=30
+2026-08-12T04:16:53.688093761Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:16:53.696041127Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:16:53.696069392Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:16:53.696073460Z │ 288 B │ 288 B       │ 00m00s   │ 20.26 KiB/s │
+2026-08-12T04:16:53.696076626Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:17:19.993418697Z 2026-08-12T04:17:19.992+00:00 [ws] → event tick seq=90 clients=1
+2026-08-12T04:17:49.996778537Z 2026-08-12T04:17:49.996+00:00 [ws] → event tick seq=91 clients=1
+2026-08-12T04:17:50.010069796Z 2026-08-12T04:17:50.009+00:00 [ws] → event health seq=92 clients=1 presenceVersion=2 healthVersion=31
+2026-08-12T04:17:53.918950613Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:17:53.932190193Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:17:53.932239910Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:17:53.932245250Z │ 288 B │ 288 B       │ 00m00s   │ 11.20 KiB/s │
+2026-08-12T04:17:53.932248877Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:18:19.997000229Z 2026-08-12T04:18:19.996+00:00 [ws] → event tick seq=93 clients=1
+2026-08-12T04:18:49.993693955Z 2026-08-12T04:18:49.993+00:00 [ws] → event tick seq=94 clients=1
+2026-08-12T04:18:49.999699186Z 2026-08-12T04:18:49.999+00:00 [ws] → event health seq=95 clients=1 presenceVersion=2 healthVersion=32
+2026-08-12T04:18:54.135830958Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:18:54.143294285Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:18:54.143317660Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:18:54.143322089Z │ 288 B │ 288 B       │ 00m00s   │ 20.36 KiB/s │
+2026-08-12T04:18:54.143325886Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:19:19.993353258Z 2026-08-12T04:19:19.992+00:00 [ws] → event tick seq=96 clients=1
+2026-08-12T04:19:49.991027344Z 2026-08-12T04:19:49.990+00:00 [ws] → event tick seq=97 clients=1
+2026-08-12T04:19:50.002010459Z 2026-08-12T04:19:50.001+00:00 [ws] → event health seq=98 clients=1 presenceVersion=2 healthVersion=33
+2026-08-12T04:19:54.341746410Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:19:54.349391355Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:19:54.349425462Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:19:54.349429890Z │ 288 B │ 288 B       │ 00m00s   │ 20.34 KiB/s │
+2026-08-12T04:19:54.349433107Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:20:06.254811002Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:20:06.256485168Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:20:06.256505828Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:20:06.256510417Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.10 MiB/s │
+2026-08-12T04:20:06.256514335Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:20:06.356450850Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:20:06.356477472Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:20:06.356481319Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:20:06.356484215Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:20:06.400435162Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:20:06.400461764Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:20:06.400465160Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:20:06.400467876Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:20:09.436009959Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:20:09.446214546Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:20:09.446283220Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:20:09.446287037Z │ 592 B │ 592 B       │ 00m00s   │ 29.97 KiB/s │
+2026-08-12T04:20:09.446289371Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:20:19.989457448Z 2026-08-12T04:20:19.988+00:00 [ws] → event tick seq=99 clients=1
+2026-08-12T04:20:49.987218537Z 2026-08-12T04:20:49.986+00:00 [ws] → event tick seq=100 clients=1
+2026-08-12T04:20:49.989116846Z 2026-08-12T04:20:49.988+00:00 [ws] → event health seq=101 clients=1 presenceVersion=2 healthVersion=34
+2026-08-12T04:20:54.598439862Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:20:54.607688743Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:20:54.607716277Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:20:54.607721066Z │ 288 B │ 288 B       │ 00m00s   │ 16.79 KiB/s │
+2026-08-12T04:20:54.607724984Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:21:19.987239924Z 2026-08-12T04:21:19.986+00:00 [ws] → event tick seq=102 clients=1
+2026-08-12T04:21:44.786279975Z `/root/agentteams-fs/agents/kg-adjudicator/kaogong-poc/output/verdicts_A.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/kaogong-poc/output/verdicts_A.json`
+2026-08-12T04:21:44.792536891Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:21:44.792564024Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:21:44.792568423Z │ 2.00 KiB │ 2.00 KiB    │ 00m00s   │ 154.85 KiB/s │
+2026-08-12T04:21:44.792572420Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:21:49.984187926Z 2026-08-12T04:21:49.983+00:00 [ws] → event tick seq=103 clients=1
+2026-08-12T04:21:49.986855839Z 2026-08-12T04:21:49.986+00:00 [ws] → event health seq=104 clients=1 presenceVersion=2 healthVersion=35
+2026-08-12T04:21:54.853962221Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:21:54.861458099Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:21:54.861483980Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:21:54.861488068Z │ 288 B │ 288 B       │ 00m00s   │ 22.03 KiB/s │
+2026-08-12T04:21:54.861491575Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:22:03.770408867Z 2026-08-12T04:22:03.769+00:00 [MatrixRTCSession !xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080 m.call#ROOM] No membership changes detected for room !xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080
+2026-08-12T04:22:03.790734803Z 2026-08-12T04:22:03.789+00:00 [routing] resolveAgentRoute: channel=matrix accountId=default peer=direct:@admin:matrix-local.agentteams.io:18080 guildId=none teamId=none bindings=0
+2026-08-12T04:22:03.835052900Z 2026-08-12T04:22:03.834+00:00 [plugins] [hooks] running reply_dispatch (1 handlers, first-claim wins)
+2026-08-12T04:22:03.974906736Z 2026-08-12T04:22:03.974+00:00 [plugins] [hooks] running before_agent_reply (1 handlers, first-claim wins)
+2026-08-12T04:22:03.995955252Z 2026-08-12T04:22:03.994+00:00 memoryFlush check: sessionKey=agent:main:main tokenCount=10653 contextWindow=150000 threshold=126000 isHeartbeat=false isCli=false memoryFlushWritable=true compactionCount=0 memoryFlushCompactionCount=undefined persistedPromptTokens=10494 persistedFresh=true promptTokensEst=159 transcriptPromptTokens=undefined transcriptOutputTokens=undefined projectedTokenCount=10653 transcriptBytes=3172 forceFlushTranscriptBytes=2097152 forceFlushByTranscriptSize=false
+2026-08-12T04:22:04.003674476Z 2026-08-12T04:22:04.003+00:00 [diagnostic] lane enqueue: lane=session:agent:main:main queueSize=1
+2026-08-12T04:22:04.004130192Z 2026-08-12T04:22:04.003+00:00 [diagnostic] lane dequeue: lane=session:agent:main:main waitMs=1 queueSize=0
+2026-08-12T04:22:04.004542294Z 2026-08-12T04:22:04.004+00:00 [diagnostic] lane enqueue: lane=main queueSize=1
+2026-08-12T04:22:04.005022037Z 2026-08-12T04:22:04.004+00:00 [diagnostic] lane dequeue: lane=main waitMs=0 queueSize=0
+2026-08-12T04:22:04.371386760Z 2026-08-12T04:22:04.370+00:00 [agent/embedded] embedded run start: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 provider=agentteams-gateway model=openai/gpt-oss-120b thinking=low messageChannel=matrix
+2026-08-12T04:22:04.689002102Z 2026-08-12T04:22:04.687+00:00 web_search: no provider configured and no credentials found, falling back to keyless provider "duckduckgo"
+2026-08-12T04:22:04.696282407Z 2026-08-12T04:22:04.695+00:00 [plugins] plugin tool factory returned null (xai): [code_execution]
+2026-08-12T04:22:04.696679684Z 2026-08-12T04:22:04.696+00:00 [plugins] plugin tool factory returned null (xai): [x_search]
+2026-08-12T04:22:04.734343280Z 2026-08-12T04:22:04.733+00:00 [diagnostic] session state: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 sessionKey=agent:main:main prev=idle new=processing reason="run_started" queueDepth=0
+2026-08-12T04:22:04.734751174Z 2026-08-12T04:22:04.734+00:00 [diagnostic] run registered: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 totalActive=1
+2026-08-12T04:22:04.735918806Z 2026-08-12T04:22:04.735+00:00 [agent/embedded] embedded run prompt start: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 provider=agentteams-gateway api=openai-completions endpoint=custom route=proxy-like policy=none
+2026-08-12T04:22:04.736634597Z 2026-08-12T04:22:04.736+00:00 [agent/embedded] [context-diag] pre-prompt: sessionKey=agent:main:main messages=4 roleCounts=assistant:2,toolResult:1,user:1 historyTextChars=603 maxMessageTextChars=398 historyImageBlocks=0 systemPromptChars=27940 promptChars=633 promptImages=0 provider=agentteams-gateway/openai/gpt-oss-120b sessionFile=/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl
+2026-08-12T04:22:04.737453924Z 2026-08-12T04:22:04.737+00:00 [agent/embedded] embedded run agent start: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3
+2026-08-12T04:22:04.738690421Z 2026-08-12T04:22:04.738+00:00 [ws] → event agent seq=105 clients=1 run=fc61b439…f9a3 agent=main session=main stream=lifecycle aseq=1 phase=start
+2026-08-12T04:22:04.916642424Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json`
+2026-08-12T04:22:04.923975134Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:22:04.924007046Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T04:22:04.924010482Z │ 14.41 KiB │ 14.41 KiB   │ 00m00s   │ 1.09 MiB/s │
+2026-08-12T04:22:04.924013398Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:22:04.953837378Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl`
+2026-08-12T04:22:04.961565798Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:22:04.961604794Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:22:04.961608692Z │ 4.01 KiB │ 4.01 KiB    │ 00m00s   │ 325.08 KiB/s │
+2026-08-12T04:22:04.961611347Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:22:06.627201645Z 2026-08-12T04:22:06.626+00:00 [agent/embedded] embedded run tool start: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 tool=exec toolCallId=chatcmpl-tool-bc2568a0b9ab3274
+2026-08-12T04:22:06.628663570Z 2026-08-12T04:22:06.628+00:00 [ws] → event agent seq=106 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=3
+2026-08-12T04:22:06.629864277Z 2026-08-12T04:22:06.629+00:00 [ws] → event agent seq=107 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=4
+2026-08-12T04:22:06.705794033Z 2026-08-12T04:22:06.705+00:00 [ws] → event agent seq=108 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=6
+2026-08-12T04:22:06.707767255Z 2026-08-12T04:22:06.707+00:00 [ws] → event agent seq=109 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=7
+2026-08-12T04:22:06.709986292Z 2026-08-12T04:22:06.709+00:00 [ws] → event agent seq=110 clients=1 run=fc61b439…f9a3 agent=main session=main stream=command_output aseq=8
+2026-08-12T04:22:06.735735152Z 2026-08-12T04:22:06.735+00:00 [ws] → event agent seq=111 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=10
+2026-08-12T04:22:06.736870782Z 2026-08-12T04:22:06.736+00:00 [ws] → event agent seq=112 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=11
+2026-08-12T04:22:06.738026391Z 2026-08-12T04:22:06.737+00:00 [ws] → event agent seq=113 clients=1 run=fc61b439…f9a3 agent=main session=main stream=command_output aseq=12
+2026-08-12T04:22:06.741836305Z 2026-08-12T04:22:06.741+00:00 [ws] → event agent seq=114 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=14
+2026-08-12T04:22:06.743073292Z 2026-08-12T04:22:06.742+00:00 [ws] → event agent seq=115 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=15
+2026-08-12T04:22:06.744042839Z 2026-08-12T04:22:06.743+00:00 [ws] → event agent seq=116 clients=1 run=fc61b439…f9a3 agent=main session=main stream=command_output aseq=16
+2026-08-12T04:22:06.744782240Z 2026-08-12T04:22:06.744+00:00 [agent/embedded] embedded run tool end: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 tool=exec toolCallId=chatcmpl-tool-bc2568a0b9ab3274
+2026-08-12T04:22:08.281122764Z 2026-08-12T04:22:08.280+00:00 [agent/embedded] embedded run tool start: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 tool=message toolCallId=chatcmpl-tool-a440480abc8a16a7
+2026-08-12T04:22:08.282581461Z 2026-08-12T04:22:08.282+00:00 [ws] → event agent seq=117 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=18
+2026-08-12T04:22:08.283214100Z 2026-08-12T04:22:08.282+00:00 [agent/embedded] Tracking pending messaging text: tool=message len=146
+2026-08-12T04:22:09.095770750Z 2026-08-12T04:22:09.095+00:00 setting pendingEvent status to sent in !xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080 event ID ~!xJizLLBusmWn2Eo3RS:matrix-local.agentteams.io:18080:m1786508529084.0 -> $I4E3_FPGII82WCCIIvBg_ZQAsuSp9da4ptRXl_r5gdM
+2026-08-12T04:22:09.097026134Z 2026-08-12T04:22:09.096+00:00 Stopping queue 'message' as it is now empty
+2026-08-12T04:22:09.105110456Z 2026-08-12T04:22:09.104+00:00 Got remote echo for event $I4E3_FPGII82WCCIIvBg_ZQAsuSp9da4ptRXl_r5gdM -> $I4E3_FPGII82WCCIIvBg_ZQAsuSp9da4ptRXl_r5gdM old status sent
+2026-08-12T04:22:09.118219818Z 2026-08-12T04:22:09.117+00:00 [agent/embedded] Committed messaging text: tool=message len=146
+2026-08-12T04:22:09.120068336Z 2026-08-12T04:22:09.119+00:00 [ws] → event agent seq=118 clients=1 run=fc61b439…f9a3 agent=main session=main stream=item aseq=20
+2026-08-12T04:22:09.120852021Z 2026-08-12T04:22:09.120+00:00 [agent/embedded] embedded run tool end: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 tool=message toolCallId=chatcmpl-tool-a440480abc8a16a7
+2026-08-12T04:22:10.009737833Z `/root/agentteams-fs/agents/kg-adjudicator/kaogong-poc/output/verdicts_A.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/kaogong-poc/output/verdicts_A.json`
+2026-08-12T04:22:10.017124098Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:22:10.017151271Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:22:10.017159978Z │ 2.00 KiB │ 2.00 KiB    │ 00m00s   │ 160.98 KiB/s │
+2026-08-12T04:22:10.017163354Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:22:10.047708126Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json`
+2026-08-12T04:22:10.054572876Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:22:10.054597534Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T04:22:10.054602033Z │ 15.38 KiB │ 15.38 KiB   │ 00m00s   │ 1.28 MiB/s │
+2026-08-12T04:22:10.054605419Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:22:10.084454781Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl`
+2026-08-12T04:22:10.092460580Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:22:10.092487001Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:22:10.092490488Z │ 8.29 KiB │ 8.29 KiB    │ 00m00s   │ 599.11 KiB/s │
+2026-08-12T04:22:10.092493103Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:22:10.123747467Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/da51041d-b6a0-4443-b23b-ff36980778b4.jsonl` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/da51041d-b6a0-4443-b23b-ff36980778b4.jsonl`
+2026-08-12T04:22:10.128900576Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:22:10.128923460Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:22:10.128927298Z │ 756 B │ 756 B       │ 00m00s   │ 63.36 KiB/s │
+2026-08-12T04:22:10.128930764Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:22:10.159822412Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/exec-approvals.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/exec-approvals.json`
+2026-08-12T04:22:10.164605949Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:22:10.164624085Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:22:10.164628122Z │ 207 B │ 207 B       │ 00m00s   │ 17.27 KiB/s │
+2026-08-12T04:22:10.164631198Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:22:11.170330024Z 2026-08-12T04:22:11.169+00:00 [ws] → event agent seq=119 clients=1 run=fc61b439…f9a3 agent=main session=main stream=assistant aseq=21 text=Adjudication result for unit A: ``` {"unit": "A", "scores": {"A": {"unit_score": 87.0, "batch_grade": "良", "findings": 4, "deduction": 13.0}}} ```
+2026-08-12T04:22:11.171183043Z 2026-08-12T04:22:11.170+00:00 [agent/embedded] Skipping message_end safety send for text_end channel - content already delivered via text_end
+2026-08-12T04:22:11.172767115Z 2026-08-12T04:22:11.172+00:00 [agent/embedded] embedded run agent end: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 isError=false
+2026-08-12T04:22:11.175338870Z 2026-08-12T04:22:11.174+00:00 [ws] → event agent seq=120 clients=1 run=fc61b439…f9a3 agent=main session=main stream=lifecycle aseq=22 phase=end
+2026-08-12T04:22:11.176982278Z 2026-08-12T04:22:11.176+00:00 [agent/embedded] embedded run prompt end: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 durationMs=6442
+2026-08-12T04:22:11.178712255Z 2026-08-12T04:22:11.178+00:00 [diagnostic] session state: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 sessionKey=agent:main:main prev=processing new=idle reason="run_completed" queueDepth=0
+2026-08-12T04:22:11.179009724Z 2026-08-12T04:22:11.178+00:00 [diagnostic] run cleared: sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 totalActive=0
+2026-08-12T04:22:11.182163572Z 2026-08-12T04:22:11.181+00:00 [agent/embedded] embedded run done: runId=fc61b439-1660-42e8-90d1-4d3a295ef9a3 sessionId=adbf718f-d470-4841-88e8-8ed5d2f6b1b1 durationMs=7177 aborted=false
+2026-08-12T04:22:11.182759191Z 2026-08-12T04:22:11.182+00:00 [diagnostic] lane task done: lane=main durationMs=7178 active=0 queued=0
+2026-08-12T04:22:11.183149030Z 2026-08-12T04:22:11.182+00:00 [diagnostic] lane task done: lane=session:agent:main:main durationMs=7178 active=0 queued=0
+2026-08-12T04:22:15.207222417Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/sessions.json`
+2026-08-12T04:22:15.214582350Z ┌───────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:22:15.214605255Z │ Total     │ Transferred │ Duration │ Speed      │
+2026-08-12T04:22:15.214609122Z │ 15.88 KiB │ 15.88 KiB   │ 00m00s   │ 1.22 MiB/s │
+2026-08-12T04:22:15.214611707Z └───────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:22:15.243630378Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/agents/main/sessions/adbf718f-d470-4841-88e8-8ed5d2f6b1b1.jsonl`
+2026-08-12T04:22:15.251059106Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:22:15.251084966Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:22:15.251088834Z │ 9.07 KiB │ 9.07 KiB    │ 00m00s   │ 714.41 KiB/s │
+2026-08-12T04:22:15.251091659Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:22:19.984029809Z 2026-08-12T04:22:19.983+00:00 [ws] → event tick seq=121 clients=1
+2026-08-12T04:22:49.982012944Z 2026-08-12T04:22:49.981+00:00 [ws] → event health seq=122 clients=1 presenceVersion=2 healthVersion=36
+2026-08-12T04:22:49.983111462Z 2026-08-12T04:22:49.982+00:00 [ws] → event tick seq=123 clients=1
+2026-08-12T04:22:50.370784141Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:22:50.378141310Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:22:50.378168573Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:22:50.378173353Z │ 288 B │ 288 B       │ 00m00s   │ 21.67 KiB/s │
+2026-08-12T04:22:50.378177190Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:23:19.982608654Z 2026-08-12T04:23:19.982+00:00 [ws] → event tick seq=124 clients=1
+2026-08-12T04:23:49.982673995Z 2026-08-12T04:23:49.982+00:00 [ws] → event tick seq=125 clients=1
+2026-08-12T04:23:49.987835635Z 2026-08-12T04:23:49.987+00:00 [ws] → event health seq=126 clients=1 presenceVersion=2 healthVersion=37
+2026-08-12T04:23:50.587793336Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:23:50.597743354Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:23:50.597780466Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:23:50.597784454Z │ 288 B │ 288 B       │ 00m00s   │ 15.88 KiB/s │
+2026-08-12T04:23:50.597787550Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:24:19.980816420Z 2026-08-12T04:24:19.980+00:00 [ws] → event tick seq=127 clients=1
+2026-08-12T04:24:49.978099342Z 2026-08-12T04:24:49.977+00:00 [ws] → event tick seq=128 clients=1
+2026-08-12T04:24:49.981535442Z 2026-08-12T04:24:49.981+00:00 [ws] → event health seq=129 clients=1 presenceVersion=2 healthVersion=38
+2026-08-12T04:24:50.796816986Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:24:50.804033644Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:24:50.804062780Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:24:50.804068201Z │ 288 B │ 288 B       │ 00m00s   │ 22.34 KiB/s │
+2026-08-12T04:24:50.804072339Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:25:06.441587800Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:25:06.443123853Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:25:06.443146186Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:25:06.443151576Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.03 MiB/s │
+2026-08-12T04:25:06.443157077Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:25:06.542505224Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:25:06.542539389Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:25:06.542544809Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:25:06.542549027Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:25:06.596763143Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:25:06.596797138Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:25:06.596802108Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:25:06.596819180Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:25:10.891544765Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:25:10.900165985Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:25:10.900191755Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:25:10.900195833Z │ 592 B │ 592 B       │ 00m00s   │ 40.29 KiB/s │
+2026-08-12T04:25:10.900199421Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:25:19.977073350Z 2026-08-12T04:25:19.976+00:00 [ws] → event tick seq=130 clients=1
+2026-08-12T04:25:49.976243493Z 2026-08-12T04:25:49.975+00:00 [ws] → event health seq=131 clients=1 presenceVersion=2 healthVersion=39
+2026-08-12T04:25:49.977347851Z 2026-08-12T04:25:49.976+00:00 [ws] → event tick seq=132 clients=1
+2026-08-12T04:25:51.040114301Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:25:51.047742709Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:25:51.047773088Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:25:51.047778198Z │ 288 B │ 288 B       │ 00m00s   │ 21.53 KiB/s │
+2026-08-12T04:25:51.047783458Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:26:19.976351159Z 2026-08-12T04:26:19.975+00:00 [ws] → event tick seq=133 clients=1
+2026-08-12T04:26:49.974578503Z 2026-08-12T04:26:49.974+00:00 [ws] → event tick seq=134 clients=1
+2026-08-12T04:26:49.976316295Z 2026-08-12T04:26:49.975+00:00 [ws] → event health seq=135 clients=1 presenceVersion=2 healthVersion=40
+2026-08-12T04:26:51.235899716Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:26:51.243931124Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:26:51.243982003Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:26:51.243988075Z │ 288 B │ 288 B       │ 00m00s   │ 19.68 KiB/s │
+2026-08-12T04:26:51.243991882Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:27:19.974356025Z 2026-08-12T04:27:19.973+00:00 [ws] → event tick seq=136 clients=1
+2026-08-12T04:27:49.973354337Z 2026-08-12T04:27:49.972+00:00 [ws] → event health seq=137 clients=1 presenceVersion=2 healthVersion=41
+2026-08-12T04:27:49.975909185Z 2026-08-12T04:27:49.975+00:00 [ws] → event tick seq=138 clients=1
+2026-08-12T04:27:51.446142178Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:27:51.453436700Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:27:51.453465376Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:27:51.453471107Z │ 288 B │ 288 B       │ 00m00s   │ 21.79 KiB/s │
+2026-08-12T04:27:51.453477640Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:28:19.974952924Z 2026-08-12T04:28:19.974+00:00 [ws] → event tick seq=139 clients=1
+2026-08-12T04:28:49.973249269Z 2026-08-12T04:28:49.972+00:00 [ws] → event tick seq=140 clients=1
+2026-08-12T04:28:49.976580952Z 2026-08-12T04:28:49.976+00:00 [ws] → event health seq=141 clients=1 presenceVersion=2 healthVersion=42
+2026-08-12T04:28:51.643623285Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:28:51.650897473Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:28:51.650927581Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:28:51.650932591Z │ 288 B │ 288 B       │ 00m00s   │ 22.74 KiB/s │
+2026-08-12T04:28:51.650936438Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:29:19.972514317Z 2026-08-12T04:29:19.972+00:00 [ws] → event tick seq=142 clients=1
+2026-08-12T04:29:49.970195018Z 2026-08-12T04:29:49.969+00:00 [ws] → event health seq=143 clients=1 presenceVersion=2 healthVersion=43
+2026-08-12T04:29:49.971218457Z 2026-08-12T04:29:49.970+00:00 [ws] → event tick seq=144 clients=1
+2026-08-12T04:29:51.862926059Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:29:51.871744013Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:29:51.871774513Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:29:51.871779342Z │ 288 B │ 288 B       │ 00m00s   │ 18.21 KiB/s │
+2026-08-12T04:29:51.871783210Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:30:06.639054155Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:30:06.641009956Z ┌──────────┬─────────────┬──────────┬────────────┐
+2026-08-12T04:30:06.641026759Z │ Total    │ Transferred │ Duration │ Speed      │
+2026-08-12T04:30:06.641030396Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 1.09 MiB/s │
+2026-08-12T04:30:06.641033171Z └──────────┴─────────────┴──────────┴────────────┘
+2026-08-12T04:30:06.739948098Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:30:06.739972916Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:30:06.739978777Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:30:06.739981483Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:30:06.793639441Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:30:06.793672906Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:30:06.793676714Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:30:06.793679609Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:30:11.955608285Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:30:11.962952423Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:30:11.962975858Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:30:11.962979175Z │ 594 B │ 594 B       │ 00m00s   │ 45.14 KiB/s │
+2026-08-12T04:30:11.962982411Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:30:19.969209890Z 2026-08-12T04:30:19.968+00:00 [ws] → event tick seq=145 clients=1
+2026-08-12T04:30:49.965259571Z 2026-08-12T04:30:49.964+00:00 [ws] → event health seq=146 clients=1 presenceVersion=2 healthVersion=44
+2026-08-12T04:30:49.969194326Z 2026-08-12T04:30:49.968+00:00 [ws] → event tick seq=147 clients=1
+2026-08-12T04:30:52.118738003Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:30:52.126906352Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:30:52.126959546Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:30:52.126963884Z │ 288 B │ 288 B       │ 00m00s   │ 19.57 KiB/s │
+2026-08-12T04:30:52.126966750Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:31:19.967834140Z 2026-08-12T04:31:19.967+00:00 [ws] → event tick seq=148 clients=1
+2026-08-12T04:31:49.965755916Z 2026-08-12T04:31:49.965+00:00 [ws] → event tick seq=149 clients=1
+2026-08-12T04:31:49.972361327Z 2026-08-12T04:31:49.971+00:00 [ws] → event health seq=150 clients=1 presenceVersion=2 healthVersion=45
+2026-08-12T04:31:52.348410874Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:31:52.358505303Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:31:52.358539740Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:31:52.358544549Z │ 288 B │ 288 B       │ 00m00s   │ 17.75 KiB/s │
+2026-08-12T04:31:52.358548427Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:32:19.964649754Z 2026-08-12T04:32:19.964+00:00 [ws] → event tick seq=151 clients=1
+2026-08-12T04:32:49.962222137Z 2026-08-12T04:32:49.961+00:00 [ws] → event health seq=152 clients=1 presenceVersion=2 healthVersion=46
+2026-08-12T04:32:49.964324564Z 2026-08-12T04:32:49.963+00:00 [ws] → event tick seq=153 clients=1
+2026-08-12T04:32:52.590554510Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:32:52.602399455Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:32:52.602443530Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:32:52.602449001Z │ 288 B │ 288 B       │ 00m00s   │ 11.83 KiB/s │
+2026-08-12T04:32:52.602453459Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:33:19.962076439Z 2026-08-12T04:33:19.961+00:00 [ws] → event tick seq=154 clients=1
+2026-08-12T04:33:49.960623521Z 2026-08-12T04:33:49.960+00:00 [ws] → event tick seq=155 clients=1
+2026-08-12T04:33:49.967991047Z 2026-08-12T04:33:49.967+00:00 [ws] → event health seq=156 clients=1 presenceVersion=2 healthVersion=47
+2026-08-12T04:33:52.811029970Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:33:52.820286418Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:33:52.820335594Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:33:52.820340183Z │ 288 B │ 288 B       │ 00m00s   │ 19.14 KiB/s │
+2026-08-12T04:33:52.820343189Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:34:19.959458215Z 2026-08-12T04:34:19.959+00:00 [ws] → event tick seq=157 clients=1
+2026-08-12T04:34:49.958580195Z 2026-08-12T04:34:49.957+00:00 [ws] → event tick seq=158 clients=1
+2026-08-12T04:34:49.963292273Z 2026-08-12T04:34:49.962+00:00 [ws] → event health seq=159 clients=1 presenceVersion=2 healthVersion=48
+2026-08-12T04:34:53.022821130Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:34:53.031232823Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:34:53.031258232Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:34:53.031263412Z │ 288 B │ 288 B       │ 00m00s   │ 20.51 KiB/s │
+2026-08-12T04:34:53.031268362Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:35:06.834552605Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:35:06.837287222Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:35:06.837317881Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:35:06.837323161Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 818.67 KiB/s │
+2026-08-12T04:35:06.837335025Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:35:06.962509700Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:35:06.962539548Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:35:06.962545630Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:35:06.962549377Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:35:07.021132976Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:35:07.021185017Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:35:07.021190738Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:35:07.021196769Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:35:08.105530888Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:35:08.113586822Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:35:08.113612532Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:35:08.113616951Z │ 594 B │ 594 B       │ 00m00s   │ 41.55 KiB/s │
+2026-08-12T04:35:08.113619756Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:35:19.956564314Z 2026-08-12T04:35:19.956+00:00 [ws] → event tick seq=160 clients=1
+2026-08-12T04:35:49.953949686Z 2026-08-12T04:35:49.953+00:00 [ws] → event health seq=161 clients=1 presenceVersion=2 healthVersion=49
+2026-08-12T04:35:49.954997081Z 2026-08-12T04:35:49.954+00:00 [ws] → event tick seq=162 clients=1
+2026-08-12T04:35:53.271453053Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:35:53.280872786Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:35:53.280901722Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:35:53.280906401Z │ 288 B │ 288 B       │ 00m00s   │ 19.23 KiB/s │
+2026-08-12T04:35:53.280910449Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:36:19.955583834Z 2026-08-12T04:36:19.954+00:00 [ws] → event tick seq=163 clients=1
+2026-08-12T04:36:49.954066407Z 2026-08-12T04:36:49.953+00:00 [ws] → event health seq=164 clients=1 presenceVersion=2 healthVersion=50
+2026-08-12T04:36:49.956012475Z 2026-08-12T04:36:49.955+00:00 [ws] → event tick seq=165 clients=1
+2026-08-12T04:36:53.484419122Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:36:53.492921081Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:36:53.492941601Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:36:53.492945358Z │ 288 B │ 288 B       │ 00m00s   │ 19.94 KiB/s │
+2026-08-12T04:36:53.492948574Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:37:19.955257497Z 2026-08-12T04:37:19.954+00:00 [ws] → event tick seq=166 clients=1
+2026-08-12T04:37:49.953157252Z 2026-08-12T04:37:49.952+00:00 [ws] → event tick seq=167 clients=1
+2026-08-12T04:37:49.957059580Z 2026-08-12T04:37:49.956+00:00 [ws] → event health seq=168 clients=1 presenceVersion=2 healthVersion=51
+2026-08-12T04:37:53.707421772Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:37:53.716313531Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:37:53.716339411Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:37:53.716342778Z │ 288 B │ 288 B       │ 00m00s   │ 17.96 KiB/s │
+2026-08-12T04:37:53.716345493Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:38:19.952136884Z 2026-08-12T04:38:19.951+00:00 [ws] → event tick seq=169 clients=1
+2026-08-12T04:38:49.946643724Z 2026-08-12T04:38:49.946+00:00 [ws] → event health seq=170 clients=1 presenceVersion=2 healthVersion=52
+2026-08-12T04:38:49.950065404Z 2026-08-12T04:38:49.949+00:00 [ws] → event tick seq=171 clients=1
+2026-08-12T04:38:53.965335179Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:38:53.975544157Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:38:53.975595678Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:38:53.975601699Z │ 288 B │ 288 B       │ 00m00s   │ 15.84 KiB/s │
+2026-08-12T04:38:53.975605777Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:39:19.949555040Z 2026-08-12T04:39:19.949+00:00 [ws] → event tick seq=172 clients=1
+2026-08-12T04:39:21.521681453Z 2026-08-12T04:39:21.521+00:00 [ws] → event heartbeat seq=173 clients=1 dropIfSlow=true
+2026-08-12T04:39:49.947553636Z 2026-08-12T04:39:49.947+00:00 [ws] → event tick seq=174 clients=1
+2026-08-12T04:39:49.949182692Z 2026-08-12T04:39:49.948+00:00 [ws] → event health seq=175 clients=1 presenceVersion=2 healthVersion=53
+2026-08-12T04:39:54.204846848Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/credentials/matrix/credentials.json`
+2026-08-12T04:39:54.213034512Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:39:54.213061775Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:39:54.213066554Z │ 288 B │ 288 B       │ 00m00s   │ 18.82 KiB/s │
+2026-08-12T04:39:54.213070983Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:40:07.060965296Z `agentteams/agentteams-storage/agents/kg-adjudicator/openclaw.json` -> `/tmp/openclaw-remote.json`
+2026-08-12T04:40:07.063658758Z ┌──────────┬─────────────┬──────────┬──────────────┐
+2026-08-12T04:40:07.063679318Z │ Total    │ Transferred │ Duration │ Speed        │
+2026-08-12T04:40:07.063682755Z │ 8.90 KiB │ 8.90 KiB    │ 00m00s   │ 928.84 KiB/s │
+2026-08-12T04:40:07.063685420Z └──────────┴─────────────┴──────────┴──────────────┘
+2026-08-12T04:40:07.155110002Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:40:07.155141844Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:40:07.155145471Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:40:07.155148447Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:40:07.206442161Z ┌───────┬─────────────┬──────────┬───────┐
+2026-08-12T04:40:07.206476297Z │ Total │ Transferred │ Duration │ Speed │
+2026-08-12T04:40:07.206479694Z │ 0 B   │ 0 B         │ 00m00s   │ 0 B/s │
+2026-08-12T04:40:07.206482419Z └───────┴─────────────┴──────────┴───────┘
+2026-08-12T04:40:09.315462973Z `/root/agentteams-fs/agents/kg-adjudicator/.openclaw/logs/config-health.json` -> `agentteams/agentteams-storage/agents/kg-adjudicator/.openclaw/logs/config-health.json`
+2026-08-12T04:40:09.327283146Z ┌───────┬─────────────┬──────────┬─────────────┐
+2026-08-12T04:40:09.327332031Z │ Total │ Transferred │ Duration │ Speed       │
+2026-08-12T04:40:09.327336520Z │ 594 B │ 594 B       │ 00m00s   │ 25.27 KiB/s │
+2026-08-12T04:40:09.327339876Z └───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T03:50:13.989239713Z 2026-08-12T03:50:13.987+00:00 Config warnings:\n- plugins.entries.matrix: plugin matrix: duplicate plugin id detected; bundled plugin will be overridden by config plugin (/opt/openclaw/dist-runtime/extensions/matrix/index.js)
+2026-08-12T03:50:49.913265906Z 2026-08-12T03:50:49.912+00:00 [gateway] ⚠️  Gateway is binding to a non-loopback address. Ensure authentication is configured before exposing to public networks.
+2026-08-12T03:50:50.164161657Z 2026-08-12T03:50:50.163+00:00 [gateway] security warning: dangerous config flags enabled: gateway.controlUi.allowInsecureAuth=true, gateway.controlUi.dangerouslyDisableDeviceAuth=true. Run `openclaw security audit`.
+2026-08-12T03:51:00.699414313Z worker/kg-adjudicator reported ready

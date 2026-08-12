@@ -1,0 +1,34 @@
+[
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），实际文件将在对应 Worker 完成后写入并同步至 MinIO。  \n4. **后续流程**：  \n   * 检查完成后，`@kg‑inspector` 将报告提交至对应路径。  \n   * `@kg‑adjudicator` 读取检查报告，完成判定并产出 adjudication 报告。  \n   * 若发现缺陷，`@kg‑remediation` 编写并执行整改计划，产出 `remediation/plan-{fragment}.md`。  \n   * 我（`kg‑commander`）在全部三个环节结束后汇总所有报告，@manager 汇报总体验收结论。  \n\n如需对某图幅的检查类别或负责人进行微调，请直接告知。"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），实际文件将在对应 Worker 完成后写入并同步至 MinIO。  \n4. **后续流程**：  \n   * 检查完成后，`@kg‑inspector` 将报告提交至对应路径。  \n   * `@kg‑adjudicator` 读取检查报告，完成判定并产出 adjudication 报告。  \n   * 若发现缺陷，`@kg‑remediation` 编写并执行整改计划，产出 `remediation/plan-{fragment}.md`。  \n   * 我（`kg‑commander`）在全部三个环节结束后汇总所有报告，@manager 汇报总体验收结论。  \n\n如需对某图幅的检查类别或负责人进行微调，请直接告知。"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），实际文件将在对应 Worker 完成后写入并同步至 MinIO。  \n4. **后续流程**：  \n   * 检查完成后，`@kg‑inspector` 将报告提交至对应路径。  \n   * `@kg‑adjudicator` 读取检查报告，完成判定并产出 adjudication 报告。  \n   * 若发现缺陷，`@kg‑remediation` 编写并执行整改计划，产出 `remediation/plan-{fragment}.md`。  \n   * 我（`kg‑commander`）在全部三个环节结束后汇总所有报告，@manager 汇报总体验收结论。  \n\n如需对某图幅的检查类别或负责人进行微调，请直接"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），实际文件将在对应 Worker 完成后写入并同步至 MinIO。  \n4. **后续流程"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），实际文件将在对应 Worker 完成后写入并同步至 MinIO。  \n4. **后"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），实际文件将在对应 Worker 完成后写入并"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "* | — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相对路径（URI），"
+  },
+  {
+    "sender": "@kg-commander:matrix-local.agentteams.io:18080",
+    "body": "| — | **后续整改** (由检查结果驱动) | @kg‑remediation:matrix-local.agentteams.io:18080 | `tasks/QT-20260814-001/remediation/plan‑{fragment}.md` |\n\n**说明**  \n\n1. **检查类别**：统一为 `topo-consistency`、`attr-conformance`、`completeness-check`，对应三类质量维度。  \n2. **Worker 分配**  \n   * `@kg‑inspector` 负责执行所有 **检查**（Topo、Attr、Completeness）。  \n   * `@kg‑adjudicator` 在 **判定** 阶段复核已检查的 Topo 与 Attr 项，给出定级评分。  \n   * `@kg‑remediation` 根据检查/判定输出的缺陷，编写整改计划并执行风险门控整改。  \n3. **产出物**：仅提供任务目录下的相"
+  }
+]

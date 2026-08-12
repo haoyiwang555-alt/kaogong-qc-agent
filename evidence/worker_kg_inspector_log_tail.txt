@@ -1,0 +1,12 @@
+│ Total │ Transferred │ Duration │ Speed       │
+│ 286 B │ 286 B       │ 00m00s   │ 14.70 KiB/s │
+└───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:06:16.033+00:00 [ws] → event tick seq=354 clients=2
+2026-08-12T04:06:45.906+00:00 [ws] → event health seq=355 clients=2 presenceVersion=2 healthVersion=20
+2026-08-12T04:06:46.031+00:00 [ws] → event tick seq=356 clients=2
+`/root/agentteams-fs/agents/kg-inspector/.openclaw/credentials/matrix/credentials.json` -> `agentteams/agentteams-storage/agents/kg-inspector/.openclaw/credentials/matrix/credentials.json`
+┌───────┬─────────────┬──────────┬─────────────┐
+│ Total │ Transferred │ Duration │ Speed       │
+│ 286 B │ 286 B       │ 00m00s   │ 21.77 KiB/s │
+└───────┴─────────────┴──────────┴─────────────┘
+2026-08-12T04:07:16.029+00:00 [ws] → event tick seq=357 clients=2

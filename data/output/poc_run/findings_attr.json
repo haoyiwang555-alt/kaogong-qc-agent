@@ -1,0 +1,112 @@
+[
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='  新华大厦  '",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-013",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-011",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "material=UNKNOWN_VALUE",
+    "threshold": "material ∈ ['concrete', 'brick', 'steel', 'wood']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='hefei Railway Station'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-010",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-015",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "code=UNKNOWN_VALUE",
+    "threshold": "code ∈ ['A10', 'A20', 'A30', 'B10']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-010",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "D",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name=' 中心广场'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-011",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "use=military_zone",
+    "threshold": "use ∈ ['residential', 'commercial', 'industrial', 'public']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='ZHONGSHAN ROAD'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  }
+]

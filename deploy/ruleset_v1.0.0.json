@@ -1,0 +1,313 @@
+{
+  "ruleset_id": "kaogong-ruleset-v1",
+  "name": "考工 PoC 预置规则集",
+  "version": "1.0.0",
+  "description": "初赛用预置规则集(手工编写, 非规范自动编译)。复赛实现 ruleset-compile 自动编译。",
+  "status": "PENDING_REVIEW",
+  "created_at": "2026-08-12",
+  "grading_table": {
+    "A": {
+      "deduction": 10.0,
+      "label": "严重"
+    },
+    "B": {
+      "deduction": 5.0,
+      "label": "重"
+    },
+    "C": {
+      "deduction": 2.0,
+      "label": "次重"
+    },
+    "D": {
+      "deduction": 1.0,
+      "label": "轻微"
+    }
+  },
+  "score_thresholds": {
+    "优": 90,
+    "良": 75,
+    "合格": 60
+  },
+  "rules": [
+    {
+      "rule_id": "KAOGONG-SR-001",
+      "check_type": "spatial_reference",
+      "target_layer": null,
+      "params": {
+        "declared_crs_epsg": 4547
+      },
+      "threshold": "实际CRS必须与声明一致",
+      "severity_hint": "A",
+      "source_clause": "GB/T 24356-2023 §5.2(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-SR-002",
+      "check_type": "spatial_reference",
+      "target_layer": null,
+      "params": {
+        "require_elevation_datum": true
+      },
+      "threshold": "交付清单必须声明高程基准",
+      "severity_hint": "B",
+      "source_clause": "GB/T 24356-2023 §5.3(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-GV-003",
+      "check_type": "geom_validity",
+      "target_layer": "water",
+      "params": {},
+      "threshold": "多边形不得自相交",
+      "severity_hint": "B",
+      "source_clause": "GB/T 24356-2023 附录A(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-GV-004",
+      "check_type": "geom_validity",
+      "target_layer": "building",
+      "params": {},
+      "threshold": "多边形面积必须大于0",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录A(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-GV-005",
+      "check_type": "geom_validity",
+      "target_layer": "road",
+      "params": {},
+      "threshold": "不允许连续重复顶点",
+      "severity_hint": "D",
+      "source_clause": "GB/T 24356-2023 附录A(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-TOPO-006",
+      "check_type": "topo_consistency",
+      "target_layer": "road",
+      "params": {
+        "sub_check": "dangle",
+        "tolerance_m": 1.0
+      },
+      "threshold": "线端点必须与其他线连接(容差1m)",
+      "severity_hint": "B",
+      "source_clause": "GB/T 24356-2023 附录A 逻辑一致性(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-TOPO-007",
+      "check_type": "topo_consistency",
+      "target_layer": "road",
+      "params": {
+        "sub_check": "pseudo_node"
+      },
+      "threshold": "不允许同属性线无意义分割(伪结点)",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录A 逻辑一致性(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-TOPO-008",
+      "check_type": "topo_consistency",
+      "target_layer": "building",
+      "params": {
+        "sub_check": "overlap"
+      },
+      "threshold": "面要素不得重叠",
+      "severity_hint": "B",
+      "source_clause": "GB/T 24356-2023 附录A 逻辑一致性(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-COMP-009",
+      "check_type": "completeness_check",
+      "target_layer": "road",
+      "params": {
+        "sub_check": "edge_gap",
+        "tolerance_m": 15.0
+      },
+      "threshold": "相邻图幅接边要素必须衔接",
+      "severity_hint": "B",
+      "source_clause": "GB/T 24356-2023 §6 接边检查(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-010",
+      "check_type": "attr_conformance",
+      "target_layer": "road",
+      "params": {
+        "required": [
+          "code",
+          "name",
+          "surface",
+          "lanes",
+          "status"
+        ]
+      },
+      "threshold": "必填属性不得为空",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-011",
+      "check_type": "attr_conformance",
+      "target_layer": "building",
+      "params": {
+        "domain": {
+          "material": [
+            "concrete",
+            "brick",
+            "steel",
+            "wood"
+          ],
+          "use": [
+            "residential",
+            "commercial",
+            "industrial",
+            "public"
+          ],
+          "code": [
+            "B01",
+            "B02",
+            "B03",
+            "B04"
+          ]
+        }
+      },
+      "threshold": "属性值必须在编码表内",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-012",
+      "check_type": "attr_conformance",
+      "target_layer": "building",
+      "params": {
+        "normalize": [
+          "name"
+        ]
+      },
+      "threshold": "字符型属性须规范大小写且无首尾空格",
+      "severity_hint": "D",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0,
+      "auto_fixable": true
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-013",
+      "check_type": "attr_conformance",
+      "target_layer": "building",
+      "params": {
+        "required": [
+          "code",
+          "name",
+          "floors",
+          "material",
+          "use"
+        ]
+      },
+      "threshold": "必填属性不得为空",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-014",
+      "check_type": "attr_conformance",
+      "target_layer": "water",
+      "params": {
+        "required": [
+          "code",
+          "name",
+          "kind",
+          "area_ha"
+        ]
+      },
+      "threshold": "必填属性不得为空",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-015",
+      "check_type": "attr_conformance",
+      "target_layer": "road",
+      "params": {
+        "domain": {
+          "code": [
+            "A10",
+            "A20",
+            "A30",
+            "B10"
+          ],
+          "surface": [
+            "asphalt",
+            "concrete",
+            "gravel",
+            "dirt"
+          ],
+          "status": [
+            "normal",
+            "under_construction",
+            "closed"
+          ]
+        }
+      },
+      "threshold": "属性值必须在编码表内",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "KAOGONG-ATTR-016",
+      "check_type": "attr_conformance",
+      "target_layer": "water",
+      "params": {
+        "domain": {
+          "code": [
+            "W01",
+            "W02",
+            "W03"
+          ],
+          "kind": [
+            "lake",
+            "river",
+            "pond",
+            "reservoir"
+          ]
+        }
+      },
+      "threshold": "属性值必须在编码表内",
+      "severity_hint": "C",
+      "source_clause": "GB/T 24356-2023 附录B 属性精度(占位引文, 标准号已核验, 条文复赛核对)",
+      "resolved_by": "prebuilt-v1",
+      "confidence": 1.0
+    }
+  ],
+  "unresolved": [
+    {
+      "clause": "地物综合取舍规则(技术设计书 §4.2)",
+      "reason": "表述主观, 无法编译为确定性规则, 转人工",
+      "status": "PENDING_HUMAN"
+    }
+  ]
+}

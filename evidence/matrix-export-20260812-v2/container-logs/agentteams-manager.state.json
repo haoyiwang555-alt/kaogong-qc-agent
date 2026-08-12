@@ -1,0 +1,18 @@
+{
+  "container": "agentteams-manager",
+  "image": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-manager-copaw:latest",
+  "restart_count": 0,
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 70154,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-08-12T03:01:28.186512529Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  }
+}

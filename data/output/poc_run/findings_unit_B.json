@@ -1,0 +1,68 @@
+[
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "dangle",
+    "geom": "POINT(1015.000 250.000)",
+    "measured_value": "endpoint (1015.0,250.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 5,
+    "check_type": "dangle",
+    "geom": "POINT(1250.000 600.000)",
+    "measured_value": "endpoint (1250.0,600.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-007",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "pseudo_node",
+    "geom": "POINT(1500.000 550.000)",
+    "measured_value": "同属性线段无意义分割(共线相接)",
+    "threshold": "deg=2 且两侧共线",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-COMP-009",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "edge_gap",
+    "geom": "POINT(1015.000 250.000)",
+    "measured_value": "接边端点距边界 15.0m 未衔接",
+    "threshold": "tolerance=15.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-011",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "material=UNKNOWN_VALUE",
+    "threshold": "material ∈ ['concrete', 'brick', 'steel', 'wood']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='hefei Railway Station'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  }
+]

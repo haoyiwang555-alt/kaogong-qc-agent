@@ -1,0 +1,24 @@
+[
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='  新华大厦  '",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-013",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  }
+]

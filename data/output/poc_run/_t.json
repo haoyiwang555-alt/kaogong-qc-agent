@@ -1,0 +1,123 @@
+[
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "A",
+    "layer": "road",
+    "feature_id": 6,
+    "check_type": "dangle",
+    "geom": "POINT(850.000 600.000)",
+    "measured_value": "endpoint (850.0,600.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "dangle",
+    "geom": "POINT(1015.000 250.000)",
+    "measured_value": "endpoint (1015.0,250.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 5,
+    "check_type": "dangle",
+    "geom": "POINT(1250.000 600.000)",
+    "measured_value": "endpoint (1250.0,600.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "dangle",
+    "geom": "POINT(3015.000 550.000)",
+    "measured_value": "endpoint (3015.0,550.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 5,
+    "check_type": "dangle",
+    "geom": "POINT(3550.000 600.000)",
+    "measured_value": "endpoint (3550.0,600.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-007",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "pseudo_node",
+    "geom": "POINT(1500.000 550.000)",
+    "measured_value": "同属性线段无意义分割(共线相接)",
+    "threshold": "deg=2 且两侧共线",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-007",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 3,
+    "check_type": "pseudo_node",
+    "geom": "POINT(2500.000 850.000)",
+    "measured_value": "同属性线段无意义分割(共线相接)",
+    "threshold": "deg=2 且两侧共线",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-007",
+    "unit_id": "E",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "pseudo_node",
+    "geom": "POINT(500.000 1250.000)",
+    "measured_value": "同属性线段无意义分割(共线相接)",
+    "threshold": "deg=2 且两侧共线",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-008",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 11,
+    "check_type": "overlap",
+    "geom": "POINT(884.124 417.957)",
+    "measured_value": "overlap_area=1496.1 m2",
+    "threshold": "overlap_area > 0.01 m2",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-008",
+    "unit_id": "D",
+    "layer": "building",
+    "feature_id": 11,
+    "check_type": "overlap",
+    "geom": "POINT(3866.880 430.076)",
+    "measured_value": "overlap_area=2333.6 m2",
+    "threshold": "overlap_area > 0.01 m2",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-008",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 11,
+    "check_type": "overlap",
+    "geom": "POINT(790.732 1264.928)",
+    "measured_value": "overlap_area=1270.5 m2",
+    "threshold": "overlap_area > 0.01 m2",
+    "passed": false
+  }
+]

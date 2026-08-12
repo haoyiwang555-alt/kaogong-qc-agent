@@ -1,0 +1,24 @@
+[
+  {
+    "rule_id": "KAOGONG-ATTR-011",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "material=UNKNOWN_VALUE",
+    "threshold": "material ∈ ['concrete', 'brick', 'steel', 'wood']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='hefei Railway Station'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  }
+]

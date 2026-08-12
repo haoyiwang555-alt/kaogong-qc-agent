@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考工质检报告 · QT-20260814-001</title>
+<style>
+:root{
+  --bg0:#07090d;--bg1:#0b0f16;--card:rgba(255,255,255,.045);--glass:rgba(20,26,38,.55);
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+  --txt:#f2f5f9;--txt-2:rgba(242,245,249,.72);--txt-3:rgba(242,245,249,.45);
+  --blue:#0a84ff;--blue-soft:#5ac8fa;--green:#30d158;--green-soft:#7be0a0;
+  --amber:#ff9f0a;--amber-soft:#ffd60a;--red:#ff453a;--red-soft:#ff6961;
+  --violet:#bf5af2;--cyan:#64d2ff;
+  --radius:20px;--radius-sm:12px;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04) inset;
+  --font:-apple-system,"SF Pro Display","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg0);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 15% 0%,rgba(10,132,255,.14),transparent 60%),radial-gradient(50% 40% at 85% 10%,rgba(191,90,242,.10),transparent 60%)}
+.wrap{max-width:1000px;margin:0 auto;padding:48px 24px 80px}
+/* 页眉 */
+.head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.head .mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:var(--shadow)}
+h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.meta{color:var(--txt-3);font-size:13px;margin-bottom:28px;display:flex;gap:18px;flex-wrap:wrap}
+.meta b{color:var(--txt-2);font-weight:600}
+/* 卡片 */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}
+.card-h{padding:18px 24px;border-bottom:1px solid var(--line)}
+.card-h h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card-h h2 .no{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(10,132,255,.14);color:var(--blue-soft)}
+.card-b{padding:22px 24px}
+/* 汇总 badge */
+.sevrow{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.badge .lv{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.badge .cnt{font-size:20px;font-weight:900}
+.badge.b .lv{background:rgba(255,159,10,.16);color:var(--amber-soft)}
+.badge.c .lv{background:rgba(255,69,58,.14);color:var(--red-soft)}
+.badge.d .lv{background:rgba(90,200,250,.14);color:var(--cyan)}
+.badge.a .lv{background:rgba(48,209,88,.14);color:var(--green)}
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl thead th{text-align:left;font-size:11.5px;font-weight:700;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px;padding:11px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.tbl tbody td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--txt-2)}
+.tbl tbody tr:hover{background:rgba(255,255,255,.03)}
+.tbl .mono{font-family:var(--mono);font-size:12px;color:var(--txt)}
+.tbl .u{font-weight:800}
+.sev{display:inline-block;font-weight:700;font-size:11px;padding:2px 9px;border-radius:6px;min-width:24px;text-align:center}
+.sev-B{background:rgba(255,159,10,.16);color:var(--amber-soft)}
+.sev-C{background:rgba(255,69,58,.14);color:var(--red-soft)}
+.sev-D{background:rgba(90,200,250,.14);color:var(--cyan)}
+/* 得分卡 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.score{text-align:center;padding:18px;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--line)}
+.score .un{font-size:12px;color:var(--txt-3);font-weight:700;letter-spacing:1px}
+.score .num{font-size:32px;font-weight:900;letter-spacing:-1px;margin:2px 0}
+.score.良 .num{color:var(--amber-soft)}.score.优 .num{color:var(--green-soft)}
+.score .g{font-size:12px;font-weight:700;color:var(--blue-soft)}
+.score .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:10px;overflow:hidden}
+.score .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue-soft),var(--blue))}
+.score .d{font-size:11px;color:var(--txt-3);margin-top:7px}
+/* 页脚 */
+.foot{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:var(--txt-3);font-size:12px;line-height:1.7}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--blue-soft);font-size:13px;font-weight:600;margin-bottom:22px}
+.tbl-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回演示 WebUI</a>
+  <div class="head"><div class="mark">考</div><h1>空间数据成果质检报告</h1></div>
+  <div class="meta">
+    <span>任务号 <b>QT-20260814-001</b></span>
+    <span>项目 <b>示范项目 2026-A</b></span>
+    <span>生成时间 <b>2026-08-12 11:57:57</b></span>
+  </div>
+
+  <!-- 一、批次判定汇总 -->
+  <div class="card">
+    <div class="card-h"><h2><span class="no">一</span>批次判定汇总</h2></div>
+    <div class="card-b"><div class="sevrow">
+      <div class="badge a"><span class="lv">A</span><span class="cnt">0</span></div>
+      <div class="badge b"><span class="lv">B</span><span class="cnt">10</span></div>
+      <div class="badge c"><span class="lv">C</span><span class="cnt">9</span></div>
+      <div class="badge d"><span class="lv">D</span><span class="cnt">4</span></div>
+    </div></div>
+  </div>
+
+  <!-- 二、单位成果质量得分 -->
+  <div class="card">
+    <div class="card-h"><h2><span class="no">二</span>单位成果质量得分</h2></div>
+    <div class="card-b">
+      <div class="grid">
+        <div class="score 良"><div class="un">图幅 A</div><div class="num">87.0</div><div class="g">良</div><div class="bar"><i style="width:87%"></i></div><div class="d">finding ×4 · 扣 13.0</div></div>
+        <div class="score 良"><div class="un">图幅 B</div><div class="num">80.0</div><div class="g">良</div><div class="bar"><i style="width:80%"></i></div><div class="d">finding ×6 · 扣 20.0</div></div>
+        <div class="score 优"><div class="un">图幅 C</div><div class="num">94.0</div><div class="g">优</div><div class="bar"><i style="width:94%"></i></div><div class="d">finding ×3 · 扣 6.0</div></div>
+        <div class="score 良"><div class="un">图幅 D</div><div class="num">77.0</div><div class="g">良</div><div class="bar"><i style="width:77%"></i></div><div class="d">finding ×6 · 扣 23.0</div></div>
+        <div class="score 优"><div class="un">图幅 E</div><div class="num">90.0</div><div class="g">优</div><div class="bar"><i style="width:90%"></i></div><div class="d">finding ×4 · 扣 10.0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三、问题明细 -->
+  <div class="card">
+    <div class="card-h"><h2><span class="no">三</span>问题明细（坐标级定位）</h2></div>
+    <div class="card-b" style="padding:0">
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>图幅</th><th>图层</th><th>要素 ID</th><th>检查项</th><th>定位</th><th>测量值</th><th>分</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    本报告由考工系统 report-render 自动生成；判定数据存于 QA-Ledger（qa_verdict 只读追加，触发器禁止 UPDATE/DELETE）。<br>
+    初赛 PoC 使用预置规则集 v1.0.0；数据为自造合成数据（EPSG:4547/4548）。
+  </div>
+</div>
+
+<script>
+const ROWS = [
+  ["A","road","6","dangle","POINT(850.000 600.000)","endpoint (850.0,600.0) 未连接","B"],
+  ["B","road","1","dangle","POINT(1015.000 250.000)","endpoint (1015.0,250.0) 未连接","B"],
+  ["B","road","5","dangle","POINT(1250.000 600.000)","endpoint (1250.0,600.0) 未连接","B"],
+  ["D","road","2","dangle","POINT(3015.000 550.000)","endpoint (3015.0,550.0) 未连接","B"],
+  ["D","road","5","dangle","POINT(3550.000 600.000)","endpoint (3550.0,600.0) 未连接","B"],
+  ["B","road","2","pseudo_node","POINT(1500.000 550.000)","同属性线段无意义分割(共线相接)","C"],
+  ["C","road","3","pseudo_node","POINT(2500.000 850.000)","同属性线段无意义分割(共线相接)","C"],
+  ["E","road","1","pseudo_node","POINT(500.000 1250.000)","同属性线段无意义分割(共线相接)","C"],
+  ["A","building","11","overlap","POINT(884.124 417.957)","overlap_area=1496.1 m2","B"],
+  ["D","building","11","overlap","POINT(3866.880 430.076)","overlap_area=2333.6 m2","B"],
+  ["E","building","11","overlap","POINT(790.732 1264.928)","overlap_area=1270.5 m2","B"],
+  ["B","road","1","edge_gap","POINT(1015.000 250.000)","接边端点距边界 15.0m 未衔接","B"],
+  ["D","road","2","edge_gap","POINT(3015.000 550.000)","接边端点距边界 15.0m 未衔接","B"],
+  ["A","building","3","case_whitespace","—","name='  新华大厦  '","D"],
+  ["A","building","1","null_attr","—","name=<空>","C"],
+  ["B","building","2","out_of_domain","—","material=UNKNOWN_VALUE","C"],
+  ["B","building","3","case_whitespace","—","name='hefei Railway Station'","D"],
+  ["C","road","1","null_attr","—","name=<空>","C"],
+  ["C","road","2","out_of_domain","—","code=UNKNOWN_VALUE","C"],
+  ["D","road","1","null_attr","—","name=<空>","C"],
+  ["D","building","3","case_whitespace","—","name=' 中心广场'","D"],
+  ["E","building","2","out_of_domain","—","use=military_zone","C"],
+  ["E","building","3","case_whitespace","—","name='ZHONGSHAN ROAD'","D"]
+];
+const tbody=document.getElementById("rows");
+ROWS.forEach(r=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td class="u">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="mono">${r[4]}</td><td>${r[5]}</td><td><span class="sev sev-${r[6]}">${r[6]}</span></td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

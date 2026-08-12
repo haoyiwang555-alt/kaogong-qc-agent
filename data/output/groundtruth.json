@@ -1,0 +1,353 @@
+{
+  "dataset": "kaogong-golden-v0.1",
+  "version": "1.0.0",
+  "generated_at": "2026-08-12",
+  "seed": 20260811,
+  "crs": "EPSG:4547",
+  "units": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "unit_errors": [
+    {
+      "id": "E001",
+      "unit": "D",
+      "layer": null,
+      "feature_id": null,
+      "type": "crs_mismatch",
+      "expected_skill": "spatial-reference",
+      "expected_severity": "A",
+      "geom": null,
+      "detail": "D 图幅交付清单声明 EPSG:4547, 文件实际为 EPSG:4548, 坐标系声明与实际不符"
+    },
+    {
+      "id": "E002",
+      "unit": "C",
+      "layer": null,
+      "feature_id": null,
+      "type": "elevation_datum_missing",
+      "expected_skill": "spatial-reference",
+      "expected_severity": "B",
+      "geom": null,
+      "detail": "C 图幅交付清单缺少高程基准声明 (应为 1985国家高程基准)"
+    }
+  ],
+  "injected_errors": [
+    {
+      "id": "E003",
+      "unit": "A",
+      "layer": "road",
+      "feature_id": 6,
+      "type": "dangle",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "B",
+      "geom": "POINT(850.000 600.000)",
+      "detail": "A 图幅纵向道路被截断, 端点 (850,600) 未与其他道路连接"
+    },
+    {
+      "id": "E004",
+      "unit": "B",
+      "layer": "road",
+      "feature_id": 5,
+      "type": "dangle",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "B",
+      "geom": "POINT(1250.000 600.000)",
+      "detail": "B 图幅纵向道路被截断, 端点 (1250,600) 未与其他道路连接"
+    },
+    {
+      "id": "E005",
+      "unit": "D",
+      "layer": "road",
+      "feature_id": 5,
+      "type": "dangle",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "B",
+      "geom": "POINT(3550.000 600.000)",
+      "detail": "D 图幅纵向道路被截断, 端点 (3550,600) 未与其他道路连接"
+    },
+    {
+      "id": "E006",
+      "unit": "B",
+      "layer": "road",
+      "feature_id": 2,
+      "type": "pseudo_node",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "C",
+      "geom": "POINT(1500.000 550.000)",
+      "detail": "B 图幅道路在 (1500,550) 被无意义分割, 两侧属性一致"
+    },
+    {
+      "id": "E007",
+      "unit": "C",
+      "layer": "road",
+      "feature_id": 3,
+      "type": "pseudo_node",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "C",
+      "geom": "POINT(2500.000 850.000)",
+      "detail": "C 图幅道路在 (2500,850) 被无意义分割, 两侧属性一致"
+    },
+    {
+      "id": "E008",
+      "unit": "E",
+      "layer": "road",
+      "feature_id": 1,
+      "type": "pseudo_node",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "C",
+      "geom": "POINT(500.000 1250.000)",
+      "detail": "E 图幅道路在 (500,1250) 被无意义分割, 两侧属性一致"
+    },
+    {
+      "id": "E009",
+      "unit": "B",
+      "layer": "road",
+      "feature_id": 1,
+      "type": "edge_gap",
+      "expected_skill": "completeness-check",
+      "expected_severity": "B",
+      "geom": "POINT(1007.500 250.000)",
+      "detail": "B 图幅接边道路起点右移 15m, 与相邻图幅形成 1000 处 15m 裂缝"
+    },
+    {
+      "id": "E010",
+      "unit": "D",
+      "layer": "road",
+      "feature_id": 2,
+      "type": "edge_gap",
+      "expected_skill": "completeness-check",
+      "expected_severity": "B",
+      "geom": "POINT(3007.500 550.000)",
+      "detail": "D 图幅接边道路起点右移 15m, 与相邻图幅形成 3000 处 15m 裂缝"
+    },
+    {
+      "id": "E011",
+      "unit": "C",
+      "layer": "road",
+      "feature_id": 1,
+      "type": "null_attr",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "road 要素 fid=TBD 必填属性 'name' 为空"
+    },
+    {
+      "id": "E012",
+      "unit": "D",
+      "layer": "road",
+      "feature_id": 1,
+      "type": "null_attr",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "road 要素 fid=TBD 必填属性 'name' 为空"
+    },
+    {
+      "id": "E013",
+      "unit": "A",
+      "layer": "building",
+      "feature_id": 1,
+      "type": "null_attr",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 必填属性 'name' 为空"
+    },
+    {
+      "id": "E014",
+      "unit": "B",
+      "layer": "building",
+      "feature_id": 2,
+      "type": "out_of_domain",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 属性 'material'='UNKNOWN_VALUE' 不在编码表 ['concrete', 'brick', 'steel', 'wood'] 中 (原值 brick)"
+    },
+    {
+      "id": "E015",
+      "unit": "E",
+      "layer": "building",
+      "feature_id": 2,
+      "type": "out_of_domain",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 属性 'use'='military_zone' 不在编码表 ['residential', 'commercial', 'industrial', 'public'] 中 (原值 industrial)"
+    },
+    {
+      "id": "E016",
+      "unit": "C",
+      "layer": "road",
+      "feature_id": 2,
+      "type": "out_of_domain",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "road 要素 fid=TBD 属性 'code'='UNKNOWN_VALUE' 不在编码表 ['A10', 'A20', 'A30', 'B10'] 中 (原值 A20)"
+    },
+    {
+      "id": "E017",
+      "unit": "A",
+      "layer": "building",
+      "feature_id": 3,
+      "type": "case_whitespace",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 属性 'name'='  新华大厦  ' 存在大小写/首尾空格不规范"
+    },
+    {
+      "id": "E018",
+      "unit": "B",
+      "layer": "building",
+      "feature_id": 3,
+      "type": "case_whitespace",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 属性 'name'='hefei Railway Station' 存在大小写/首尾空格不规范"
+    },
+    {
+      "id": "E019",
+      "unit": "D",
+      "layer": "building",
+      "feature_id": 3,
+      "type": "case_whitespace",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 属性 'name'=' 中心广场' 存在大小写/首尾空格不规范"
+    },
+    {
+      "id": "E020",
+      "unit": "E",
+      "layer": "building",
+      "feature_id": 3,
+      "type": "case_whitespace",
+      "expected_skill": "attr-conformance",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 属性 'name'='ZHONGSHAN ROAD' 存在大小写/首尾空格不规范"
+    },
+    {
+      "id": "E021",
+      "unit": "A",
+      "layer": "water",
+      "feature_id": 1,
+      "type": "self_intersection",
+      "expected_skill": "geom-validity",
+      "expected_severity": "B",
+      "geom": null,
+      "detail": "water 要素 fid=TBD 为自相交蝴蝶结多边形"
+    },
+    {
+      "id": "E022",
+      "unit": "C",
+      "layer": "water",
+      "feature_id": 1,
+      "type": "self_intersection",
+      "expected_skill": "geom-validity",
+      "expected_severity": "B",
+      "geom": null,
+      "detail": "water 要素 fid=TBD 为自相交蝴蝶结多边形"
+    },
+    {
+      "id": "E023",
+      "unit": "B",
+      "layer": "building",
+      "feature_id": 4,
+      "type": "zero_area",
+      "expected_skill": "geom-validity",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 为退化零面积多边形"
+    },
+    {
+      "id": "E024",
+      "unit": "D",
+      "layer": "building",
+      "feature_id": 4,
+      "type": "zero_area",
+      "expected_skill": "geom-validity",
+      "expected_severity": "C",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 为退化零面积多边形"
+    },
+    {
+      "id": "E025",
+      "unit": "A",
+      "layer": "road",
+      "feature_id": 1,
+      "type": "duplicate_vertex",
+      "expected_skill": "geom-validity",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "road 要素 fid=TBD 在 (500.0, 250.0) 处存在连续重复顶点"
+    },
+    {
+      "id": "E026",
+      "unit": "E",
+      "layer": "road",
+      "feature_id": 1,
+      "type": "duplicate_vertex",
+      "expected_skill": "geom-validity",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "road 要素 fid=TBD 在 (250.0, 1250.0) 处存在连续重复顶点"
+    },
+    {
+      "id": "E027",
+      "unit": "C",
+      "layer": "building",
+      "feature_id": 5,
+      "type": "duplicate_vertex",
+      "expected_skill": "geom-validity",
+      "expected_severity": "D",
+      "geom": null,
+      "detail": "building 要素 fid=TBD 存在连续重复顶点"
+    },
+    {
+      "id": "E028",
+      "unit": "A",
+      "layer": "building",
+      "feature_id": 11,
+      "type": "overlap",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "B",
+      "geom": "POINT(884.124 417.957)",
+      "detail": "building 要素 fid=TBD 移动后与邻近建筑重叠 1496.1 m2"
+    },
+    {
+      "id": "E029",
+      "unit": "D",
+      "layer": "building",
+      "feature_id": 11,
+      "type": "overlap",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "B",
+      "geom": "POINT(3866.880 430.076)",
+      "detail": "building 要素 fid=TBD 移动后与邻近建筑重叠 2333.6 m2"
+    },
+    {
+      "id": "E030",
+      "unit": "E",
+      "layer": "building",
+      "feature_id": 11,
+      "type": "overlap",
+      "expected_skill": "topo-consistency",
+      "expected_severity": "B",
+      "geom": "POINT(790.732 1264.928)",
+      "detail": "building 要素 fid=TBD 移动后与邻近建筑重叠 1270.5 m2"
+    }
+  ],
+  "clean_features": 207,
+  "total_features": 234,
+  "erroneous_features": 27,
+  "error_ratio": 0.1304,
+  "note": "unit_errors 为图幅级错误(无 feature_id); injected_errors 为要素级错误。错误:正确要素比例约 1:10"
+}

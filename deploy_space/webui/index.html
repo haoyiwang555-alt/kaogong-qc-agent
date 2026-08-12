@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考工 KaoGong · 空间数据成果多 Agent 质检验收系统</title>
+<style>
+/* ============================================================
+   考工 KaoGong · 演示 WebUI
+   设计语言: iOS / macOS 大师级质感 · 深色 + 卡片 + 高信息密度
+   ============================================================ */
+:root{
+  --bg0:#07090d;
+  --bg1:#0b0f16;
+  --bg2:#10151f;
+  --card:rgba(255,255,255,.045);
+  --card-solid:#131a26;
+  --glass:rgba(20,26,38,.55);
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --txt:#f2f5f9;
+  --txt-2:rgba(242,245,249,.72);
+  --txt-3:rgba(242,245,249,.45);
+  --blue:#0a84ff; --blue-soft:#5ac8fa;
+  --green:#30d158; --green-soft:#7be0a0;
+  --amber:#ff9f0a; --amber-soft:#ffd60a;
+  --red:#ff453a;  --red-soft:#ff6961;
+  --violet:#bf5af2;
+  --cyan:#64d2ff;
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.04) inset;
+  --shadow-lg:0 40px 90px -30px rgba(0,0,0,.8);
+  --font:-apple-system,"SF Pro Display","SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg0);
+  color:var(--txt);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* 背景光晕 */
+.bg-glow{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 40% at 15% 0%, rgba(10,132,255,.14), transparent 60%),
+    radial-gradient(50% 40% at 85% 10%, rgba(191,90,242,.10), transparent 60%),
+    radial-gradient(60% 50% at 50% 100%, rgba(48,209,88,.05), transparent 60%);
+}
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(80% 60% at 50% 0%,#000 0%,transparent 100%);
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%,#000 0%,transparent 100%);
+}
+
+/* ---------- 导航 ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;gap:18px;padding:14px 28px;
+  background:rgba(7,9,13,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--line);
+}
+.nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.5px}
+.nav .logo .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:15px;box-shadow:var(--shadow)}
+.nav .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav .links a{color:var(--txt-2);text-decoration:none;font-size:13px;padding:7px 13px;border-radius:99px;transition:.2s}
+.nav .links a:hover{color:var(--txt);background:var(--card)}
+.nav .cta{background:linear-gradient(135deg,var(--blue),#0a6cff);color:#fff;border:none;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(10,132,255,.35);transition:.2s}
+.nav .cta:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(10,132,255,.45)}
+
+/* ---------- 容器 / 区块 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;scroll-margin-top:70px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue-soft);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);border-radius:2px}
+.h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-bottom:14px}
+.h2 em{font-style:normal;background:linear-gradient(90deg,var(--blue-soft),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--txt-2);max-width:640px;font-size:15px}
+.grid{display:grid;gap:18px}
+.mt-8{margin-top:34px}
+
+/* ---------- Hero ---------- */
+.hero{padding:150px 0 70px;position:relative}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--txt-2);
+  background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.hero .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(48,209,88,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-2px;line-height:1.02;margin-bottom:6px}
+.hero h1 .kao{display:inline-block;background:linear-gradient(135deg,#fff 20%,var(--blue-soft) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(16px,2vw,21px);color:var(--txt-2);max-width:640px;margin:14px 0 30px;line-height:1.6}
+.hero .sub b{color:var(--txt);font-weight:700}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-size:14.5px;font-weight:600;text-decoration:none;transition:.22s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#0866ff);color:#fff;box-shadow:0 10px 30px rgba(10,132,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(10,132,255,.5)}
+.btn-ghost{background:var(--card);color:var(--txt);border-color:var(--line-strong);backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+
+/* ---------- 指标带 ---------- */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:48px}
+.metric{position:relative;overflow:hidden;padding:24px;border-radius:var(--radius);
+  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);transition:.25s}
+.metric:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.metric .num{font-size:clamp(30px,3.6vw,44px);font-weight:900;letter-spacing:-1px;line-height:1}
+.metric .num .u{font-size:16px;font-weight:700;color:var(--txt-2);margin-left:4px}
+.metric .lbl{color:var(--txt-2);font-size:13px;margin-top:8px}
+.metric .hicon{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;opacity:.9}
+.hi-green{background:rgba(48,209,88,.15);color:var(--green)}
+.hi-blue{background:rgba(10,132,255,.15);color:var(--blue-soft)}
+.hi-amber{background:rgba(255,159,10,.15);color:var(--amber-soft)}
+.hi-violet{background:rgba(191,90,242,.15);color:var(--violet)}
+
+/* ---------- 卡片通用 ---------- */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.card .card-h{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card .card-h .t{font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px}
+.card .card-h .t .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+.card .card-b{padding:22px 24px}
+
+/* ---------- Agent 卡片 ---------- */
+.agents{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.agent{position:relative;padding:22px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line);transition:.25s;overflow:hidden}
+.agent:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.agent::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.7}
+.agent .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.agent .av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--accent-bg);color:var(--accent);font-weight:800}
+.agent .nm{font-weight:700;font-size:15px}
+.agent .role{font-size:12px;color:var(--accent);font-weight:600}
+.agent .model{margin-top:6px;font-size:11.5px;color:var(--txt-3);font-family:var(--mono)}
+.agent .desc{font-size:12.5px;color:var(--txt-2);line-height:1.55;margin:10px 0 12px}
+.agent .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--txt-2);border:1px solid var(--line)}
+.tag.skill{background:rgba(10,132,255,.12);color:var(--blue-soft);border-color:rgba(10,132,255,.25)}
+.agent .status{position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--green)}
+.agent .status .p{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* ---------- 流程时间线 ---------- */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:8px}
+.step{position:relative;padding:20px 18px;text-align:center}
+.step:not(:last-child)::after{content:"";position:absolute;top:38px;right:-8px;width:16px;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+.step .n{width:40px;height:40px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--blue-soft),var(--blue));box-shadow:0 8px 22px rgba(10,132,255,.35)}
+.step .tt{font-weight:700;font-size:14px;margin-bottom:4px}
+.step .dd{font-size:12px;color:var(--txt-2);line-height:1.5}
+.step .who{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--violet);background:rgba(191,90,242,.12);padding:2px 9px;border-radius:99px}
+
+/* ---------- Findings 表格 ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius-sm)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.tbl thead th{position:sticky;top:0;text-align:left;font-size:11.5px;font-weight:700;color:var(--txt-3);letter-spacing:.5px;text-transform:uppercase;padding:12px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
+.tbl tbody td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--txt-2);white-space:nowrap}
+.tbl tbody tr{transition:.15s}
+.tbl tbody tr:hover{background:rgba(255,255,255,.03)}
+.tbl td.mono{font-family:var(--mono);font-size:12px;color:var(--txt)}
+.tbl .fid{font-family:var(--mono);font-size:12px;color:var(--blue-soft)}
+.sev{display:inline-block;font-weight:700;font-size:11px;padding:2px 9px;border-radius:6px;min-width:24px;text-align:center}
+.sev-B{background:rgba(255,159,10,.16);color:var(--amber-soft)}
+.sev-C{background:rgba(255,69,58,.14);color:var(--red-soft)}
+.sev-D{background:rgba(90,200,250,.14);color:var(--cyan)}
+.ct{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px}
+.ct-topo{background:rgba(10,132,255,.14);color:var(--blue-soft)}
+.ct-attr{background:rgba(191,90,242,.14);color:var(--violet)}
+.ct-comp{background:rgba(48,209,88,.14);color:var(--green-soft)}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fchip{font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;cursor:pointer;border:1px solid var(--line);color:var(--txt-2);background:transparent;transition:.2s}
+.fchip:hover{color:var(--txt)}
+.fchip.on{background:linear-gradient(135deg,var(--blue),#0866ff);color:#fff;border-color:transparent}
+
+/* ---------- 评分卡 ---------- */
+.score-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.score{position:relative;padding:20px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line);text-align:center;transition:.25s}
+.score:hover{transform:translateY(-3px)}
+.score .un{font-size:12px;font-weight:700;color:var(--txt-3);letter-spacing:1px}
+.score .scnum{font-size:38px;font-weight:900;letter-spacing:-1px;margin:4px 0 2px}
+.score .scgrade{font-size:12px;font-weight:700;color:var(--blue-soft)}
+.score.优 .scnum{color:var(--green-soft)}
+.score.良 .scnum{color:var(--amber-soft)}
+.score .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
+.score .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue-soft),var(--blue))}
+.score .deduc{font-size:11px;color:var(--txt-3);margin-top:8px}
+
+/* ---------- 门控 ---------- */
+.gate-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.gate{padding:20px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line);transition:.25s}
+.gate:hover{transform:translateY(-3px)}
+.gate .ghead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.gate .glv{font-size:13px;font-weight:900;letter-spacing:.5px;padding:3px 10px;border-radius:8px}
+.gate .gtt{font-weight:700;font-size:14px}
+.gate .gdesc{font-size:12.5px;color:var(--txt-2);line-height:1.55}
+.gate.l0 .glv{background:rgba(48,209,88,.16);color:var(--green)}
+.gate.l1 .glv{background:rgba(10,132,255,.16);color:var(--blue-soft)}
+.gate.l2 .glv{background:rgba(255,159,10,.16);color:var(--amber-soft)}
+.gate.l3 .glv{background:rgba(255,69,58,.16);color:var(--red-soft)}
+
+/* ---------- 人类叫停 ---------- */
+.human-stop{display:flex;gap:20px;align-items:flex-start;padding:26px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(255,69,58,.10),rgba(255,159,10,.06));border:1px solid rgba(255,69,58,.25)}
+.human-stop .ic{flex-shrink:0;width:48px;height:48px;border-radius:14px;background:rgba(255,69,58,.16);display:grid;place-items:center;font-size:22px}
+.human-stop .mtitle{font-weight:800;font-size:16px;margin-bottom:10px}
+.msg{display:flex;gap:12px;margin:10px 0}
+.msg .who{flex-shrink:0;font-size:11px;font-weight:800;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px;padding-top:3px}
+.msg .bubble{background:var(--card-solid);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13.5px;color:var(--txt);border-top-left-radius:4px}
+.msg.admin .who{color:var(--red-soft)}
+.msg.admin .bubble{background:rgba(255,69,58,.10);border-color:rgba(255,69,58,.3)}
+.msg .time{font-size:11px;color:var(--txt-3);margin-top:4px;font-family:var(--mono)}
+
+/* ---------- 团队 ---------- */
+.team-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.member{padding:26px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);transition:.25s}
+.member:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.member .mhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.member .mav{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue-soft),var(--blue));box-shadow:0 8px 22px rgba(10,132,255,.3)}
+.member .mname{font-size:17px;font-weight:800}
+.member .mrole{font-size:12px;color:var(--blue-soft);font-weight:600}
+.member .mschool{font-size:12px;color:var(--txt-3);margin-top:2px}
+.member .mduty{font-size:13px;color:var(--txt-2);line-height:1.6;margin-top:6px}
+
+/* ---------- 页脚 ---------- */
+.footer{border-top:1px solid var(--line);padding:44px 0;margin-top:80px;color:var(--txt-3);font-size:12.5px}
+.footer .frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer b{color:var(--txt-2)}
+
+/* ---------- 动效 ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:760px){
+  .nav .links{display:none}
+  .wrap{padding:0 18px}
+  section{padding:70px 0 30px}
+  .hero{padding:120px 0 50px}
+  .flow{grid-template-columns:1fr 1fr}
+  .step:not(:last-child)::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="logo"><div class="mark">考</div> 考工 <span style="color:var(--txt-3);font-weight:500;font-size:12px">KaoGong · Agent QA</span></div>
+  <div class="links">
+    <a href="#overview">总览</a>
+    <a href="#agents">多 Agent</a>
+    <a href="#flow">拆解流程</a>
+    <a href="#findings">检查结果</a>
+    <a href="#scores">质量评分</a>
+    <a href="#ledger">QA-Ledger</a>
+    <a href="#gate">风险门控</a>
+    <a href="#team">团队</a>
+  </div>
+  <a class="cta" href="views/qa_report.html" target="_blank">质检报告</a>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="wrap">
+    <div class="badge reveal"><span class="dot"></span> GOAI 全球大赛 · 赛道一「新智基座 Agent Infra」 · 实测运行中</div>
+    <h1 class="reveal d1"><span class="kao">考工</span>　让 AI 做一个<br>无权改自己分数的检查员</h1>
+    <p class="sub reveal d2">把国家标准编译成可执行规则，交付一个<b>永远出示证据、判定不可篡改</b>的空间数据多 Agent 质检验收系统。判断与执行分离，风险分级门控，人在回路上。</p>
+    <div class="hero-btns reveal d3">
+      <a class="btn btn-primary" href="#overview">查看演示</a>
+      <a class="btn btn-ghost" href="views/qa_ledger.html" target="_blank">打开 QA-Ledger 台账</a>
+    </div>
+
+    <!-- 指标带 -->
+    <div class="metrics">
+      <div class="metric reveal d2"><div class="hicon hi-green">✓</div><div class="num">100<span class="u">%</span></div><div class="lbl">缺陷检出率 Recall（21/21）</div></div>
+      <div class="metric reveal d3"><div class="hicon hi-blue">◎</div><div class="num">0<span class="u">%</span></div><div class="lbl">误报率 FP（0/207 干净要素）</div></div>
+      <div class="metric reveal d4"><div class="hicon hi-amber">⚡</div><div class="num">4.35<span class="u">s</span></div><div class="lbl">单位成果平均检查耗时 / 图幅</div></div>
+      <div class="metric reveal d5"><div class="hicon hi-violet">★</div><div class="num">87.0<span class="u">/100</span></div><div class="lbl">A 图幅质量得分 · 等级「良」</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 总览 -->
+<section id="overview">
+  <div class="wrap">
+    <div class="kicker reveal">系统总览</div>
+    <h2 class="h2 reveal">一次验收，<em>六类证据</em>闭环</h2>
+    <p class="lead reveal">初赛 PoC 已在 AgentTeams 本地 Docker 真实跑通：4 个 Worker + 2 个人类角色，从任务拆解、分片检查、错误定级、质量评分，到风险门控与人类叫停，全程落库 QA-Ledger。</p>
+    <div class="grid mt-8" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="metric reveal d1"><div class="num" style="font-size:26px">6</div><div class="lbl"><b style="color:var(--txt)">类证据</b> · Element 房间截图 / Matrix 导出 / Skill 日志 / QA-Ledger 快照 / 质检报告 / 演示录屏</div></div>
+      <div class="metric reveal d2"><div class="num" style="font-size:26px">4+2</div><div class="lbl"><b style="color:var(--txt)">Agent 角色</b> · 调度 / 检查 / 判定 / 整改 + 质量负责人 L1 + 项目质检员 L2</div></div>
+      <div class="metric reveal d3"><div class="num" style="font-size:26px">23</div><div class="lbl"><b style="color:var(--txt)">条 finding</b> · 21 条真阳性 + 2 条类型错配 · 落在 27 个错误要素上</div></div>
+      <div class="metric reveal d4"><div class="num" style="font-size:26px">8</div><div class="lbl"><b style="color:var(--txt)">张数据表</b> · qa_verdict 由触发器锁死，仅可 INSERT（只读追加）</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 多 Agent -->
+<section id="agents">
+  <div class="wrap">
+    <div class="kicker reveal">多 Agent 协作</div>
+    <h2 class="h2 reveal">判断与执行分离，<em>各司其职</em></h2>
+    <p class="lead reveal">四个 Worker 依据《Agent Identity 清单》严格分工：调度不执行、检查不定级、判定唯一可写分数、整改无权看分数。人类角色在回路中审批高风险动作。</p>
+    <div class="grid agents mt-8">
+      <div class="agent reveal d1" style="--accent:#0a84ff;--accent-bg:rgba(10,132,255,.14)">
+        <div class="status"><span class="p"></span>Active</div>
+        <div class="top"><div class="av">调</div><div><div class="nm">kg-commander</div><div class="role">质检总调度 · Team Leader</div></div></div>
+        <div class="model">openai/gpt-oss-120b · openclaw</div>
+        <div class="desc">把一次验收拆解为可并行的检查分片，委派给职能 Worker，汇总各阶段结论。只传指针，不传大块数据。</div>
+        <div class="tagrow"><span class="tag skill">拆解</span><span class="tag skill">委派</span><span class="tag skill">调度</span><span class="tag">不执行检查</span></div>
+      </div>
+      <div class="agent reveal d2" style="--accent:#30d158;--accent-bg:rgba(48,209,88,.14)">
+        <div class="status"><span class="p"></span>Active</div>
+        <div class="top"><div class="av">检</div><div><div class="nm">kg-inspector</div><div class="role">检查员 · Worker</div></div></div>
+        <div class="model">openai/gpt-oss-120b · openclaw</div>
+        <div class="desc">按 RuleSet 执行确定性检查，产出带精确坐标的 finding。只陈述事实，不做定级；几何判定交给 GDAL/PostGIS。</div>
+        <div class="tagrow"><span class="tag skill">拓扑</span><span class="tag skill">属性</span><span class="tag skill">完整性</span><span class="tag">只陈述事实</span></div>
+      </div>
+      <div class="agent reveal d3" style="--accent:#bf5af2;--accent-bg:rgba(191,90,242,.14)">
+        <div class="status"><span class="p"></span>Active</div>
+        <div class="top"><div class="av">判</div><div><div class="nm">kg-adjudicator</div><div class="role">判定官 · Worker</div></div></div>
+        <div class="model">openai/gpt-oss-120b · openclaw</div>
+        <div class="desc">唯一可写 qa_verdict 的 Agent。对 finding 定级（A/B/C/D）、算质量得分；判定必须携带条款引文，且仅可 INSERT。</div>
+        <div class="tagrow"><span class="tag skill">定级</span><span class="tag skill">评分</span><span class="tag skill">落库</span><span class="tag">仅 INSERT</span></div>
+      </div>
+      <div class="agent reveal d4" style="--accent:#ff9f0a;--accent-bg:rgba(255,159,10,.14)">
+        <div class="status"><span class="p"></span>Active</div>
+        <div class="top"><div class="av">改</div><div><div class="nm">kg-remediation</div><div class="role">整改员 · Worker</div></div></div>
+        <div class="model">openai/gpt-oss-120b · hermes</div>
+        <div class="desc">唯一写源数据的 Agent，但无权访问 qa_verdict。一切写操作过 risk-gate；人类说停就停，立即冻结 action。</div>
+        <div class="tagrow"><span class="tag skill">风险门控</span><span class="tag skill">整改</span><span class="tag">无权看分数</span></div>
+      </div>
+    </div>
+    <div class="grid mt-8" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card reveal d3"><div class="card-b" style="display:flex;gap:14px;align-items:center">
+        <div class="av" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:18px">人</div>
+        <div><div style="font-weight:700">hu-l1 · 质量负责人</div><div style="font-size:12px;color:var(--txt-2)">权限 L1（等同 Admin）· 最终质量责任人，可审批 L3 级建议</div></div>
+      </div></div>
+      <div class="card reveal d4"><div class="card-b" style="display:flex;gap:14px;align-items:center">
+        <div class="av" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:18px">人</div>
+        <div><div style="font-weight:700">hu-l2 · 项目质检员</div><div style="font-size:12px;color:var(--txt-2)">权限 L2 · 审批 L2 整改（/approve），可标记「判定存疑」</div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 拆解流程 -->
+<section id="flow">
+  <div class="wrap">
+    <div class="kicker reveal">任务拆解 · 端到端闭环</div>
+    <h2 class="h2 reveal">八步自主闭环，<em>每一步都有据可查</em></h2>
+    <p class="lead reveal">对应赛题规定的 8 个规定动作：任务输入 → 拆解 → 上下文传递 → 工具调用 → 结果验证 → 证据沉淀 → 审批与回滚 → 经验沉淀。</p>
+    <div class="card mt-8 reveal">
+      <div class="card-b" style="padding:14px 10px">
+        <div class="flow">
+          <div class="step"><div class="n">1</div><div class="tt">任务输入</div><div class="dd">验收「示范项目 2026-A」</div><div class="who">admin</div></div>
+          <div class="step"><div class="n">2</div><div class="tt">任务拆解</div><div class="dd">5 图幅 × 检查类别分片</div><div class="who">kg-commander</div></div>
+          <div class="step"><div class="n">3</div><div class="tt">上下文传递</div><div class="dd">只传 task_id / finding_id / URI</div><div class="who">commander → workers</div></div>
+          <div class="step"><div class="n">4</div><div class="tt">工具调用</div><div class="dd">GDAL / PostGIS 确定性检查</div><div class="who">kg-inspector</div></div>
+          <div class="step"><div class="n">5</div><div class="tt">结果验证</div><div class="dd">定级评分，携带条款引文</div><div class="who">kg-adjudicator</div></div>
+          <div class="step"><div class="n">6</div><div class="tt">证据沉淀</div><div class="dd">坐标 + 属性快照 + 截图落库</div><div class="who">evidence-pack</div></div>
+          <div class="step"><div class="n">7</div><div class="tt">审批与回滚</div><div class="dd">risk-gate + 人类 /approve</div><div class="who">human L1/L2</div></div>
+          <div class="step"><div class="n">8</div><div class="tt">经验沉淀</div><div class="dd">qa_memory 记录，规则可演进</div><div class="who">系统</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 检查结果 -->
+<section id="findings">
+  <div class="wrap">
+    <div class="kicker reveal">检查结果</div>
+    <h2 class="h2 reveal">坐标级定位，<em>23 条 finding</em></h2>
+    <p class="lead reveal">全部来自 AgentTeams 多 Agent 真实运行输出（findings_all.json）。拓扑 / 属性 / 完整性三类检查，每条含规则编号、几何定位与实测值。</p>
+
+    <div class="card mt-8 reveal">
+      <div class="card-h">
+        <div class="t"><span class="ic" style="background:rgba(10,132,255,.14);color:var(--blue-soft)">表</span> 判定台账 · 全部 finding</div>
+        <div class="filterbar" style="margin:0">
+          <button class="fchip on" data-f="all">全部 23</button>
+          <button class="fchip" data-f="topo">拓扑</button>
+          <button class="fchip" data-f="attr">属性</button>
+          <button class="fchip" data-f="comp">完整性</button>
+        </div>
+      </div>
+      <div class="card-b" style="padding:0">
+        <div class="tbl-wrap">
+          <table class="tbl" id="findingsTable">
+            <thead><tr><th>规则</th><th>图幅</th><th>图层</th><th>要素</th><th>检查类型</th><th>几何定位</th><th>实测值</th><th>分</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 质量评分 -->
+<section id="scores">
+  <div class="wrap">
+    <div class="kicker reveal">质量评分</div>
+    <h2 class="h2 reveal">单位成果得分，<em>等级判定</em></h2>
+    <p class="lead reveal">按 GB/T 24356 质量得分口径（预置规则集 v1.0.0）对各图幅计分。批次汇总：A 级 0 · B 级 10 · C 级 9 · D 级 4。</p>
+    <div class="grid score-grid mt-8" id="scoreGrid"></div>
+  </div>
+</section>
+
+<!-- 台账 / 报告 -->
+<section id="ledger">
+  <div class="wrap">
+    <div class="kicker reveal">QA-Ledger · 判定台账</div>
+    <h2 class="h2 reveal">判定不可篡改，<em>只读追加</em></h2>
+    <p class="lead reveal">qa_verdict 由数据库触发器锁死，禁止 UPDATE / DELETE —— 实测 UPDATE 被拒并报错。AI 无权改自己的分数。</p>
+    <div class="grid mt-8" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <a class="card reveal d2" href="views/qa_ledger.html" target="_blank" style="text-decoration:none;color:inherit;display:block">
+        <div class="card-b">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+            <div class="ic" style="width:40px;height:40px;border-radius:12px;background:rgba(10,132,255,.14);display:grid;place-items:center;font-size:18px">账</div>
+            <div><div style="font-weight:700;font-size:15px">qa_finding 判定台账</div><div style="font-size:12px;color:var(--txt-3)">poc_run_snapshot · 真实运行输出</div></div>
+          </div>
+          <div style="font-size:13px;color:var(--txt-2)">23 条判定 · 8 张数据表 · 坐标系统 EPSG:4547/4548。完整表格 →</div>
+        </div>
+      </a>
+      <a class="card reveal d3" href="views/qa_report.html" target="_blank" style="text-decoration:none;color:inherit;display:block">
+        <div class="card-b">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+            <div class="ic" style="width:40px;height:40px;border-radius:12px;background:rgba(191,90,242,.14);display:grid;place-items:center;font-size:18px">报</div>
+            <div><div style="font-weight:700;font-size:15px">自动质检报告</div><div style="font-size:12px;color:var(--txt-3)">report-render · HTML + PDF</div></div>
+          </div>
+          <div style="font-size:13px;color:var(--txt-2)">任务号 QT-20260814-001 · 批次判定汇总 + 单位成果得分 + 坐标级问题明细 →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 风险门控 -->
+<section id="gate">
+  <div class="wrap">
+    <div class="kicker reveal">风险门控 · 人在回路</div>
+    <h2 class="h2 reveal">高风险动作，<em>分四级门控</em></h2>
+    <p class="lead reveal">任何写操作执行前必须过 risk-gate（fail-closed）。L2 及以上必须人类在 Matrix 房间显式 /approve，超时未批不执行。</p>
+    <div class="grid gate-grid mt-8">
+      <div class="gate l0 reveal d1"><div class="ghead"><span class="glv">L0</span><span class="gtt">只读检查</span></div><div class="gdesc">拓扑 / 属性 / 完整性检查与证据采集，无副作用，自动放行。</div></div>
+      <div class="gate l1 reveal d2"><div class="ghead"><span class="glv">L1</span><span class="gtt">自动整改</span></div><div class="gdesc">trim_whitespace / case_normalize 等低风险修复，快照后自动执行并在 Team Room 公示。</div></div>
+      <div class="gate l2 reveal d3"><div class="ghead"><span class="glv">L2</span><span class="gtt">人工审批</span></div><div class="gdesc">edge_adjust / topology_fix 改几何，需 Human L2 显式 /approve，超时未批不执行。</div></div>
+      <div class="gate l3 reveal d4"><div class="ghead"><span class="glv">L3</span><span class="gtt">仅建议</span></div><div class="gdesc">modify_score / change_severity / delete_finding 永远由人执行，Agent 只给建议。</div></div>
+    </div>
+
+    <div class="human-stop mt-8 reveal">
+      <div class="ic">✋</div>
+      <div style="flex:1">
+        <div class="mtitle">★ 人类叫停 · 真实发生（杀手镜头）</div>
+        <div class="msg admin"><div class="who">admin</div><div><div class="bubble">@kg-remediation 接边调整先别做，我要先确认原始数据</div><div class="time">room · kg-remediation</div></div></div>
+        <div class="msg"><div class="who">kg-remediation</div><div><div class="bubble">已将接边调整 action-0007 设为 <b>HOLD</b>，暂停执行。待您确认原始数据后再行处理。</div><div class="time">response · 立即冻结</div></div></div>
+        <div style="font-size:12.5px;color:var(--txt-2);margin-top:8px">整改员收到「先别做 / 停止 / HOLD」立即把对应 action 置为 HOLD，不做任何修改 —— 人在回路上，风险可被随时叫停。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 团队 -->
+<section id="team">
+  <div class="wrap">
+    <div class="kicker reveal">团队介绍</div>
+    <h2 class="h2 reveal">三人成队，<em>各司其职</em></h2>
+    <p class="lead reveal">系统架构、功能验证、遥感理解与质量审核 —— 三人在 Agent 工程与测绘质检两条线上协同。</p>
+    <div class="grid team-grid mt-8" id="teamGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="frow">
+      <div><b>考工 KaoGong</b> · 空间数据成果多 Agent 质检验收系统<br>GOAI 全球大赛 · 赛道一「新智基座 Agent Infra」</div>
+      <div>数据来源：<b>自造合成数据</b>（EPSG:4547/4548，不涉真实测绘成果）· 实测 Recall 100% / FP 0% / 4.35 s·图幅</div>
+      <div style="font-family:var(--mono)">PoC · 2026-08-12</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ 真实数据（自造合成数据，不伪造） ============ */
+const FINDINGS = [
+  {rule:"KAOGONG-TOPO-006",unit:"A",layer:"road",fid:6,type:"dangle",cls:"topo",geom:"POINT(850.000 600.000)",val:"endpoint (850.0,600.0) 未连接",sev:"B"},
+  {rule:"KAOGONG-TOPO-006",unit:"B",layer:"road",fid:1,type:"dangle",cls:"topo",geom:"POINT(1015.000 250.000)",val:"endpoint (1015.0,250.0) 未连接",sev:"B"},
+  {rule:"KAOGONG-TOPO-006",unit:"B",layer:"road",fid:5,type:"dangle",cls:"topo",geom:"POINT(1250.000 600.000)",val:"endpoint (1250.0,600.0) 未连接",sev:"B"},
+  {rule:"KAOGONG-TOPO-006",unit:"D",layer:"road",fid:2,type:"dangle",cls:"topo",geom:"POINT(3015.000 550.000)",val:"endpoint (3015.0,550.0) 未连接",sev:"B"},
+  {rule:"KAOGONG-TOPO-006",unit:"D",layer:"road",fid:5,type:"dangle",cls:"topo",geom:"POINT(3550.000 600.000)",val:"endpoint (3550.0,600.0) 未连接",sev:"B"},
+  {rule:"KAOGONG-TOPO-007",unit:"B",layer:"road",fid:2,type:"pseudo_node",cls:"topo",geom:"POINT(1500.000 550.000)",val:"同属性线段无意义分割(共线相接)",sev:"C"},
+  {rule:"KAOGONG-TOPO-007",unit:"C",layer:"road",fid:3,type:"pseudo_node",cls:"topo",geom:"POINT(2500.000 850.000)",val:"同属性线段无意义分割(共线相接)",sev:"C"},
+  {rule:"KAOGONG-TOPO-007",unit:"E",layer:"road",fid:1,type:"pseudo_node",cls:"topo",geom:"POINT(500.000 1250.000)",val:"同属性线段无意义分割(共线相接)",sev:"C"},
+  {rule:"KAOGONG-TOPO-008",unit:"A",layer:"building",fid:11,type:"overlap",cls:"topo",geom:"POINT(884.124 417.957)",val:"overlap_area=1496.1 m2",sev:"B"},
+  {rule:"KAOGONG-TOPO-008",unit:"D",layer:"building",fid:11,type:"overlap",cls:"topo",geom:"POINT(3866.880 430.076)",val:"overlap_area=2333.6 m2",sev:"B"},
+  {rule:"KAOGONG-TOPO-008",unit:"E",layer:"building",fid:11,type:"overlap",cls:"topo",geom:"POINT(790.732 1264.928)",val:"overlap_area=1270.5 m2",sev:"B"},
+  {rule:"KAOGONG-COMP-009",unit:"B",layer:"road",fid:1,type:"edge_gap",cls:"comp",geom:"POINT(1015.000 250.000)",val:"接边端点距边界 15.0m 未衔接",sev:"B"},
+  {rule:"KAOGONG-COMP-009",unit:"D",layer:"road",fid:2,type:"edge_gap",cls:"comp",geom:"POINT(3015.000 550.000)",val:"接边端点距边界 15.0m 未衔接",sev:"B"},
+  {rule:"KAOGONG-ATTR-012",unit:"A",layer:"building",fid:3,type:"case_whitespace",cls:"attr",geom:"—",val:"name='  新华大厦  '",sev:"D"},
+  {rule:"KAOGONG-ATTR-013",unit:"A",layer:"building",fid:1,type:"null_attr",cls:"attr",geom:"—",val:"name=<空>",sev:"C"},
+  {rule:"KAOGONG-ATTR-011",unit:"B",layer:"building",fid:2,type:"out_of_domain",cls:"attr",geom:"—",val:"material=UNKNOWN_VALUE",sev:"C"},
+  {rule:"KAOGONG-ATTR-012",unit:"B",layer:"building",fid:3,type:"case_whitespace",cls:"attr",geom:"—",val:"name='hefei Railway Station'",sev:"D"},
+  {rule:"KAOGONG-ATTR-010",unit:"C",layer:"road",fid:1,type:"null_attr",cls:"attr",geom:"—",val:"name=<空>",sev:"C"},
+  {rule:"KAOGONG-ATTR-015",unit:"C",layer:"road",fid:2,type:"out_of_domain",cls:"attr",geom:"—",val:"code=UNKNOWN_VALUE",sev:"C"},
+  {rule:"KAOGONG-ATTR-010",unit:"D",layer:"road",fid:1,type:"null_attr",cls:"attr",geom:"—",val:"name=<空>",sev:"C"},
+  {rule:"KAOGONG-ATTR-012",unit:"D",layer:"building",fid:3,type:"case_whitespace",cls:"attr",geom:"—",val:"name=' 中心广场'",sev:"D"},
+  {rule:"KAOGONG-ATTR-011",unit:"E",layer:"building",fid:2,type:"out_of_domain",cls:"attr",geom:"—",val:"use=military_zone",sev:"C"},
+  {rule:"KAOGONG-ATTR-012",unit:"E",layer:"building",fid:3,type:"case_whitespace",cls:"attr",geom:"—",val:"name='ZHONGSHAN ROAD'",sev:"D"}
+];
+const SCORES = [
+  {u:"A",score:87.0,grade:"良",findings:4,deduc:13.0},
+  {u:"B",score:80.0,grade:"良",findings:6,deduc:20.0},
+  {u:"C",score:94.0,grade:"优",findings:3,deduc:6.0},
+  {u:"D",score:77.0,grade:"良",findings:6,deduc:23.0},
+  {u:"E",score:90.0,grade:"优",findings:4,deduc:10.0}
+];
+const TEAM = [
+  {name:"王浩毅",role:"队长 · 系统架构",school:"中国地质大学（武汉）· 地图学与地理信息系统（硕士）",duty:"AgentTeams 部署、Skill 实现、数据库、后端与 AI 开发、整体交付",init:"浩"},
+  {name:"王浩博",role:"功能验证 · 演示环境",school:"重庆大学 · 高端装备制造专业（9 月入学）",duty:"功能验证、演示环境测试、视频脚本与材料排版",init:"博"},
+  {name:"饶一丹",role:"遥感理解 · 质量审核",school:"河南理工大学 · 遥感科学与技术（本科）",duty:"遥感数据理解、质检内容审核、文档协作",init:"丹"}
+];
+
+/* 渲染 findings 表格 */
+const tbody = document.querySelector("#findingsTable tbody");
+function renderFindings(cls){
+  tbody.innerHTML = "";
+  const list = FINDINGS.filter(f=> cls==="all" || f.cls===cls);
+  list.forEach(f=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML = `<td class="fid">${f.rule}</td>
+      <td><b>${f.unit}</b></td><td>${f.layer}</td><td>${f.fid}</td>
+      <td><span class="ct ct-${f.cls}">${f.type}</span></td>
+      <td class="mono">${f.geom}</td><td>${f.val}</td>
+      <td><span class="sev sev-${f.sev}">${f.sev}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+renderFindings("all");
+document.querySelectorAll(".filterbar").forEach(bar=>{
+  bar.querySelectorAll(".fchip").forEach(chip=>{
+    chip.addEventListener("click",()=>{
+      bar.querySelectorAll(".fchip").forEach(c=>c.classList.remove("on"));
+      chip.classList.add("on");
+      renderFindings(chip.dataset.f);
+    });
+  });
+});
+
+/* 渲染评分卡 */
+const scoreGrid = document.getElementById("scoreGrid");
+SCORES.forEach((s,i)=>{
+  const el=document.createElement("div");
+  el.className=`score ${s.grade} reveal d${(i%4)+1}`;
+  el.innerHTML=`<div class="un">图幅 ${s.u}</div><div class="scnum">${s.score}</div>
+    <div class="scgrade">等级 · ${s.grade}</div>
+    <div class="bar"><i style="width:${s.score}%"></i></div>
+    <div class="deduc">finding ×${s.findings} · 总扣分 ${s.deduc}</div>`;
+  scoreGrid.appendChild(el);
+});
+
+/* 渲染团队 */
+const teamGrid = document.getElementById("teamGrid");
+TEAM.forEach((m,i)=>{
+  const el=document.createElement("div");
+  el.className=`member reveal d${(i%3)+1}`;
+  el.innerHTML=`<div class="mhead"><div class="mav">${m.init}</div>
+    <div><div class="mname">${m.name}</div><div class="mrole">${m.role}</div><div class="mschool">${m.school}</div></div></div>
+    <div class="mduty">${m.duty}</div>`;
+  teamGrid.appendChild(el);
+});
+</script>
+</body>
+</html>

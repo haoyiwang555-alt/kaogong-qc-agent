@@ -1,0 +1,92 @@
+[
+  {
+    "subject_type": "finding",
+    "subject_id": "A-road-6",
+    "unit_id": "A",
+    "layer": "road",
+    "feature_id": 6,
+    "coords": {
+      "x": 850.0,
+      "y": 600.0
+    },
+    "attrs_snapshot": {
+      "code": "A10",
+      "name": "解放路",
+      "surface": "dirt",
+      "lanes": "8",
+      "status": "normal",
+      "geometry": "LINESTRING (850 0, 850 600)"
+    },
+    "render_failed": false,
+    "png": "ev_A_road_6.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/A/road/6.json",
+    "generated_at": "2026-08-12T03:45:39Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "A-building-11",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 11,
+    "coords": {
+      "x": 884.124,
+      "y": 417.957
+    },
+    "attrs_snapshot": {
+      "code": "B03",
+      "name": "图书馆",
+      "floors": "23",
+      "material": "steel",
+      "use": "industrial",
+      "geometry": "POLYGON ((847.719184281504 399.85530758031786, 920.5282121175699 399.85530758031786, 920.5282121175699 436.05801033071225, 847.719184281504 436.05801033071225, 847.719184281504 399.85530758031786))"
+    },
+    "render_failed": false,
+    "png": "ev_A_building_11.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/A/building/11.json",
+    "generated_at": "2026-08-12T03:45:40Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "A-building-3",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 3,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B02",
+      "name": "  新华大厦  ",
+      "floors": "15",
+      "material": "steel",
+      "use": "residential",
+      "geometry": "POLYGON ((836.653512678195 740.775932906362, 877.8193647481148 740.775932906362, 877.8193647481148 794.5509482460312, 836.653512678195 794.5509482460312, 836.653512678195 740.775932906362))"
+    },
+    "render_failed": false,
+    "png": "ev_A_building_3.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/A/building/3.json",
+    "generated_at": "2026-08-12T03:45:40Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "A-building-1",
+    "unit_id": "A",
+    "layer": "building",
+    "feature_id": 1,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B03",
+      "name": "",
+      "floors": "3",
+      "material": "brick",
+      "use": "residential",
+      "geometry": "POLYGON ((471.10789715246125 729.7344010808832, 526.9798387074999 729.7344010808832, 526.9798387074999 792.8421592220193, 471.10789715246125 792.8421592220193, 471.10789715246125 729.7344010808832))"
+    },
+    "render_failed": false,
+    "png": "ev_A_building_1.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/A/building/1.json",
+    "generated_at": "2026-08-12T03:45:40Z"
+  }
+]

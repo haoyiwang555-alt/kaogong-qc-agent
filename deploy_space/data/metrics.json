@@ -1,0 +1,77 @@
+{
+  "dataset": "kaogong-golden-v0.1",
+  "coverage_note": "指标仅统计已实现 Skill 覆盖的错误类型(topology/attr/completeness); 其余类型(CRS/高程/几何有效性/位置精度)复赛实现",
+  "covered_error_types": [
+    "case_whitespace",
+    "dangle",
+    "edge_gap",
+    "null_attr",
+    "out_of_domain",
+    "overlap",
+    "pseudo_node"
+  ],
+  "covered_errors": 21,
+  "clean_features": 207,
+  "total_findings": 23,
+  "true_positives": 21,
+  "false_negatives": 0,
+  "false_positives": 0,
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "by_type": {
+    "dangle": {
+      "total": 3,
+      "tp": 3
+    },
+    "pseudo_node": {
+      "total": 3,
+      "tp": 3
+    },
+    "edge_gap": {
+      "total": 2,
+      "tp": 2
+    },
+    "null_attr": {
+      "total": 3,
+      "tp": 3
+    },
+    "out_of_domain": {
+      "total": 3,
+      "tp": 3
+    },
+    "case_whitespace": {
+      "total": 4,
+      "tp": 4
+    },
+    "overlap": {
+      "total": 3,
+      "tp": 3
+    }
+  },
+  "fp_findings": [],
+  "type_mismatch_on_error_features": [
+    {
+      "unit": "B",
+      "layer": "road",
+      "feature_id": 1,
+      "check_type": "dangle",
+      "geom": "POINT(1015.000 250.000)"
+    },
+    {
+      "unit": "D",
+      "layer": "road",
+      "feature_id": 2,
+      "check_type": "dangle",
+      "geom": "POINT(3015.000 550.000)"
+    }
+  ],
+  "fn_findings": [],
+  "unit_check_seconds": {
+    "A": 4.302,
+    "B": 4.146,
+    "C": 4.516,
+    "D": 4.193,
+    "E": 4.607
+  },
+  "avg_unit_check_seconds": 4.353
+}

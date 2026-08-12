@@ -1,0 +1,18 @@
+{
+  "container": "agentteams-worker-kg-adjudicator",
+  "image": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-worker:latest",
+  "restart_count": 0,
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 25697,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-08-12T03:50:04.44618557Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  }
+}

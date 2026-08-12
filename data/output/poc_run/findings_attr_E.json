@@ -1,0 +1,24 @@
+[
+  {
+    "rule_id": "KAOGONG-ATTR-011",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "use=military_zone",
+    "threshold": "use ∈ ['residential', 'commercial', 'industrial', 'public']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='ZHONGSHAN ROAD'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  }
+]

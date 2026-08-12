@@ -1,0 +1,22 @@
+2026-08-12T03:14:38.776685781Z 2026-08-12 03:14:38,776 INFO Set uid to user 0 succeeded
+2026-08-12T03:14:38.779358119Z 2026-08-12 03:14:38,779 INFO supervisord started with pid 1
+2026-08-12T03:14:39.783795671Z 2026-08-12 03:14:39,783 INFO spawned: 'minio' with pid 7
+2026-08-12T03:14:39.786359914Z 2026-08-12 03:14:39,786 INFO spawned: 'tuwunel' with pid 8
+2026-08-12T03:14:39.789638980Z 2026-08-12 03:14:39,789 INFO spawned: 'higress-apiserver' with pid 10
+2026-08-12T03:14:39.792450695Z 2026-08-12 03:14:39,792 INFO spawned: 'higress-controller' with pid 12
+2026-08-12T03:14:39.795437351Z 2026-08-12 03:14:39,794 INFO spawned: 'higress-pilot' with pid 18
+2026-08-12T03:14:39.798561323Z 2026-08-12 03:14:39,798 INFO spawned: 'higress-gateway' with pid 24
+2026-08-12T03:14:39.801905163Z 2026-08-12 03:14:39,801 INFO spawned: 'higress-console' with pid 32
+2026-08-12T03:14:39.806973057Z 2026-08-12 03:14:39,806 INFO spawned: 'element-web' with pid 59
+2026-08-12T03:14:39.811772787Z 2026-08-12 03:14:39,811 INFO spawned: 'mc-mirror' with pid 76
+2026-08-12T03:14:39.816060124Z 2026-08-12 03:14:39,815 INFO spawned: 'agentteams-controller' with pid 107
+2026-08-12T03:14:40.806565180Z 2026-08-12 03:14:40,806 INFO success: minio entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806588234Z 2026-08-12 03:14:40,806 INFO success: tuwunel entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806591882Z 2026-08-12 03:14:40,806 INFO success: higress-apiserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806594707Z 2026-08-12 03:14:40,806 INFO success: higress-controller entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806597192Z 2026-08-12 03:14:40,806 INFO success: higress-pilot entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806681456Z 2026-08-12 03:14:40,806 INFO success: higress-gateway entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806690514Z 2026-08-12 03:14:40,806 INFO success: higress-console entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.806693960Z 2026-08-12 03:14:40,806 INFO success: element-web entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.807845242Z 2026-08-12 03:14:40,807 INFO success: mc-mirror entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-08-12T03:14:40.812797234Z 2026-08-12 03:14:40,812 INFO success: agentteams-controller entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

@@ -1,0 +1,46 @@
+[
+  {
+    "rule_id": "KAOGONG-TOPO-007",
+    "unit_id": "E",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "pseudo_node",
+    "geom": "POINT(500.000 1250.000)",
+    "measured_value": "同属性线段无意义分割(共线相接)",
+    "threshold": "deg=2 且两侧共线",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-008",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 11,
+    "check_type": "overlap",
+    "geom": "POINT(790.732 1264.928)",
+    "measured_value": "overlap_area=1270.5 m2",
+    "threshold": "overlap_area > 0.01 m2",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-011",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 2,
+    "check_type": "out_of_domain",
+    "geom": null,
+    "measured_value": "use=military_zone",
+    "threshold": "use ∈ ['residential', 'commercial', 'industrial', 'public']",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "E",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name='ZHONGSHAN ROAD'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  }
+]

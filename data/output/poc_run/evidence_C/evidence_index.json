@@ -1,0 +1,68 @@
+[
+  {
+    "subject_type": "finding",
+    "subject_id": "C-road-3",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 3,
+    "coords": {
+      "x": 2500.0,
+      "y": 850.0
+    },
+    "attrs_snapshot": {
+      "code": "A30",
+      "name": "解放路",
+      "surface": "dirt",
+      "lanes": "4",
+      "status": "normal",
+      "geometry": "LINESTRING (2000 850, 2500 850)"
+    },
+    "render_failed": false,
+    "png": "ev_C_road_3.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/C/road/3.json",
+    "generated_at": "2026-08-12T03:45:45Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "C-road-1",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 1,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "A20",
+      "name": "",
+      "surface": "asphalt",
+      "lanes": "4",
+      "status": "normal",
+      "geometry": "LINESTRING (2000 250, 3000 250)"
+    },
+    "render_failed": false,
+    "png": "ev_C_road_1.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/C/road/1.json",
+    "generated_at": "2026-08-12T03:45:45Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "C-road-2",
+    "unit_id": "C",
+    "layer": "road",
+    "feature_id": 2,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "UNKNOWN_VALUE",
+      "name": "中山路",
+      "surface": "gravel",
+      "lanes": "4",
+      "status": "normal",
+      "geometry": "LINESTRING (2000 550, 3000 550)"
+    },
+    "render_failed": false,
+    "png": "ev_C_road_2.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/C/road/2.json",
+    "generated_at": "2026-08-12T03:45:45Z"
+  }
+]

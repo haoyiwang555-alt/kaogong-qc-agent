@@ -1,0 +1,22 @@
+# 大型演示视频（不入库，保持仓库轻量）
+evidence/video/*.mp4
+evidence/video/*.webm
+
+# 运行时产物
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# 环境与密钥
+.env
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+id_rsa
+id_ed25519

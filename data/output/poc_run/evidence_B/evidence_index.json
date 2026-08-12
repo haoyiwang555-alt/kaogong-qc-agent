@@ -1,0 +1,140 @@
+[
+  {
+    "subject_type": "finding",
+    "subject_id": "B-road-1",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 1,
+    "coords": {
+      "x": 1015.0,
+      "y": 250.0
+    },
+    "attrs_snapshot": {
+      "code": "A30",
+      "name": "建设路",
+      "surface": "dirt",
+      "lanes": "2",
+      "status": "normal",
+      "geometry": "LINESTRING (1015 250, 2000 250)"
+    },
+    "render_failed": false,
+    "png": "ev_B_road_1.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/B/road/1.json",
+    "generated_at": "2026-08-12T03:45:42Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "B-road-5",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 5,
+    "coords": {
+      "x": 1250.0,
+      "y": 600.0
+    },
+    "attrs_snapshot": {
+      "code": "A10",
+      "name": "迎宾大道",
+      "surface": "gravel",
+      "lanes": "6",
+      "status": "normal",
+      "geometry": "LINESTRING (1250 0, 1250 600)"
+    },
+    "render_failed": false,
+    "png": "ev_B_road_5.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/B/road/5.json",
+    "generated_at": "2026-08-12T03:45:42Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "B-road-2",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 2,
+    "coords": {
+      "x": 1500.0,
+      "y": 550.0
+    },
+    "attrs_snapshot": {
+      "code": "B10",
+      "name": "工业路",
+      "surface": "asphalt",
+      "lanes": "2",
+      "status": "normal",
+      "geometry": "LINESTRING (1000 550, 1500 550)"
+    },
+    "render_failed": false,
+    "png": "ev_B_road_2.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/B/road/2.json",
+    "generated_at": "2026-08-12T03:45:42Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "B-road-1",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 1,
+    "coords": {
+      "x": 1015.0,
+      "y": 250.0
+    },
+    "attrs_snapshot": {
+      "code": "A30",
+      "name": "建设路",
+      "surface": "dirt",
+      "lanes": "2",
+      "status": "normal",
+      "geometry": "LINESTRING (1015 250, 2000 250)"
+    },
+    "render_failed": false,
+    "png": "ev_B_road_1.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/B/road/1.json",
+    "generated_at": "2026-08-12T03:45:42Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "B-building-2",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 2,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B02",
+      "name": "商业中心",
+      "floors": "24",
+      "material": "UNKNOWN_VALUE",
+      "use": "residential",
+      "geometry": "POLYGON ((1746.607294594764 318.725730703045, 1820.1167279536076 318.725730703045, 1820.1167279536076 377.53999701058314, 1746.607294594764 377.53999701058314, 1746.607294594764 318.725730703045))"
+    },
+    "render_failed": false,
+    "png": "ev_B_building_2.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/B/building/2.json",
+    "generated_at": "2026-08-12T03:45:42Z"
+  },
+  {
+    "subject_type": "finding",
+    "subject_id": "B-building-3",
+    "unit_id": "B",
+    "layer": "building",
+    "feature_id": 3,
+    "coords": null,
+    "attrs_snapshot": {
+      "code": "B02",
+      "name": "hefei Railway Station",
+      "floors": "27",
+      "material": "steel",
+      "use": "commercial",
+      "geometry": "POLYGON ((1279.980951420312 586.8289592122991, 1332.3856337059096 586.8289592122991, 1332.3856337059096 630.048974812255, 1279.980951420312 630.048974812255, 1279.980951420312 586.8289592122991))"
+    },
+    "render_failed": false,
+    "png": "ev_B_building_3.png",
+    "trace_id": "trace-demo",
+    "uri": "minio://kaogong-evidence/B/building/3.json",
+    "generated_at": "2026-08-12T03:45:43Z"
+  }
+]

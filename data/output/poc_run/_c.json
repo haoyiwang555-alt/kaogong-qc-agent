@@ -1,0 +1,24 @@
+[
+  {
+    "rule_id": "KAOGONG-COMP-009",
+    "unit_id": "B",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "edge_gap",
+    "geom": "POINT(1015.000 250.000)",
+    "measured_value": "接边端点距边界 15.0m 未衔接",
+    "threshold": "tolerance=15.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-COMP-009",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "edge_gap",
+    "geom": "POINT(3015.000 550.000)",
+    "measured_value": "接边端点距边界 15.0m 未衔接",
+    "threshold": "tolerance=15.0m",
+    "passed": false
+  }
+]

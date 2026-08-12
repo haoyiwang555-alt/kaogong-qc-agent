@@ -1,0 +1,87 @@
+{
+  "dataset": "kaogong-golden-v0.1",
+  "description": "考工 PoC 合成测试数据集 (自造, 非真实测绘成果)",
+  "crs_note": "全部图幅设计书声明为 CGCS2000 / 3-degree GK CM 114E (EPSG:4547); D 图幅实际写入 EPSG:4548 用于错误1",
+  "units": [
+    {
+      "unit": "A",
+      "file": "output/unit_A.gpkg",
+      "declared_crs": {
+        "epsg": 4547,
+        "name": "CGCS2000 / 3-degree Gauss-Kruger CM 114E",
+        "source": "项目技术设计书 v1.2 §3.2 (模拟)"
+      },
+      "layers": {
+        "road": 8,
+        "building": 30,
+        "water": 9
+      },
+      "elevation_datum": "1985国家高程基准"
+    },
+    {
+      "unit": "B",
+      "file": "output/unit_B.gpkg",
+      "declared_crs": {
+        "epsg": 4547,
+        "name": "CGCS2000 / 3-degree Gauss-Kruger CM 114E",
+        "source": "项目技术设计书 v1.2 §3.2 (模拟)"
+      },
+      "layers": {
+        "road": 9,
+        "building": 30,
+        "water": 9
+      },
+      "elevation_datum": "1985国家高程基准"
+    },
+    {
+      "unit": "C",
+      "file": "output/unit_C.gpkg",
+      "declared_crs": {
+        "epsg": 4547,
+        "name": "CGCS2000 / 3-degree Gauss-Kruger CM 114E",
+        "source": "项目技术设计书 v1.2 §3.2 (模拟)"
+      },
+      "layers": {
+        "road": 9,
+        "building": 30,
+        "water": 8
+      },
+      "elevation_datum_missing": true
+    },
+    {
+      "unit": "D",
+      "file": "output/unit_D.gpkg",
+      "declared_crs": {
+        "epsg": 4547,
+        "name": "CGCS2000 / 3-degree Gauss-Kruger CM 114E",
+        "source": "项目技术设计书 v1.2 §3.2 (模拟)"
+      },
+      "layers": {
+        "road": 8,
+        "building": 30,
+        "water": 8
+      },
+      "elevation_datum": "1985国家高程基准",
+      "file_actual_crs": {
+        "epsg": 4548,
+        "name": "CGCS2000 / 3-degree Gauss-Kruger CM 117E"
+      },
+      "crs_mismatch_injected": true
+    },
+    {
+      "unit": "E",
+      "file": "output/unit_E.gpkg",
+      "declared_crs": {
+        "epsg": 4547,
+        "name": "CGCS2000 / 3-degree Gauss-Kruger CM 114E",
+        "source": "项目技术设计书 v1.2 §3.2 (模拟)"
+      },
+      "layers": {
+        "road": 9,
+        "building": 30,
+        "water": 7
+      },
+      "elevation_datum": "1985国家高程基准"
+    }
+  ]
+}

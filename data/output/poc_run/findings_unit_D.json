@@ -1,0 +1,68 @@
+[
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "dangle",
+    "geom": "POINT(3015.000 550.000)",
+    "measured_value": "endpoint (3015.0,550.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-006",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 5,
+    "check_type": "dangle",
+    "geom": "POINT(3550.000 600.000)",
+    "measured_value": "endpoint (3550.0,600.0) 未连接",
+    "threshold": "tolerance=1.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-TOPO-008",
+    "unit_id": "D",
+    "layer": "building",
+    "feature_id": 11,
+    "check_type": "overlap",
+    "geom": "POINT(3866.880 430.076)",
+    "measured_value": "overlap_area=2333.6 m2",
+    "threshold": "overlap_area > 0.01 m2",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-COMP-009",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 2,
+    "check_type": "edge_gap",
+    "geom": "POINT(3015.000 550.000)",
+    "measured_value": "接边端点距边界 15.0m 未衔接",
+    "threshold": "tolerance=15.0m",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-010",
+    "unit_id": "D",
+    "layer": "road",
+    "feature_id": 1,
+    "check_type": "null_attr",
+    "geom": null,
+    "measured_value": "name=<空>",
+    "threshold": "必填属性 name 不得为空",
+    "passed": false
+  },
+  {
+    "rule_id": "KAOGONG-ATTR-012",
+    "unit_id": "D",
+    "layer": "building",
+    "feature_id": 3,
+    "check_type": "case_whitespace",
+    "geom": null,
+    "measured_value": "name=' 中心广场'",
+    "threshold": "规范大小写且无首尾空格",
+    "passed": false
+  }
+]
