@@ -1,0 +1,21 @@
+{
+  "task": "screenshot_audit",
+  "mode": "single",
+  "quality": false,
+  "engine": "nvidia",
+  "model": "nvidia/ising-calibration-1.5-31b",
+  "elapsed_ms": 16559,
+  "items": [
+    {
+      "type": "text",
+      "text": "1.  **命令执行失败：** 尝试执行 `UPDATE` 命令修改 `qa_verdict` 表中的 `unit_score`，但被数据库拒绝。\n2.  **错误原因：** `qa_verdict` 表具有只读添加的特性，这意味着一旦记录被创建，其内容（包括分数）就不能被修改。这是为了确保数据的完整性和防止篡改。\n3.  **具体错误信息：**\n    *   **ERROR:** `qa_verdict 只读追加: 禁止 UPDATE`\n    *   **CONTEXT:** `PL/pgSQL function qa_verdict_immutable() line 4 at RAISE`\n    *   **判定结果：** `UPDATE 被数据库层触发器拒绝，qa_verdict 只读追加生效 (AI 无权给自己打分)`\n4.  **影响：** AI 无法通过更新数据库来修改自己的评分，只能通过其他机制（例如重新运行实验或使用不同的接口）来更新结果。",
+      "bbox": null,
+      "confidence": 0.7,
+      "note": "模型输出 · 模型输出"
+    }
+  ],
+  "summary": "1.  **命令执行失败：** 尝试执行 `UPDATE` 命令修改 `qa_verdict` 表中的 `unit_score`，但被数据库拒绝。\n2.  **错误原因：** `qa_verdict` 表具有只读添加的特性，这意味着一旦记录被创建，其内容（包括分数）就不能被修改。这是为了确保数据的完整性和防止篡改。\n3.  **具体错误信息：**\n    *   **ERROR:** `qa_verdict 只读追加: 禁止 UPDATE`\n    *   **CONTEXT:** `PL/pgSQL function qa_verdict_immutable() line 4 at RAISE`\n    *   **判定结果：** `UPDATE 被数据库层触发器拒绝，qa_verdict 只读追加生效 (AI 无权给自己打分)`\n4.  **影响：** AI 无法通过更新数据库来修改自己的评分，只能通过其他机制（例如重新运行实验或使用不同的接口）来更新结果。",
+  "ok": true,
+  "trace_id": "trc-5b8e8d378d2d",
+  "gateway_elapsed_ms": 16871
+}

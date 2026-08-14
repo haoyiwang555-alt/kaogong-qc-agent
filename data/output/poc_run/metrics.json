@@ -67,11 +67,11 @@
   ],
   "fn_findings": [],
   "unit_check_seconds": {
-    "A": 4.302,
-    "B": 4.146,
-    "C": 4.516,
-    "D": 4.193,
-    "E": 4.607
+    "A": 8.408,
+    "B": 3.676,
+    "C": 3.693,
+    "D": 3.86,
+    "E": 3.841
   },
-  "avg_unit_check_seconds": 4.353
+  "avg_unit_check_seconds": 4.696
 }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>考工 KaoGong · 空间数据成果多 Agent 质检验收系统</title>
 <style>
 /* ============================================================
@@ -229,7 +230,119 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
 .reveal{opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}
 
+
+/* ============================================================
+   图片识别 · 交互图表 · 实时流（纯静态，零依赖）
+   ============================================================ */
+.kbd{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid var(--line-strong);color:var(--txt-2);margin-left:4px}
+.vision-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.vision-grid{grid-template-columns:1fr}}
+.vstatus{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--txt-2)}
+.vstatus .p{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.vstatus .p.off{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.vstatus .p.err{background:var(--red);box-shadow:0 0 8px var(--red)}
+
+/* 上传区 */
+.vg-drop{border:1.5px dashed var(--line-strong);border-radius:var(--radius-sm);padding:30px 18px;text-align:center;cursor:pointer;transition:.2s;background:rgba(255,255,255,.02)}
+.vg-drop:hover,.vg-drop.drag{border-color:var(--blue);background:rgba(10,132,255,.06)}
+.vg-drop:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.vg-drop-ic{width:44px;height:44px;margin:0 auto 10px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:rgba(90,200,250,.12);color:var(--cyan)}
+.vg-drop-t{font-weight:700;font-size:14px}
+.vg-drop-s{font-size:12px;color:var(--txt-3);margin-top:4px}
+.vg-evsel{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.vg-evsel label{font-size:12px;color:var(--txt-3);font-weight:600}
+select,textarea,input[type=url],input[type=password],input[type=text]{background:var(--card-solid);border:1px solid var(--line-strong);color:var(--txt);border-radius:10px;padding:9px 12px;font-size:13px;font-family:var(--font);outline:none;transition:.15s}
+select:focus,textarea:focus,input:focus{border-color:var(--blue)}
+.vg-evsel select{flex:1;min-width:200px}
+.vg-preview{margin-top:14px;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:#000}
+.vg-preview canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.vg-preview-tools{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.vg-hint{font-size:11.5px;color:var(--txt-3)}
+.vg-fname{margin-left:auto;font-size:11.5px;color:var(--txt-2);font-family:var(--mono);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vg-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.vg-opts{grid-template-columns:1fr}}
+.vg-opt label{display:block;font-size:11.5px;font-weight:700;color:var(--txt-3);margin-bottom:6px;letter-spacing:.3px}
+.vg-opt select,.vg-opt textarea{width:100%}
+.vg-opt textarea{resize:vertical}
+.vg-check .vg-checkbox{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--txt)}
+.vg-checkbox input{accent-color:var(--blue);width:15px;height:15px}
+.vg-note{font-size:11px;color:var(--txt-3);line-height:1.5;margin-top:4px}
+.vg-note-warn{font-size:11px;color:var(--amber-soft);line-height:1.5;margin-top:4px;font-weight:600}
+.vg-prompt{grid-column:1/-1}
+.vg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.vg-actions .btn{padding:10px 18px;font-size:13px}
+.vg-progress{margin-top:16px;padding:14px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line)}
+.vg-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.vg-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue-soft),var(--blue));transition:width .5s linear}
+.vg-prog-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--txt-2);font-weight:600}
+.vg-progress .vg-note{font-size:10.5px}
+
+/* 状态 */
+.vg-state{text-align:center;padding:44px 18px;color:var(--txt-2)}
+.vg-state-ic{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.vg-state-ic.pulse{animation:pulse 1.6s infinite}
+.vg-state-t{font-weight:700;font-size:15px;color:var(--txt)}
+.vg-state-s{font-size:12.5px;color:var(--txt-3);margin-top:6px;max-width:360px;margin-left:auto;margin-right:auto}
+.vg-state.error .vg-state-ic{background:rgba(255,69,58,.12);color:var(--red-soft);border-color:rgba(255,69,58,.3)}
+
+/* 结果 */
+.vg-summary{font-size:12.5px;color:var(--txt-2);line-height:1.65;white-space:pre-wrap;max-height:180px;overflow:auto;padding:12px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line);margin-bottom:10px}
+.vg-meta-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vg-meta-chips .tag{font-size:10.5px}
+.vg-overlay-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:#000}
+.vg-overlay-wrap canvas{display:block;width:100%;height:auto}
+.vg-overlay-note{position:absolute;left:10px;bottom:10px;font-size:10.5px;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);padding:4px 10px;border-radius:8px;max-width:80%}
+.vg-items{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.vg-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:11px 13px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line);cursor:pointer;transition:.15s;align-items:center}
+.vg-item:hover,.vg-item.on{border-color:var(--blue);background:rgba(10,132,255,.07)}
+.vg-item .itype{font-size:10.5px;font-weight:800;text-align:center;padding:4px 0;border-radius:8px;letter-spacing:.5px}
+.itype-text{background:rgba(90,200,250,.14);color:var(--cyan)}
+.itype-object{background:rgba(191,90,242,.14);color:var(--violet)}
+.itype-defect{background:rgba(255,69,58,.14);color:var(--red-soft)}
+.itype-chart{background:rgba(48,209,88,.14);color:var(--green-soft)}
+.vg-item .ibody .itext{font-size:12.5px;color:var(--txt);line-height:1.5}
+.vg-item .ibody .inote{font-size:10.5px;color:var(--txt-3);margin-top:3px}
+.vg-item .iconf{width:120px;text-align:right}
+.vg-item .iconf .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}
+.vg-item .iconf .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-soft),var(--green))}
+.vg-item .iconf .num{font-size:11px;font-weight:700;color:var(--txt-2)}
+.vg-item .ibbox{font-size:10px;color:var(--amber-soft);font-family:var(--mono);white-space:nowrap}
+.vg-result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vg-evidence-out{margin-top:12px;padding:12px 14px;border-radius:var(--radius-sm);background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.25);font-size:12px;color:var(--txt-2)}
+.vg-evidence-out b{color:var(--green-soft);font-family:var(--mono);word-break:break-all}
+.vg-evidence-out .fpath{font-family:var(--mono);font-size:11px;color:var(--txt-3);word-break:break-all}
+.vg-evidence-form{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px;border-radius:var(--radius-sm);background:var(--card-solid);border:1px solid var(--line)}
+.vg-evidence-form input{width:100%}
+.vg-evidence-form .row{display:flex;gap:8px;flex-wrap:wrap}
+.vg-evidence-form .row input{flex:1;min-width:160px}
+
+/* 实时流 */
+.vg-live-feed{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}
+.vg-live-feed .live-msg{display:flex;gap:10px;align-items:flex-start}
+.vg-live-feed .live-who{flex-shrink:0;font-size:11px;font-weight:800;color:var(--blue-soft);font-family:var(--mono);min-width:96px;padding-top:4px}
+.vg-live-feed .live-body{background:var(--card-solid);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--txt);white-space:pre-wrap;word-break:break-word;flex:1}
+.vg-live-feed .live-time{font-size:10px;color:var(--txt-3);font-family:var(--mono);margin-top:3px}
+
+/* 图表 */
+#errChart{width:100%;height:240px;display:block}
+.chart-tip{position:fixed;z-index:200;pointer-events:none;font-size:12px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.8);border:1px solid var(--line-strong);color:var(--txt);backdrop-filter:blur(8px)}
+
+/* 设置弹窗 */
+.vg-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);padding:20px}
+.vg-modal[hidden]{display:none}
+.vg-modal-card{width:min(460px,100%);background:var(--card-solid);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden}
+.vg-modal-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
+.vg-close{background:none;border:none;color:var(--txt-3);font-size:22px;cursor:pointer;line-height:1}
+.vg-close:hover{color:var(--txt)}
+.vg-modal-b{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.vg-modal-b label{font-size:11.5px;font-weight:700;color:var(--txt-3);margin-top:6px}
+.vg-modal-b .vg-actions{margin-top:14px}
+
+/* 键盘焦点可访问性 */
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
 /* ---------- 响应式 ---------- */
+
 @media(max-width:760px){
   .nav .links{display:none}
   .wrap{padding:0 18px}
@@ -255,6 +368,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
     <a href="#scores">质量评分</a>
     <a href="#ledger">QA-Ledger</a>
     <a href="#gate">风险门控</a>
+    <a href="#vision">图片识别</a>
     <a href="#team">团队</a>
   </div>
   <a class="cta" href="views/qa_report.html" target="_blank">质检报告</a>
@@ -397,7 +511,24 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
   </div>
 </section>
 
+<!-- 错误分布图表 -->
+<section id="errchart">
+  <div class="wrap">
+    <div class="kicker reveal">错误分布 · 可交互</div>
+    <h2 class="h2 reveal">点击下钻，<em>一图看全貌</em></h2>
+    <p class="lead reveal">按检查类型统计 23 条 finding 的分布；点击柱条过滤下方台账，右上角可导出 PNG（零依赖 canvas 实现）。</p>
+    <div class="card mt-8 reveal">
+      <div class="card-h">
+        <div class="t"><span class="ic" style="background:rgba(255,159,10,.14);color:var(--amber-soft)">图</span> 错误类型分布</div>
+        <button class="fchip" id="errExport" type="button">导出 PNG</button>
+      </div>
+      <div class="card-b"><canvas id="errChart" height="240" role="img" aria-label="错误类型分布柱状图"></canvas></div>
+    </div>
+  </div>
+</section>
+
 <!-- 质量评分 -->
+
 <section id="scores">
   <div class="wrap">
     <div class="kicker reveal">质量评分</div>
@@ -461,7 +592,167 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
   </div>
 </section>
 
+<!-- 图片识别 -->
+<section id="vision">
+  <div class="wrap">
+    <div class="kicker reveal">图片识别 · NVIDIA NIM</div>
+    <h2 class="h2 reveal">上传 → 识别 → <em>标注 → 关联证据</em></h2>
+    <p class="lead reveal">接入 NVIDIA NIM 视觉模型，用于证据理解、截图质检、报告辅助与渲染图核验。视觉模型不参与几何/拓扑/属性计算判定，识别结果仅用于人工复核与证据关联。</p>
+
+    <div class="vision-grid mt-8">
+      <!-- 左：上传与设置 -->
+      <div class="card reveal d1">
+        <div class="card-h">
+          <div class="t"><span class="ic" style="background:rgba(90,200,250,.14);color:var(--cyan)">识</span> 1 · 上传与设置</div>
+          <div class="vstatus"><span class="p" id="vgStatusDot"></span><span id="vgStatusText">检测网关…</span></div>
+        </div>
+        <div class="card-b">
+          <div class="vg-drop" id="vgDrop" tabindex="0" role="button" aria-label="上传图片：拖拽、粘贴或点击选择">
+            <div class="vg-drop-ic">图</div>
+            <div class="vg-drop-t">拖拽 / 粘贴 / 点击上传图片</div>
+            <div class="vg-drop-s">png / jpg / webp · 也可从证据库直接选取</div>
+            <input type="file" id="vgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </div>
+          <div class="vg-evsel">
+            <label for="vgEvidence">从证据库选取</label>
+            <select id="vgEvidence"><option value="">— 加载中… —</option></select>
+          </div>
+          <div class="vg-preview" id="vgPreviewWrap" hidden>
+            <canvas id="vgCanvas"></canvas>
+            <div class="vg-preview-tools">
+              <button class="fchip" id="vgClearRoi" type="button">清除 ROI</button>
+              <span class="vg-hint" id="vgRoiHint">在图上拖选矩形即可局部识别</span>
+              <span class="vg-fname" id="vgFname"></span>
+            </div>
+          </div>
+          <div class="vg-opts">
+            <div class="vg-opt">
+              <label for="vgTask">任务类型</label>
+              <select id="vgTask">
+                <option value="screenshot_audit">截图质检 · screenshot_audit</option>
+                <option value="ocr">文字提取 · ocr</option>
+                <option value="render_qa">渲染图核验 · render_qa</option>
+                <option value="evidence_verify">证据核验 · evidence_verify</option>
+                <option value="auto">通用识别 · auto</option>
+              </select>
+            </div>
+            <div class="vg-opt">
+              <label for="vgMode">识别模式</label>
+              <select id="vgMode">
+                <option value="auto">auto · 11B粗框架 → 31B细节（约10-20s）</option>
+                <option value="single">single · 单模型快速（约3-15s）</option>
+                <option value="multi">multi · 多模型交叉核对（较慢）</option>
+              </select>
+            </div>
+            <div class="vg-opt vg-check">
+              <label class="vg-checkbox"><input type="checkbox" id="vgQuality"><span>quality 深度分析</span></label>
+              <div class="vg-note-warn">很慢（1-3 分钟）· 仅用于最重要的一张图</div>
+            </div>
+            <div class="vg-opt vg-check">
+              <label class="vg-checkbox"><input type="checkbox" id="vgBbox"><span>结构化 bbox 标注</span></label>
+              <div class="vg-note">可选 · 更慢 +15~30s · 模型定位不可靠时自动过滤并如实标注</div>
+            </div>
+            <div class="vg-opt vg-prompt">
+              <label for="vgPrompt">自定义提示词（可选）</label>
+              <textarea id="vgPrompt" rows="2" placeholder="留空使用任务默认提示词"></textarea>
+            </div>
+          </div>
+          <div class="vg-actions">
+            <button class="btn btn-primary" id="vgRun" type="button" disabled>开始识别<span class="kbd">R</span></button>
+            <button class="btn btn-ghost" id="vgCancel" type="button" hidden>取消<span class="kbd">Esc</span></button>
+            <button class="btn btn-ghost" id="vgSettings" type="button">网关设置</button>
+          </div>
+          <div class="vg-progress" id="vgProgress" hidden aria-live="polite">
+            <div class="vg-bar"><i id="vgBarFill"></i></div>
+            <div class="vg-prog-meta"><span id="vgProgText">正在识别…</span><span id="vgProgSec">剩余约 20s</span></div>
+            <div class="vg-note">首次调用含模型冷启动；取消仅停止前端等待，后台任务以审计日志为准。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：结果 -->
+      <div class="card reveal d2">
+        <div class="card-h">
+          <div class="t"><span class="ic" style="background:rgba(48,209,88,.14);color:var(--green)">证</span> 2 · 识别结果</div>
+          <div class="vstatus"><span class="p" id="vgResultDot"></span><span id="vgResultStatus">等待上传</span></div>
+        </div>
+        <div class="card-b">
+          <div id="vgEmpty" class="vg-state">
+            <div class="vg-state-ic">图</div>
+            <div class="vg-state-t">上传图片后开始识别</div>
+            <div class="vg-state-s">识别文本、bbox 标注、证据关联将在这里展示</div>
+          </div>
+          <div id="vgLoading" class="vg-state" hidden>
+            <div class="vg-state-ic pulse">···</div>
+            <div class="vg-state-t">NVIDIA NIM 正在分析图片</div>
+            <div class="vg-state-s">严格串行调用，请耐心等待</div>
+          </div>
+          <div id="vgError" class="vg-state error" hidden>
+            <div class="vg-state-ic">!</div>
+            <div class="vg-state-t" id="vgErrorTitle">识别失败</div>
+            <div class="vg-state-s" id="vgErrorMsg"></div>
+            <button class="btn btn-ghost" id="vgRetry" type="button" style="margin-top:14px">重试</button>
+          </div>
+          <div id="vgResult" hidden>
+            <div class="vg-summary" id="vgSummary"></div>
+            <div class="vg-meta-chips" id="vgMetaChips"></div>
+            <div class="vg-overlay-wrap" id="vgOverlayWrap"><canvas id="vgOverlay"></canvas><div class="vg-overlay-note" id="vgOverlayNote"></div></div>
+            <div class="vg-items" id="vgItems"></div>
+            <div class="vg-result-actions">
+              <button class="btn btn-primary" id="vgLinkEvidence" type="button">关联 finding / 写入 evidence-pack</button>
+              <button class="btn btn-ghost" id="vgCopyJson" type="button">复制 JSON<span class="kbd">C</span></button>
+            </div>
+            <div class="vg-evidence-out" id="vgEvidenceOut" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 实时协作流 -->
+    <div class="card mt-8 reveal d3">
+      <div class="card-h">
+        <div class="t"><span class="ic" style="background:rgba(191,90,242,.14);color:var(--violet)">流</span> 多 Agent 实时协作流（可选 Matrix 源）</div>
+        <div class="vstatus"><span class="p off" id="vgLiveDot"></span><span id="vgLiveText">静态快照模式</span></div>
+      </div>
+      <div class="card-b">
+        <div id="vgLiveEmpty" class="vg-state">
+          <div class="vg-state-ic">流</div>
+          <div class="vg-state-t">未配置 Matrix 实时源</div>
+          <div class="vg-state-s">在「网关设置」中填写 homeserver / accessToken / roomId 后自动轮询刷新（5s）。决赛现场连接 AgentTeams 后即可点亮；当前展示 2026-08-12 真实运行静态快照。</div>
+        </div>
+        <div class="vg-live-feed" id="vgLiveFeed" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 设置弹窗 -->
+<div class="vg-modal" id="vgSettingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="vgSettingsTitle">
+  <div class="vg-modal-card">
+    <div class="vg-modal-h"><span id="vgSettingsTitle">网关与实时源设置</span><button class="vg-close" id="vgSettingsClose" type="button" aria-label="关闭">×</button></div>
+    <div class="vg-modal-b">
+      <label for="vgCfgBase">视觉网关地址</label>
+      <input id="vgCfgBase" type="url" placeholder="http://127.0.0.1:8787">
+      <label for="vgCfgToken">消费令牌</label>
+      <input id="vgCfgToken" type="password" placeholder="kaogong-demo-token">
+      <label for="vgCfgHs">Matrix homeserver（可选）</label>
+      <input id="vgCfgHs" type="url" placeholder="http://127.0.0.1:18088">
+      <label for="vgCfgMatToken">Matrix accessToken（可选）</label>
+      <input id="vgCfgMatToken" type="password" placeholder="syt_...">
+      <label for="vgCfgRoom">Matrix roomId（可选）</label>
+      <input id="vgCfgRoom" type="text" placeholder="!xxxx:matrix-local.agentteams.io">
+      <div class="vg-note">配置保存在本机浏览器 localStorage。视觉网关默认 <b>http://127.0.0.1:8787</b>，令牌默认 <b>kaogong-demo-token</b>（演示外请修改）；启动命令见 <b>webui/vision_gateway/README.md</b>。</div>
+      <div class="vg-actions">
+        <button class="btn btn-primary" id="vgCfgSave" type="button">保存并测试</button>
+        <button class="btn btn-ghost" id="vgCfgReset" type="button">恢复默认</button>
+      </div>
+      <div class="vg-note" id="vgCfgStatus"></div>
+    </div>
+  </div>
+</div>
+
 <!-- 团队 -->
+
 <section id="team">
   <div class="wrap">
     <div class="kicker reveal">团队介绍</div>
@@ -570,5 +861,701 @@ TEAM.forEach((m,i)=>{
   teamGrid.appendChild(el);
 });
 </script>
+
+<script>
+/* ============================================================
+   图片识别面板 · 交互图表 · 可选 Matrix 实时流
+   纯静态零依赖；网关离线时自动降级为本地预览模式
+   ============================================================ */
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {
+  base: localStorage.getItem("kg.visionBase") || "http://127.0.0.1:8787",
+  token: localStorage.getItem("kg.visionToken") || "kaogong-demo-token",
+  live: {
+    hs: localStorage.getItem("kg.matHs") || "",
+    token: localStorage.getItem("kg.matToken") || "",
+    room: localStorage.getItem("kg.matRoom") || ""
+  },
+  img: null, roi: null, result: null,
+  abort: null, progTimer: null, liveTimer: null, selIdx: -1,
+  canvas: { natW: 0, natH: 0 }
+};
+const E = {};
+["vgStatusDot","vgStatusText","vgDrop","vgFile","vgEvidence","vgPreviewWrap","vgCanvas",
+ "vgClearRoi","vgRoiHint","vgFname","vgTask","vgMode","vgQuality","vgBbox","vgPrompt",
+ "vgRun","vgCancel","vgSettings","vgProgress","vgBarFill","vgProgText","vgProgSec",
+ "vgEmpty","vgLoading","vgError","vgErrorTitle","vgErrorMsg","vgRetry","vgResult","vgOverlayWrap",
+ "vgSummary","vgMetaChips","vgOverlay","vgOverlayNote","vgItems","vgLinkEvidence",
+ "vgCopyJson","vgEvidenceOut","vgSettingsModal","vgSettingsClose","vgCfgBase","vgCfgToken",
+ "vgCfgHs","vgCfgMatToken","vgCfgRoom","vgCfgSave","vgCfgReset","vgCfgStatus",
+ "vgLiveDot","vgLiveText","vgLiveEmpty","vgLiveFeed","vgResultDot","vgResultStatus"
+].forEach(id => E[id] = $(id));
+
+function setDot(dot, cls){ dot.classList.remove("ok","off","err"); if(cls) dot.classList.add(cls); }
+function setStatus(kind, text){
+  if(kind === "ok"){ setDot(E.vgStatusDot,"ok"); E.vgStatusText.textContent = text; }
+  else if(kind === "err"){ setDot(E.vgStatusDot,"err"); E.vgStatusText.textContent = text; }
+  else { setDot(E.vgStatusDot,"off"); E.vgStatusText.textContent = text; }
+}
+function gatewayOk(){ return E.vgStatusDot.classList.contains("ok"); }
+
+function api(path, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({ "Authorization": "Bearer " + state.token }, opts.headers || {});
+  if(opts.body && typeof opts.body === "string" && !opts.headers["Content-Type"]){
+    opts.headers["Content-Type"] = "application/json";
+  }
+  return fetch(state.base + path, opts);
+}
+
+/* ---------------- 网关健康与证据库 ---------------- */
+async function checkGateway(){
+  try{
+    const r = await fetch(state.base + "/api/vision/status", { signal: AbortSignal.timeout(4000) });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const host = state.base.replace(/^https?:\/\//, "");
+    setStatus("ok", "网关在线 · " + host + (j.nvidia_cli ? "" : " · ⚠️ NIM CLI 缺失"));
+    loadEvidenceList();
+    E.vgRun.disabled = !state.img;
+  }catch(e){
+    setStatus("err", "降级模式：识别需启动网关（见 webui/vision_gateway/README.md）");
+    E.vgRun.disabled = true;
+    E.vgEvidence.innerHTML = '<option value="">— 网关离线，证据库不可用 —</option>';
+  }
+}
+
+async function loadEvidenceList(){
+  try{
+    const r = await api("/api/vision/evidence-images");
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const sel = E.vgEvidence;
+    sel.innerHTML = '<option value="">— 从证据库选取（真实运行截图/输出） —</option>';
+    const groups = {};
+    (j.images || []).forEach(im => { (groups[im.kind] = groups[im.kind] || []).push(im); });
+    Object.keys(groups).forEach(kind => {
+      const og = document.createElement("optgroup");
+      og.label = kind;
+      groups[kind].forEach(im => {
+        const o = document.createElement("option");
+        o.value = im.path;
+        o.textContent = im.name + "  (" + (im.size/1024).toFixed(0) + " KB)";
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+  }catch(e){
+    E.vgEvidence.innerHTML = '<option value="">— 证据库加载失败 —</option>';
+  }
+}
+
+async function loadEvidencePath(path){
+  try{
+    const r = await api("/api/vision/file?path=" + encodeURIComponent(path));
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    setImage({ src: path, display: url, name: path.split(/[\\/]/).pop() });
+  }catch(e){
+    showError("证据图加载失败", String(e.message || e));
+  }
+}
+
+/* ---------------- 图片与 ROI ---------------- */
+function setImage(img){
+  state.img = img; state.roi = null; state.selIdx = -1;
+  E.vgPreviewWrap.hidden = false;
+  E.vgFname.textContent = img.name;
+  E.vgRoiHint.textContent = "在图上拖选矩形即可局部识别";
+  const im = new Image();
+  im.onload = () => {
+    state.canvas.natW = im.naturalWidth; state.canvas.natH = im.naturalHeight;
+    drawPreview(im);
+    E.vgRun.disabled = !gatewayOk();
+  };
+  im.src = img.display || img.src;
+  setResultState("empty");
+  E.vgResultStatus.textContent = "已就绪 · 可开始识别";
+}
+
+function drawPreview(im){
+  const c = E.vgCanvas, ctx = c.getContext("2d");
+  const maxW = Math.max(320, E.vgPreviewWrap.clientWidth - 2);
+  const scale = Math.min(1, maxW / state.canvas.natW);
+  c.width = Math.round(state.canvas.natW * scale);
+  c.height = Math.round(state.canvas.natH * scale);
+  ctx.clearRect(0, 0, c.width, c.height);
+  if(im) ctx.drawImage(im, 0, 0, c.width, c.height);
+  if(state.roi){
+    const r = roiToCanvas(state.roi);
+    ctx.fillStyle = "rgba(10,132,255,.18)";
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.strokeStyle = "#0a84ff"; ctx.lineWidth = 2;
+    ctx.strokeRect(r.x, r.y, r.w, r.h);
+  }
+}
+
+function roiToCanvas(roi){
+  const W = state.canvas.natW, H = state.canvas.natH, c = E.vgCanvas;
+  const sx = c.width / W, sy = c.height / H;
+  return { x: roi.x/100*W*sx, y: roi.y/100*H*sy, w: roi.w/100*W*sx, h: roi.h/100*H*sy };
+}
+
+let drag = null;
+E.vgCanvas.addEventListener("pointerdown", e => {
+  if(!state.img) return;
+  e.preventDefault();
+  const rect = E.vgCanvas.getBoundingClientRect();
+  drag = { x0: (e.clientX-rect.left)*(E.vgCanvas.width/rect.width), y0: (e.clientY-rect.top)*(E.vgCanvas.height/rect.height) };
+  E.vgCanvas.setPointerCapture(e.pointerId);
+});
+E.vgCanvas.addEventListener("pointermove", e => {
+  if(!drag) return;
+  const rect = E.vgCanvas.getBoundingClientRect();
+  const x = (e.clientX-rect.left)*(E.vgCanvas.width/rect.width), y = (e.clientY-rect.top)*(E.vgCanvas.height/rect.height);
+  const im = new Image(); im.src = state.img.display || state.img.src;
+  const c = E.vgCanvas, ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.drawImage(im, 0, 0, c.width, c.height);
+  ctx.fillStyle = "rgba(10,132,255,.18)";
+  ctx.fillRect(Math.min(drag.x0,x), Math.min(drag.y0,y), Math.abs(x-drag.x0), Math.abs(y-drag.y0));
+  ctx.strokeStyle = "#0a84ff"; ctx.lineWidth = 2;
+  ctx.strokeRect(Math.min(drag.x0,x), Math.min(drag.y0,y), Math.abs(x-drag.x0), Math.abs(y-drag.y0));
+});
+E.vgCanvas.addEventListener("pointerup", e => {
+  if(!drag || !state.img) { drag = null; return; }
+  const rect = E.vgCanvas.getBoundingClientRect();
+  const x = (e.clientX-rect.left)*(E.vgCanvas.width/rect.width), y = (e.clientY-rect.top)*(E.vgCanvas.height/rect.height);
+  const x0 = Math.min(drag.x0,x), y0 = Math.min(drag.y0,y), w = Math.abs(x-drag.x0), h = Math.abs(y-drag.y0);
+  drag = null;
+  if(w < 6 || h < 6){ E.vgRoiHint.textContent = "拖拽距离过小，已忽略（在图上拖选矩形即可局部识别）"; return; }
+  const W = state.canvas.natW, H = state.canvas.natH;
+  state.roi = {
+    x: +(x0/E.vgCanvas.width*100).toFixed(1),
+    y: +(y0/E.vgCanvas.height*100).toFixed(1),
+    w: +(w/E.vgCanvas.width*100).toFixed(1),
+    h: +(h/E.vgCanvas.height*100).toFixed(1)
+  };
+  E.vgRoiHint.textContent = "ROI 已选 " + state.roi.w + "%×" + state.roi.h + "% · 将只识别该区域";
+  const im = new Image(); im.src = state.img.display || state.img.src;
+  im.onload = () => drawPreview(im);
+});
+
+E.vgClearRoi.addEventListener("click", () => {
+  state.roi = null;
+  const im = new Image(); im.src = state.img.display || state.img.src;
+  im.onload = () => drawPreview(im);
+  E.vgRoiHint.textContent = "在图上拖选矩形即可局部识别";
+});
+
+/* ---------------- 上传 ---------------- */
+E.vgDrop.addEventListener("click", () => E.vgFile.click());
+E.vgDrop.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") { e.preventDefault(); E.vgFile.click(); } });
+E.vgFile.addEventListener("change", e => { if(e.target.files && e.target.files[0]) handleFile(e.target.files[0]); e.target.value = ""; });
+["dragover","dragenter"].forEach(ev => E.vgDrop.addEventListener(ev, e => { e.preventDefault(); E.vgDrop.classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => E.vgDrop.addEventListener(ev, e => { e.preventDefault(); E.vgDrop.classList.remove("drag"); }));
+E.vgDrop.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if(f) handleFile(f); });
+document.addEventListener("paste", e => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if(!items) return;
+  for(const it of items){ if(it.type && it.type.startsWith("image/")){ const f = it.getAsFile(); if(f){ handleFile(f); return; } } }
+});
+
+function handleFile(file){
+  if(!file.type.startsWith("image/")){ showError("文件类型不支持", "仅支持 png / jpg / webp / gif"); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      // 客户端先压缩到长边 2048，降低网关传输与识别成本
+      const maxEdge = 2048;
+      let w = im.naturalWidth, h = im.naturalHeight;
+      const sc = Math.min(1, maxEdge / Math.max(w, h));
+      const c = document.createElement("canvas");
+      c.width = Math.round(w*sc); c.height = Math.round(h*sc);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL("image/jpeg", 0.92);
+      setImage({ src: dataUrl, display: dataUrl, name: file.name });
+    };
+    im.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+E.vgEvidence.addEventListener("change", () => { if(E.vgEvidence.value) loadEvidencePath(E.vgEvidence.value); });
+
+/* ---------------- 识别 ---------------- */
+function estSeconds(req){
+  let s = req.mode === "multi" ? 45 : (req.mode === "single" ? 18 : 25);
+  if(req.quality) s += 90;
+  if(req.bbox) s += 20;
+  return s;
+}
+function startProgress(est){
+  E.vgProgress.hidden = false; E.vgCancel.hidden = false;
+  const t0 = Date.now();
+  E.vgBarFill.style.width = "0%";
+  E.vgProgText.textContent = "正在识别…";
+  clearInterval(state.progTimer);
+  state.progTimer = setInterval(() => {
+    const el = (Date.now() - t0) / 1000;
+    const pct = Math.min(92, el / est * 100);
+    E.vgBarFill.style.width = pct + "%";
+    E.vgProgSec.textContent = "剩余约 " + Math.max(1, Math.ceil(est - el)) + "s";
+  }, 500);
+}
+function stopProgress(done){
+  clearInterval(state.progTimer); state.progTimer = null;
+  E.vgCancel.hidden = true;
+  if(done){ E.vgBarFill.style.width = "100%"; E.vgProgSec.textContent = "完成"; }
+}
+
+async function run(){
+  if(!state.img || !gatewayOk()) return;
+  const req = {
+    image_ref: state.img.src,
+    task: E.vgTask.value,
+    mode: E.vgMode.value,
+    quality: E.vgQuality.checked,
+    bbox: E.vgBbox.checked,
+    caller: "webui"
+  };
+  if(E.vgPrompt.value.trim()) req.prompt = E.vgPrompt.value.trim();
+  if(state.roi) req.roi = state.roi;
+  E.vgRun.disabled = true;
+  setResultState("loading");
+  E.vgResultStatus.textContent = "识别中…";
+  startProgress(estSeconds(req));
+  const ac = new AbortController(); state.abort = ac;
+  try{
+    const r = await api("/api/vision/recognize", { method: "POST", body: JSON.stringify(req), signal: ac.signal });
+    stopProgress(true);
+    if(!r.ok){
+      let msg = "HTTP " + r.status;
+      try{
+        const j = await r.json();
+        if(j && Array.isArray(j.detail)) msg = j.detail.map(d => d.msg || "").join("; ") || msg;
+        else if(j && j.detail) msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+        else if(j && j.error_message) msg = j.error_message;
+      }catch(_){}
+      throw new Error(msg);
+    }
+    const j = await r.json();
+    if(j.ok === false) throw new Error(j.error_message || "识别失败");
+    state.result = j;
+    E.vgResultStatus.textContent = "识别完成 · " + (j.elapsed_ms/1000).toFixed(1) + "s";
+    renderResult(j);
+  }catch(e){
+    stopProgress();
+    E.vgProgress.hidden = true;
+    E.vgResultStatus.textContent = "已取消 / 失败";
+    if(e.name === "AbortError"){
+      showError("已取消", "前端已停止等待；后台任务可能仍在执行，请以网关 /api/vision/audit 审计日志为准。");
+    }else{
+      showError("识别失败", String(e.message || e));
+    }
+  }finally{
+    state.abort = null;
+    E.vgRun.disabled = !state.img || !gatewayOk();
+  }
+}
+
+function setResultState(kind){
+  E.vgEmpty.hidden = kind !== "empty";
+  E.vgLoading.hidden = kind !== "loading";
+  E.vgError.hidden = kind !== "error";
+  E.vgResult.hidden = kind !== "result";
+  if(kind === "result"){
+    setDot(E.vgResultDot, "ok");
+  }else{
+    setDot(E.vgResultDot, kind === "error" ? "err" : "off");
+  }
+}
+function showError(title, msg){
+  E.vgErrorTitle.textContent = title;
+  E.vgErrorMsg.textContent = msg;
+  setResultState("error");
+}
+
+function renderResult(j){
+  E.vgSummary.textContent = j.summary || "(模型未返回文字摘要)";
+  const chips = E.vgMetaChips;
+  chips.innerHTML = "";
+  const meta = [
+    ["引擎", j.engine || "nvidia"], ["模型", j.model || "-"],
+    ["耗时", (j.elapsed_ms/1000).toFixed(1) + " s"],
+    ["模式", j.mode], ["quality", j.quality ? "是" : "否"],
+    ["trace_id", j.trace_id || "-"]
+  ];
+  meta.forEach(([k,v]) => {
+    const s = document.createElement("span");
+    s.className = "tag";
+    s.textContent = k + " · " + v;
+    chips.appendChild(s);
+  });
+
+  // bbox 叠加画布
+  const c = E.vgOverlay, ctx = c.getContext("2d");
+  const maxW = Math.max(320, E.vgOverlayWrap.clientWidth - 2);
+  const scale = Math.min(1, maxW / state.canvas.natW);
+  c.width = Math.round(state.canvas.natW * scale);
+  c.height = Math.round(state.canvas.natH * scale);
+  const im = new Image();
+  im.onload = () => {
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.drawImage(im, 0, 0, c.width, c.height);
+    drawBoxes();
+  };
+  im.src = state.img.display || state.img.src;
+
+  const valid = (j.items || []).filter(it => it.bbox);
+  E.vgOverlayNote.textContent = valid.length
+    ? "已叠加 " + valid.length + " 个模型 bbox（点击色块或列表项可高亮）"
+    : "模型未返回有效局部坐标（已如实过滤），bbox 叠加不可用；可勾选「结构化 bbox」重试或使用 ROI 局部识别";
+
+  // 列表
+  const list = E.vgItems;
+  list.innerHTML = "";
+  (j.items || []).forEach((it, idx) => {
+    const row = document.createElement("div");
+    row.className = "vg-item";
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.setAttribute("aria-label", (it.text || "").slice(0, 60));
+    const conf = Math.round((it.confidence || 0) * 100);
+    const bboxTxt = it.bbox ? "bbox " + it.bbox.map(v => Math.round(v)).join(",") : "无框";
+    row.innerHTML =
+      '<div class="itype itype-' + (it.type || "text") + '">' + (it.type || "text").toUpperCase() + "</div>" +
+      '<div class="ibody"><div class="itext"></div><div class="inote"></div></div>' +
+      '<div class="iconf"><div class="num">' + conf + '%</div><div class="bar"><i style="width:' + conf + '%"></i></div><div class="ibbox">' + bboxTxt + "</div></div>";
+    row.querySelector(".itext").textContent = it.text || "(无文本)";
+    row.querySelector(".inote").textContent = it.note || "";
+    row.addEventListener("click", () => selectItem(idx, true));
+    row.addEventListener("keydown", e => { if(e.key === "Enter") selectItem(idx, true); });
+    list.appendChild(row);
+  });
+
+  E.vgEvidenceOut.hidden = true; E.vgEvidenceOut.innerHTML = "";
+  setResultState("result");
+}
+
+function drawBoxes(){
+  const c = E.vgOverlay, ctx = c.getContext("2d");
+  const items = (state.result && state.result.items) || [];
+  items.forEach((it, idx) => {
+    if(!it.bbox) return;
+    const b = it.bbox, sel = idx === state.selIdx;
+    const x = b[0]/100*c.width, y = b[1]/100*c.height, w = b[2]/100*c.width, h = b[3]/100*c.height;
+    ctx.fillStyle = sel ? "rgba(255,159,10,.22)" : "rgba(10,132,255,.16)";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = sel ? "#ffd60a" : "#0a84ff";
+    ctx.lineWidth = sel ? 3 : 1.5;
+    ctx.strokeRect(x, y, w, h);
+    if(sel){
+      ctx.font = "11px sans-serif"; ctx.fillStyle = "#ffd60a";
+      ctx.fillText((it.type||"text") + " " + idx, x, Math.max(10, y - 5));
+    }
+  });
+}
+
+function selectItem(idx, scroll){
+  state.selIdx = (state.selIdx === idx) ? -1 : idx;
+  drawBoxes();
+  const rows = E.vgItems.querySelectorAll(".vg-item");
+  rows.forEach((r, i) => r.classList.toggle("on", i === state.selIdx));
+  if(scroll && state.selIdx >= 0 && rows[state.selIdx]){
+    rows[state.selIdx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+E.vgOverlay.addEventListener("click", e => {
+  if(!state.result) return;
+  const rect = E.vgOverlay.getBoundingClientRect();
+  const px = (e.clientX-rect.left)*(E.vgOverlay.width/rect.width);
+  const py = (e.clientY-rect.top)*(E.vgOverlay.height/rect.height);
+  const items = state.result.items || [];
+  let hit = -1;
+  // 后画在前，倒序找命中
+  for(let i = items.length-1; i >= 0; i--){
+    const b = items[i].bbox;
+    if(!b) continue;
+    const x = b[0]/100*E.vgOverlay.width, y = b[1]/100*E.vgOverlay.height,
+          w = b[2]/100*E.vgOverlay.width, h = b[3]/100*E.vgOverlay.height;
+    if(px >= x && px <= x+w && py >= y && py <= y+h){ hit = i; break; }
+  }
+  if(hit >= 0) selectItem(hit, true);
+});
+
+E.vgRun.addEventListener("click", run);
+E.vgRetry.addEventListener("click", run);
+E.vgCancel.addEventListener("click", () => { if(state.abort) state.abort.abort(); });
+
+E.vgCopyJson.addEventListener("click", async () => {
+  if(!state.result) return;
+  const txt = JSON.stringify(state.result, null, 2);
+  try{ await navigator.clipboard.writeText(txt); flash(E.vgCopyJson, "已复制"); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    flash(E.vgCopyJson, "已复制");
+  }
+});
+function flash(btn, txt){
+  const old = btn.innerHTML;
+  btn.innerHTML = txt;
+  setTimeout(() => { btn.innerHTML = old; }, 1200);
+}
+
+/* ---------------- 证据关联 ---------------- */
+E.vgLinkEvidence.addEventListener("click", () => {
+  if(!state.result){ return; }
+  const box = E.vgEvidenceOut;
+  box.hidden = false;
+  box.innerHTML =
+    '<div style="font-weight:700;margin-bottom:6px">写入 evidence-pack（追加式，不改历史证据）</div>' +
+    '<div class="vg-evidence-form">' +
+    '<input id="vgEvFinding" placeholder="finding_id（可选，如 KAOGONG-TOPO-006 / F-001）">' +
+    '<input id="vgEvNote" placeholder="备注（可选）">' +
+    '<div class="row"><button class="btn btn-primary" id="vgEvSave" type="button">确认写入</button>' +
+    '<button class="btn btn-ghost" id="vgEvCancel" type="button">取消</button></div></div>';
+  $("vgEvSave").onclick = async () => {
+    const payload = {
+      trace_id: state.result.trace_id || "",
+      image_ref: state.img.src,
+      task: state.result.task, mode: state.result.mode, quality: state.result.quality,
+      model: state.result.model, elapsed_ms: state.result.elapsed_ms,
+      summary: state.result.summary, items: state.result.items,
+      finding_id: $("vgEvFinding").value.trim(),
+      note: $("vgEvNote").value.trim(),
+      caller: "webui"
+    };
+    try{
+      const r = await api("/api/vision/evidence", { method: "POST", body: JSON.stringify(payload) });
+      const j = await r.json();
+      if(!r.ok){
+        let m = "HTTP " + r.status;
+        if(j && Array.isArray(j.detail)) m = j.detail.map(d => d.msg || "").join("; ") || m;
+        else if(j && j.detail) m = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+        throw new Error(m);
+      }
+      box.innerHTML =
+        '<div style="font-weight:700;margin-bottom:6px;color:var(--green-soft)">✓ 已写入证据包</div>' +
+        '<div>evidence_uri：<b>' + j.evidence_uri + "</b></div>" +
+        '<div class="fpath">record_file：' + j.record_file + "</div>";
+    }catch(e){
+      box.innerHTML = '<div style="color:var(--red-soft)">写入失败：' + (e.message || e) + "</div>";
+    }
+  };
+  $("vgEvCancel").onclick = () => { box.hidden = true; box.innerHTML = ""; };
+});
+
+/* ---------------- 设置弹窗 ---------------- */
+E.vgSettings.addEventListener("click", openSettings);
+E.vgSettingsClose.addEventListener("click", closeSettings);
+E.vgSettingsModal.addEventListener("click", e => { if(e.target === E.vgSettingsModal) closeSettings(); });
+function openSettings(){
+  E.vgCfgBase.value = state.base;
+  E.vgCfgToken.value = state.token;
+  E.vgCfgHs.value = state.live.hs;
+  E.vgCfgMatToken.value = state.live.token;
+  E.vgCfgRoom.value = state.live.room;
+  E.vgCfgStatus.textContent = "";
+  E.vgSettingsModal.hidden = false;
+  setTimeout(() => E.vgCfgBase.focus(), 50);
+}
+function closeSettings(){ E.vgSettingsModal.hidden = true; }
+E.vgCfgSave.addEventListener("click", async () => {
+  state.base = E.vgCfgBase.value.trim().replace(/\/+$/, "") || state.base;
+  state.token = E.vgCfgToken.value.trim() || state.token;
+  state.live = { hs: E.vgCfgHs.value.trim(), token: E.vgCfgMatToken.value.trim(), room: E.vgCfgRoom.value.trim() };
+  localStorage.setItem("kg.visionBase", state.base);
+  localStorage.setItem("kg.visionToken", state.token);
+  localStorage.setItem("kg.matHs", state.live.hs);
+  localStorage.setItem("kg.matToken", state.live.token);
+  localStorage.setItem("kg.matRoom", state.live.room);
+  E.vgCfgStatus.textContent = "已保存，正在测试连接…";
+  await checkGateway();
+  startLive();
+  E.vgCfgStatus.textContent = gatewayOk() ? "✓ 网关连接正常" : "✗ 网关不可达（请确认已启动 vision_gateway）";
+});
+E.vgCfgReset.addEventListener("click", () => {
+  ["kg.visionBase","kg.visionToken","kg.matHs","kg.matToken","kg.matRoom"].forEach(k => localStorage.removeItem(k));
+  state.base = "http://127.0.0.1:8787"; state.token = "kaogong-demo-token";
+  state.live = { hs: "", token: "", room: "" };
+  openSettings(); checkGateway(); startLive();
+});
+
+/* ---------------- 可选 Matrix 实时流 ---------------- */
+function setLive(on, note){
+  if(on){ setDot(E.vgLiveDot, "ok"); E.vgLiveText.textContent = "实时刷新中（5s）"; }
+  else{ setDot(E.vgLiveDot, "off"); E.vgLiveText.textContent = note || "静态快照模式"; }
+}
+function startLive(){
+  clearInterval(state.liveTimer); state.liveTimer = null;
+  const { hs, token, room } = state.live;
+  if(!hs || !token || !room){ setLive(false); E.vgLiveEmpty.hidden = false; E.vgLiveFeed.hidden = true; return; }
+  E.vgLiveEmpty.hidden = true; E.vgLiveFeed.hidden = false;
+  setLive(true);
+  const poll = async () => {
+    try{
+      const r = await fetch(hs + "/_matrix/client/v3/rooms/" + encodeURIComponent(room) + "/messages?dir=b&limit=20",
+        { headers: { "Authorization": "Bearer " + token }, signal: AbortSignal.timeout(8000) });
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const msgs = (j.chunk || []).filter(m => m.type === "m.room.message" && m.content && m.content.body)
+        .map(m => ({
+          sender: String(m.sender || "").split(":")[0].replace("@", "") || "?",
+          body: String(m.content.body).slice(0, 400),
+          ts: new Date(m.origin_server_ts || Date.now()).toLocaleTimeString("zh-CN", { hour12: false })
+        })).reverse().slice(-15);
+      renderLive(msgs);
+    }catch(e){
+      setLive(false, "实时源连接失败（可稍后重试）");
+    }
+  };
+  poll();
+  state.liveTimer = setInterval(poll, 5000);
+}
+function renderLive(msgs){
+  const feed = E.vgLiveFeed;
+  feed.innerHTML = "";
+  msgs.forEach(m => {
+    const row = document.createElement("div");
+    row.className = "live-msg";
+    row.innerHTML = '<div class="live-who">' + m.sender + '</div><div class="live-body"><div>' +
+      escapeHtml(m.body) + '</div><div class="live-time">' + m.ts + "</div></div>";
+    feed.appendChild(row);
+  });
+  if(feed.scrollHeight > feed.clientHeight + 20) feed.scrollTop = feed.scrollHeight;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+
+/* ---------------- 快捷键 ---------------- */
+document.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { if(e.key === "Escape") e.target.blur(); return; }
+  const k = e.key.toLowerCase();
+  if(k === "r" && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); if(!E.vgRun.disabled) run(); }
+  else if(k === "c" && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); if(state.result) E.vgCopyJson.click(); }
+  else if(e.key === "Escape"){
+    if(!E.vgSettingsModal.hidden) closeSettings();
+    else if(state.abort) state.abort.abort();
+    else { state.roi = null; if(state.img){ const im = new Image(); im.src = state.img.display || state.img.src; im.onload = () => drawPreview(im); } }
+  }
+});
+
+/* ---------------- 错误分布交互图（零依赖 canvas） ---------------- */
+(function chart(){
+  const canvas = E.errChart = $("errChart");
+  if(!canvas) return;
+  const counts = { topo: 0, attr: 0, comp: 0 };
+  FINDINGS.forEach(f => { counts[f.cls] = (counts[f.cls] || 0) + 1; });
+  const order = [["topo","拓扑一致性","rgba(10,132,255,.9)"],["attr","属性符合性","rgba(191,90,242,.9)"],["comp","完整性/接边","rgba(48,209,88,.9)"]];
+  const tip = document.createElement("div");
+  tip.className = "chart-tip"; tip.hidden = true; document.body.appendChild(tip);
+  const dpr = window.devicePixelRatio || 1;
+  function sizeCanvas(){
+    const w = canvas.clientWidth || 800, h = canvas.clientHeight || 240;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.height = h + "px";
+    return { w, h };
+  }
+  function draw(hover){
+    const { w, h } = sizeCanvas();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const padL = 46, padR = 16, padT = 18, padB = 36;
+    const maxV = Math.max(1, ...order.map(o => counts[o[0]]));
+    const bw = (w - padL - padR) / order.length;
+    order.forEach((o, i) => {
+      const x = padL + i * bw + bw * 0.18;
+      const y = padT + (h - padT - padB) * (1 - counts[o[0]] / maxV);
+      const bh = (h - padT - padB) * (counts[o[0]] / maxV);
+      ctx.fillStyle = o[2];
+      if(hover === i){ ctx.fillStyle = "#5ac8fa"; }
+      roundRect(ctx, x, y, bw * 0.64, bh, 8);
+      ctx.fill();
+      ctx.fillStyle = "rgba(242,245,249,.72)";
+      ctx.font = "600 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(counts[o[0]], x + bw * 0.32, Math.max(padT + 14, y - 8));
+      ctx.fillStyle = "rgba(242,245,249,.45)";
+      ctx.font = "11px sans-serif";
+      ctx.fillText(o[1], x + bw * 0.32, h - 14);
+    });
+    // Y 轴刻度
+    ctx.fillStyle = "rgba(242,245,249,.35)";
+    ctx.font = "10px sans-serif";
+    ctx.textAlign = "right";
+    for(let v = 0; v <= maxV; v++){
+      const y = padT + (h - padT - padB) * (1 - v / maxV);
+      ctx.fillText(v, padL - 8, y + 3);
+      ctx.strokeStyle = "rgba(255,255,255,.05)";
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    }
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    if(h <= 0) return;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function hitIndex(e){
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const { w } = sizeCanvas();
+    const padL = 46, padR = 16;
+    const bw = (w - padL - padR) / order.length;
+    const i = Math.floor((x - padL) / bw);
+    return (i >= 0 && i < order.length) ? i : -1;
+  }
+  canvas.addEventListener("mousemove", e => {
+    const i = hitIndex(e);
+    draw(i);
+    if(i >= 0){
+      const o = order[i];
+      tip.hidden = false;
+      tip.textContent = o[1] + "：" + counts[o[0]] + " 条 finding（点击过滤下方台账）";
+      tip.style.left = (e.clientX + 14) + "px";
+      tip.style.top = (e.clientY + 14) + "px";
+    }else{ tip.hidden = true; }
+  });
+  canvas.addEventListener("mouseleave", () => { draw(-1); tip.hidden = true; });
+  canvas.addEventListener("click", e => {
+    const i = hitIndex(e);
+    if(i < 0) return;
+    const cls = order[i][0];
+    renderFindings(cls);
+    document.querySelectorAll(".filterbar .fchip").forEach(c => c.classList.toggle("on", c.dataset.f === cls));
+    document.getElementById("findings").scrollIntoView({ behavior: "smooth" });
+  });
+  E.errExport = $("errExport");
+  E.errExport.addEventListener("click", () => {
+    draw(-1);
+    const a = document.createElement("a");
+    a.download = "kaogong-error-distribution.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  });
+  window.addEventListener("resize", () => draw(-1));
+  draw(-1);
+})();
+
+/* ---------------- 初始化 ---------------- */
+E.vgCfgBase.value = state.base; E.vgCfgToken.value = state.token;
+E.vgCfgHs.value = state.live.hs; E.vgCfgMatToken.value = state.live.token; E.vgCfgRoom.value = state.live.room;
+checkGateway();
+startLive();
+})();
+</script>
+
 </body>
 </html>
