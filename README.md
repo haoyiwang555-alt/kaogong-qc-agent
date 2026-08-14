@@ -10,7 +10,6 @@ data/
   generate_golden.py      生成 5 图幅合成数据 + 注入 12 类错误 + groundtruth.json
   verify_golden.py        校验数据与 groundtruth 一致性 (PASS)
   output/                 生成的 gpkg / groundtruth / manifest / PoC 运行快照
-skills/
   topo-consistency/       悬挂线/伪结点/面重叠 (确定性)
   attr-conformance/       必填空值/编码表值域/大小写空格 (确定性)
   completeness-check/     接边裂缝 (确定性)
@@ -31,40 +30,7 @@ webui/
   index.html              考工演示 WebUI(单页, iOS/macOS 质感, 决赛现场 Demo 用)
   views/qa_report.html    自动质检报告页
   views/qa_ledger.html    QA-Ledger 判定台账页
-  vision_gateway/         NVIDIA NIM 图片识别本地网关(FastAPI, 令牌鉴权+审计+证据关联)
-skills/
-  image-recognition/      图片识别适配 Skill(recognize_image 契约, 供前端/Worker 共用)
-tests/
-  test_image_recognition.py  Skill+网关 pytest(16 用例, mock, 不依赖真实 NIM)
 ```
-
-## 图片识别（NVIDIA NIM）
-
-> 2026-08-14 新增。链路：**上传 → 识别 → 标注 → 关联证据**。
-> 视觉模型仅用于证据理解/截图质检/报告辅助/渲染图核验，**不参与几何/拓扑/属性计算判定**。
-
-```bash
-# 一键启动（网关 :8787 + 静态 WebUI :8080）
-powershell -ExecutionPolicy Bypass -File webui/vision_gateway/start.ps1
-
-# 或分开
-python webui/vision_gateway/app.py --port 8787
-cd webui && python -m http.server 8080
-```
-
-浏览器打开 `http://127.0.0.1:8080/` → 导航「图片识别」。
-- 默认令牌 `kaogong-demo-token`（环境变量 `KAOGONG_VISION_TOKEN` 覆盖，演示外必改）；
-- 每次识别写 `evidence/vision/audit_log.jsonl`；「写入 evidence-pack」生成 `evidence/vision/evidence_<id>.json`（追加式，不改历史证据）；
-- 模式语义：auto 约 10–20s / single 约 3–15s / multi 更慢 / quality 1–3 分钟（UI 如实标注）；
-- 结构化 bbox 为可选开关，模型定位不可靠时自动过滤并如实标注，不伪造坐标；
-- 引擎说明：当前可用引擎为 **NVIDIA NIM**；MiMo V2.5 直连 API 实测 403 不可用（见根目录 CHANGELOG.md v0.2.0）。
-
-测试与指标：
-```bash
-python -m pytest tests/ -q                      # 16 passed
-python ../eval/evaluate.py --measure-time       # 从项目根目录运行（Recall/FP/耗时）
-```
-
 
 ## 演示 WebUI(决赛现场 Demo)
 
