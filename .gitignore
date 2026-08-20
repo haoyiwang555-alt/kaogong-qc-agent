@@ -20,3 +20,6 @@ venv/
 *.crt
 id_rsa
 id_ed25519
+
+# 魔塔创空间独立仓库（在 kaogong-agent-qa 目录内管理，不纳入主仓库）
+kaogong-agent-qa/

@@ -44,7 +44,7 @@ python -m http.server 8080
 npx http-server -p 8080
 ```
 
-浏览器访问 `http://127.0.0.1:8080/`。内含: 多 Agent 状态(4 Worker + 2 Human)、任务拆解八步流程、23 条 finding(坐标级)、质量评分(87.0/良)、QA-Ledger 台账、风险门控 L0–L3 与人类叫停真实消息、团队介绍。数据全部来自 `evidence/poc_run_snapshot/` 与 `data/output/poc_run/` 的真实运行输出。
+浏览器访问 `http://127.0.0.1:8080/`。内含: 多 Agent 状态(4 Worker + 2 Human)、任务拆解八步流程、23 条 finding(坐标级)、质量评分(87.0/良)、QA-Ledger 台账、风险门控 L0–L3、人类叫停真实消息与技术栈开放说明。数据全部来自 `evidence/poc_run_snapshot/` 与 `data/output/poc_run/` 的真实运行输出。
 
 ## 快速复现
 

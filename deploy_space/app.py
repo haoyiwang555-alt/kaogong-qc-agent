@@ -6,7 +6,7 @@
 双入口：
   1) 静态 WebUI 演示   /webui/index.html
      多 Agent 状态 · 8 步任务拆解 · 23 条 finding · 质量评分 87.0/良 ·
-     QA-Ledger 台账 · 风险门控 L0–L3 · 人类叫停真实消息 · 团队介绍
+     QA-Ledger 台账 · 风险门控 L0–L3 · 人类叫停真实消息
   2) Gradio 后端页     /  （本文件）
      展示离线合成数据流水线的真实运行指标（Recall 100% / FP 0% / 平均 4.35s·图幅）
      与判定明细，并提供"运行"按钮（fallback 到预置快照，见 README 说明）。
@@ -108,6 +108,10 @@ def run_pipeline() -> str:
 demo = gr.Blocks(
     title="考工 KaoGong · 离线流水线与指标",
     theme=gr.themes.Soft(),
+    css="""
+    .gradio-container { max-width: 1100px !important; margin: 0 auto; }
+    h1 { color: #0a84ff; }
+    """,
 )
 with demo:
     gr.Markdown(
@@ -132,15 +136,29 @@ with demo:
             "- 未包含任何真实/涉密测绘成果，可安全公开演示。\n"
             "- 前端为**静态演示**；后端为**离线合成数据流水线**，本空间展示其真实运行结果快照。\n"
             "- 完整 Skill 重跑需 GDAL/PostGIS 环境（AgentTeams 本地 Docker 已跑通，PoC 证据见项目提交包）。\n\n"
-            "### 赛道\nGOAI 全球大赛 · 赛道一「新智基座 Agent Infra」\n\n"
-            "### 团队\n中国地质大学（武汉）· 考工团队"
+            "### 赛道\nGOAI 全球大赛 · 赛道一「新智基座 Agent Infra」"
         )
     run_btn.click(fn=run_pipeline, outputs=metrics_md)
 
-# ---------- FastAPI：挂载静态 WebUI + Gradio ----------
+# ---------- FastAPI：根路径直出精美 WebUI，Gradio 指标页挂 /gradio ----------
+from fastapi.responses import FileResponse, RedirectResponse
+
 app = FastAPI(title="考工 KaoGong")
 app.mount("/webui", StaticFiles(directory=str(ROOT / "webui"), html=True), name="webui")
-app.mount("/", GradioApp.create_app(demo))
+
+
+@app.get("/")
+async def root():
+    """根路径直接展示完整演示 WebUI（静态单文件，无 gradio 主题依赖，永不 500）。"""
+    return FileResponse(ROOT / "webui" / "index.html")
+
+
+@app.get("/gradio")
+async def gradio_redirect():
+    return RedirectResponse(url="/gradio/")
+
+
+app.mount("/gradio", GradioApp.create_app(demo))
 
 
 if __name__ == "__main__":

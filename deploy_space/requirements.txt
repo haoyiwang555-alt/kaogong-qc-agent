@@ -1,5 +1,5 @@
-gradio==4.44.1
-fastapi==0.115.6
-starlette==0.40.0
+# 魔搭平台自带 gradio（当前 sdk_version=6.17.3），此处不再固定版本，避免平台降级导致版本混装
+# 仅声明必需的非 gradio 依赖
+fastapi>=0.115.2,<1.0
 uvicorn>=0.29,<0.34
 huggingface_hub>=0.19.3,<1.0
