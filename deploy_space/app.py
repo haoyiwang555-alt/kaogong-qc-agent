@@ -22,8 +22,8 @@ from pathlib import Path
 import gradio as gr
 import uvicorn
 from fastapi import FastAPI
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from gradio.routes import App as GradioApp
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -105,60 +105,74 @@ def run_pipeline() -> str:
 
 
 # ---------- Gradio 界面 ----------
-demo = gr.Blocks(
-    title="考工 KaoGong · 离线流水线与指标",
-    theme=gr.themes.Soft(),
-    css="""
-    .gradio-container { max-width: 1100px !important; margin: 0 auto; }
-    h1 { color: #0a84ff; }
-    """,
+# 首屏策略：魔搭 gradio 创空间的根地址由平台外壳渲染（读 /config 或 gradio 自身配置），
+# 为让首屏直接呈现「精美 WebUI」，这里把 gradio demo 做成单个全屏 iframe 指向 /webui/index.html。
+# 注意：gradio 6.x 不再支持 Blocks 的 theme_css，也不推荐挂载子应用（会 config=None → 500），
+# 故此处不设主题、不做 gradio 子应用挂载，平台外壳无论走哪条路径都渲染出精美 WebUI。
+EMBED_HTML = (
+    "<iframe src='/webui/index.html' "
+    "style='position:fixed;top:0;left:0;width:100vw;height:100vh;"
+    "border:0;display:block;background:#fff;'></iframe>"
 )
+
+demo = gr.Blocks(title="考工 KaoGong · 系统演示")
 with demo:
-    gr.Markdown(
-        "# 考工 KaoGong · 空间数据成果多 Agent 质检验收系统\n"
-        "**后端：离线合成数据流水线**（检查 → 定级 → 证据）。"
-        "完整演示请打开左侧或下方链接进入 **静态 WebUI**。"
-    )
-    gr.HTML(
-        '<p style="font-size:14px">'
-        '<a href="/webui/index.html" target="_blank" style="font-weight:600;color:#0a84ff">'
-        "→ 打开完整演示 WebUI（多 Agent · 23 条 finding · 质量评分 · QA-Ledger · 风险门控）</a></p>"
-    )
-    with gr.Tab("离线流水线指标"):
-        metrics_md = gr.Markdown(build_metrics_md())
-        run_btn = gr.Button("运行离线流水线（读取预置真实快照）", variant="primary")
-    with gr.Tab("判定明细"):
-        verdicts_md = gr.Markdown(build_verdicts_md())
-    with gr.Tab("合规与说明"):
-        gr.Markdown(
-            "### 数据与合规\n"
-            "- 全部数据为**自造合成数据**（EPSG:4547/4548，5 图幅，注入 12 类错误 + groundtruth）。\n"
-            "- 未包含任何真实/涉密测绘成果，可安全公开演示。\n"
-            "- 前端为**静态演示**；后端为**离线合成数据流水线**，本空间展示其真实运行结果快照。\n"
-            "- 完整 Skill 重跑需 GDAL/PostGIS 环境（AgentTeams 本地 Docker 已跑通，PoC 证据见项目提交包）。\n\n"
-            "### 赛道\nGOAI 全球大赛 · 赛道一「新智基座 Agent Infra」"
-        )
-    run_btn.click(fn=run_pipeline, outputs=metrics_md)
+    gr.HTML(EMBED_HTML)
 
-# ---------- FastAPI：根路径直出精美 WebUI，Gradio 指标页挂 /gradio ----------
-from fastapi.responses import FileResponse, RedirectResponse
-
+# ---------- FastAPI：根路径直出精美 WebUI ----------
 app = FastAPI(title="考工 KaoGong")
-app.mount("/webui", StaticFiles(directory=str(ROOT / "webui"), html=True), name="webui")
+
+
+@app.get("/config")
+async def health_config():
+    """平台健康检查 + 首屏渲染：返回合法 Gradio 配置，并带一个渲染精美 WebUI 的 HTML 组件。
+
+    若返回 gradio 自身完整配置则直接透传（保留真实组件树）；否则返回一个带 iframe 组件的最小配置，
+    让外壳据此渲染出完整 WebUI 首页。Gradio 6.x 将原生 /config 移到 /gradio_api 前缀下，
+    平台探测根 /config 时容易 404，因此这里显式兜底。
+    """
+    # 优先透传 gradio 自身的合法配置
+    try:
+        real = demo.get_config_file_path() or demo.config
+        if real:
+            return JSONResponse(real)
+    except Exception:
+        pass
+    return JSONResponse({
+        "version": 3,
+        "mode": "blocks",
+        "app_id": "kaogong-acris",
+        "components": [{
+            "id": 1,
+            "type": "html",
+            "props": {
+                "value": EMBED_HTML,
+                "elem_id": None,
+                "elem_classes": [],
+                "visible": True,
+            },
+        }],
+        "dependencies": [],
+        "css": None,
+        "head": None,
+        "js": None,
+    })
+
+
+@app.get("/service/status")
+async def service_status():
+    """平台就绪状态端点。"""
+    return JSONResponse({"status": "running"})
 
 
 @app.get("/")
 async def root():
-    """根路径直接展示完整演示 WebUI（静态单文件，无 gradio 主题依赖，永不 500）。"""
+    """根路径直接展示完整演示 WebUI（静态单文件，无 gradio 主题依赖）。"""
     return FileResponse(ROOT / "webui" / "index.html")
 
 
-@app.get("/gradio")
-async def gradio_redirect():
-    return RedirectResponse(url="/gradio/")
-
-
-app.mount("/gradio", GradioApp.create_app(demo))
+# 静态 WebUI（含 views 子页面）挂 /webui；根路径已由上面 / 路由直出 index.html
+app.mount("/webui", StaticFiles(directory=str(ROOT / "webui"), html=True), name="webui")
 
 
 if __name__ == "__main__":
